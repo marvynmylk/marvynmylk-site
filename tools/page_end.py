@@ -61,6 +61,10 @@ open(p,'w').write(s)
 # 5b. counters show their real numbers
 import cntfix
 s=open(p).read(); open(p,'w').write(cntfix.apply(s))
+# 5c. book pages get a non-political ending (tools/bookend.py)
+import bookend
+s=open(p).read(); open(p,'w').write(bookend.apply(s,root,cur))
 # 6. footer
 subprocess.run([sys.executable,T+'/footer.py',p,'#read-h' if landing else '../'],check=True)
+s=open(p).read(); open(p,'w').write(bookend.footer(s))
 print('page end ok',p)

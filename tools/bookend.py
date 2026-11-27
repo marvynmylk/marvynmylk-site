@@ -1,0 +1,63 @@
+"""Non-political ending for book pages (Reality-TV Romantic audience).
+A page opts in with <meta name="mm:ending" content="book"> in its <head>.
+page_end.py builds the standard ending first; this then swaps the political parts:
+no story map or election stories, an email-only sign-up about The Monster on TV,
+Monster-only chips and book strip, other book reads, and a book line in the footer."""
+import os, re, json, html
+T = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(T)
+MARK = '<meta name="mm:ending" content="book">'
+ORB_YOU = ["Big Brother in orbit", "Her eyes glow with every feeling", "Eight players, one saucer",
+           "America votes who stays", "Romance, strategy, danger", "They want her to hide",
+           "She's done hiding", "For reality-TV obsessives", "Written by human hands"]
+ORB_BOOKS = [("mo", "Big Brother in orbit."), ("mo", "Her eyes glow with every feeling."), ("mo", "Who decides who the monster is?")]
+SLOGAN = '<p class="sl">They want her to hide. <b>She\'s done hiding.</b></p>'
+CSS = '''/*bkend*/.bkr{margin:30px 0 0}.bkr h3{margin:0 0 10px;font:600 20px/1.2 "Fraunces",Georgia,serif}
+.bkr a{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);color:var(--cream);text-decoration:none}
+.bkr a img{flex:0 0 auto;width:96px;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:9px}
+.bkr a b{display:block;font:600 15.5px/1.25 "Fraunces",Georgia,serif}/*/bkend*/
+'''
+
+def is_book(s): return MARK in s
+
+def _book_pages():
+    out = []
+    d = os.path.join(R, 'articles')
+    for f in sorted(os.listdir(d)):
+        if not f.endswith('.html'): continue
+        s = open(os.path.join(d, f)).read()
+        if MARK not in s: continue
+        t = re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S)
+        img = re.search(r'og:image" content="[^"]*/images/([^"]+)"', s)
+        out.append(dict(path='articles/' + f, t=html.unescape(re.sub(r'<[^>]+>', '', t.group(1))).strip().rstrip('.') if t else f,
+                        img=img.group(1) if img else 'share.jpg'))
+    return out
+
+def apply(s, root, cur):
+    if not is_book(s): return s
+    # 1. no story map / election stories
+    s = re.sub(r'<!--storymap-->.*?<!--/storymap-->\n?', '', s, flags=re.S)
+    s = re.sub(r'<!--bkr-->.*?<!--/bkr-->\n?', '', s, flags=re.S)
+    others = [p for p in _book_pages() if p['path'] != cur]
+    if others:
+        rows = ''.join(f'<a href="{root}{p["path"]}"><img src="{root}images/{p["img"]}" alt="" loading="lazy" width="1200" height="630"><b>{html.escape(p["t"])}</b></a>' for p in others)
+        blk = f'<!--bkr--><div class="bkr"><h3>More to read</h3>{rows}</div><!--/bkr-->\n'
+        i = s.index('<section class="join"'); s = s[:i] + blk + s[i:]
+    s = re.sub(r'\n?/\*bkend\*/.*?/\*/bkend\*/\n?', '', s, flags=re.S)
+    s = s.replace('</style>', CSS + '</style>', 1)
+    # 2. email-only sign-up about the book; drop the town field, nudge and second-page slide-up
+    s = re.sub(r'<label for="jtown"[^>]*>.*?</label><input id="jtown"[^>]*>', '', s)
+    s = re.sub(r'<datalist id="towns">.*?</datalist>', '', s, flags=re.S)
+    s = re.sub(r'<!--tsheet-->.*?<!--/tsheet-->\n?', '', s, flags=re.S)
+    s = re.sub(r'<!--tsjs-->.*?<!--/tsjs-->\n?', '', s, flags=re.S)
+    s = re.sub(r'<p class="townnudge">.*?</p>', '', s)
+    s = re.sub(r'<h2 id="join-h">.*?</h2>', '<h2 id="join-h">Be first to read <span>The Monster on TV.</span></h2>', s, count=1, flags=re.S)
+    s = re.sub(r'(<h2 id="join-h">.*?</h2>\s*)<p>.*?</p>', r"\1<p>I'm Marvyn. My novel puts eight players on a reality show aboard a flying saucer, and America votes who stays. Get a heads-up the day it's out.</p>", s, count=1, flags=re.S)
+    s = re.sub(r'(<form class="signup".*?<button type="submit">)[^<]*(</button>)', r'\1Count me in\2', s, count=1, flags=re.S)
+    # 3. Monster-only chips and book strip
+    s = re.sub(r'(,Y=)\[.*?\](,B=)\[\[.*?\]\]', lambda m: m.group(1) + json.dumps(ORB_YOU) + m.group(2) + json.dumps(ORB_BOOKS), s, count=1, flags=re.S)
+    s = re.sub(r'<!--bks-->.*?<!--/bks-->', f'<!--bks--><a class="bks" href="{root}about/"><span class="cv2"><img src="{root}images/monster-on-tv-cover.jpg" alt="The Monster on TV" width="38" height="57" loading="lazy"></span><span><b>The Monster on TV</b><small>A sci-fi thriller. Coming soon.</small></span></a><!--/bks-->', s, count=1, flags=re.S)
+    return s
+
+def footer(s):
+    if not is_book(s): return s
+    return re.sub(r'<p class="sl">.*?</p>', SLOGAN, s, count=1, flags=re.S)
