@@ -5,19 +5,20 @@ import json, os, html
 T=os.path.dirname(os.path.abspath(__file__))
 B=json.load(open(T+'/storymap_base.json'))
 PAGES=json.load(open(T+'/pages.json'))
-VB=[100,-4,300,206]   # North Alabama, the Shoals to Jackson and Gadsden
+VB=B['vb']   # North and central Alabama (Shoals to Auburn); pins come from tools/pinplace.py
+PS=round(1.5*VB[2]/300,3)   # pin scale, sized like the old North Alabama map
 CSS='''
 /*smx*/.smx{margin:36px 0 0}
 .smx h2{margin:0 0 4px}.smx .sub2{margin:0 0 12px;color:var(--muted);font-size:14.5px}
 .smx .sub{margin:0 0 14px;color:var(--muted);font-size:15px}
 .smx .mapbox{position:relative;border-radius:18px;overflow:hidden;background:#1a1526;border:1px solid var(--line);touch-action:pan-y}
 .smx .mapbox.zoomed{touch-action:none}.smx .mapbox svg{cursor:grab}
-.smx .zm{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px}
+.smx .zm{position:absolute;left:8px;bottom:8px;display:flex;flex-direction:column;gap:6px}
 .smx .zm button{width:34px;height:34px;border-radius:10px;border:1px solid rgba(251,239,216,.2);background:rgba(22,18,31,.85);color:#fbefd8;font:700 18px/1 Karla,sans-serif;cursor:pointer}
 .smx svg{display:block;width:100%;height:auto}
-.smx .cty{fill:#2a2438;stroke:#16121f;stroke-width:.6;transition:fill .5s ease}
+.smx .cty{fill:#2a2438;stroke:#16121f;stroke-width:.15;transition:fill .5s ease}
 .smx .cty.home{fill:#342c47}.smx .cty.hl{fill:#4b3b7a}
-.smx .cl{font:700 5.2px Karla,sans-serif;fill:rgba(251,239,216,.35);text-anchor:middle;pointer-events:none}
+.smx .cl{font:700 1.3px Karla,sans-serif;fill:rgba(251,239,216,.35);text-anchor:middle;pointer-events:none}
 .smx .pin{cursor:pointer;transform-box:fill-box;transform-origin:50% 100%;opacity:0;transform:translateY(-6px) scale(.3);transition:opacity .45s ease,transform .55s cubic-bezier(.3,1.6,.5,1)}
 .smx.on .pin{opacity:1;transform:none}
 .smx .pin path{fill:url(#smg);stroke:#16121f;stroke-width:.7}
@@ -54,14 +55,14 @@ def block(cur, root, home=False):
     pts=[p for p in PAGES if p['kind'] in ('point','area')]
     st=[p for p in PAGES if p['kind']=='state']
     sel=next((i for i,p in enumerate(pts) if p['path']==cur),0)
-    svg=f'<svg viewBox="{" ".join(map(str,VB))}" role="img" aria-label="Map of North Alabama with pins for each local story"><defs><linearGradient id="smg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8a3c3"/><stop offset="1" stop-color="#c9a7e8"/></linearGradient></defs>'
+    svg=f'<svg viewBox="{" ".join(map(str,VB))}" role="img" aria-label="Map of Alabama with pins for each local story"><defs><linearGradient id="smg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8a3c3"/><stop offset="1" stop-color="#c9a7e8"/></linearGradient></defs>'
     svg+=''.join(f'<path class="cty{" home" if c["n"]=="Madison" else ""}" data-c="{html.escape(c["n"])}" d="{c["d"]}"/>' for c in B['counties'])
-    svg+=''.join(f'<text class="cl" x="{c["cx"]+(-14 if c["n"]=="Madison" else 0)}" y="{c["cy"]+ (26 if c["n"]=="Madison" else 0)}">{html.escape(c["n"])}</text>' for c in B['counties'])
+    svg+=''.join(f'<text class="cl" x="{c["cx"]}" y="{c["cy"]+0.5}">{html.escape(c["n"])}</text>' for c in B['counties'] if c['cy']<VB[1]+VB[3]-2)
     for i,p in enumerate(pts):
         x,y=p['pin']; here=p['path']==cur
-        svg+=f'<g transform="translate({x},{y}) scale(1.5)"><g class="pin{" sel" if i==sel else ""}" data-i="{i}" style="transition-delay:{120+i*140}ms" tabindex="0" role="button" aria-label="{html.escape(p["title"])}">'
+        svg+=f'<g transform="translate({x},{y}) scale({PS})"><g class="pin{" sel" if i==sel else ""}" data-i="{i}" style="transition-delay:{120+i*140}ms" tabindex="0" role="button" aria-label="{html.escape(p["title"])}">'
         if here: svg+='<circle class="here" cx="0" cy="-8" r="5"/>'
-        svg+=f'<path d="{PIN}"/><circle cx="0" cy="-8" r="1.6"/><text x="{-5.5 if x>VB[0]+VB[2]-70 else 5.5}" y="-6" text-anchor="{"end" if x>VB[0]+VB[2]-70 else "start"}">{html.escape(("You are here · " if here else "")+p["label"])}</text></g></g>'
+        svg+=f'<path d="{PIN}"/><circle cx="0" cy="-8" r="1.6"/><text x="{-5.5 if x>VB[0]+VB[2]*0.6 else 5.5}" y="-6" text-anchor="{"end" if x>VB[0]+VB[2]*0.6 else "start"}">{html.escape(("You are here · " if here else "")+p["label"])}</text></g></g>'
     svg+='</svg>'
     data=[dict(t=p['title'],b=p['blurb'],u=root+p['path'],img=root+'images/'+p['img'],c=p.get('counties',[]),here=p['path']==cur) for p in pts]
     states=''.join(f'<a href="{root}{p["path"]}"{" class=cur" if p["path"]==cur else ""}><img src="{root}images/{p["img"]}" alt="" loading="lazy" width="1200" height="630"><b>{html.escape(p["title"])}</b></a>' for p in st)
@@ -87,6 +88,11 @@ function up(e){delete pts[e.pointerId];pd=null;if(!Object.keys(pts).length)last=
 sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);sv.addEventListener('click',function(e){if(moved){e.stopPropagation();e.preventDefault()}},true);
 sv.addEventListener('dblclick',function(e){e.preventDefault();zoom(.6,e.clientX,e.clientY)});
 new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){s.classList.add('on');o.disconnect()}})},{threshold:.1}).observe(s);show(%d)})();</script>'''%(json.dumps(data),sel)
+    NB=[5,-2,46,46*VB[3]/VB[2]]   # opening view: North Alabama; zoom out for the rest of the state
+    me=next((p for p in pts if p['path']==cur),None)
+    init=VB if (me and not (NB[0]<=me['pin'][0]<=NB[0]+NB[2] and NB[1]<=me['pin'][1]<=NB[1]+NB[3])) else NB
+    js=js.replace('new IntersectionObserver(','V='+json.dumps(init)+';apply();new IntersectionObserver(',1)
+    js=js.replace('(1.5*Math.max','('+str(PS)+'*Math.max').replace('var mw=V0[2]/6','var mw=V0[2]/14')
     if True:
         allp=pts+st
         strip=''.join(f'<a class="sc{" me" if p["path"]==cur else ""}" href="{root}{p["path"]}" data-i="{i if i<len(pts) else -1}"><img src="{root}images/{p["img"]}" alt="" loading="lazy" width="1200" height="630"><b>{html.escape(p["title"])}</b></a>' for i,p in enumerate(allp))
@@ -94,15 +100,15 @@ new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecti
         js=js.replace("function show(i){","var lock=0,quiet=false;function show(i){")
         js=js.replace("show(%d)})();</script>"%sel,"show(%d);var st=s.querySelector('.strip'),tm;var hh=st.querySelector('.sc.me');if(hh&&hh.dataset.i==='-1'){lock=Date.now();st.scrollLeft=hh.offsetLeft-20}st.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){if(Date.now()-lock<900)return;var best=null,bd=1e9;st.querySelectorAll('.sc').forEach(function(c){var d=Math.abs(c.offsetLeft-20-st.scrollLeft);if(d<bd){bd=d;best=c}});if(best&&best.dataset.i!=='-1'){quiet=true;show(+best.dataset.i);quiet=false}},120)},{passive:true})})();</script>"%sel)
         return f'''<!--storymap--><section class="smx" id="smx" aria-labelledby="smx-h">
-<h2 id="smx-h">{"Dig into the data" if home else "Explore North Alabama"}</h2>
-<p class="sub2">Tap a pin to find its story, or swipe through all {len(allp)}.</p>
+<h2 id="smx-h">{"Dig into the data" if home else "Explore Alabama"}</h2>
+<p class="sub2">Tap a pin to find its story, or swipe through all {len(allp)}.{" Zoom out with − for Pelham and Auburn." if init is NB else ""}</p>
 <div class="mapbox">{svg}<div class="zm"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">−</button></div></div>
 <div class="strip">{strip}</div>
 </section>
 {js}<!--/storymap-->
 '''
     return f'''<!--storymap--><section class="smx" id="smx" aria-labelledby="smx-h">
-<h2 id="smx-h">Explore North Alabama</h2>
+<h2 id="smx-h">Explore Alabama</h2>
 <p class="sub2">Nearby towns and districts. Tap a pin.</p>
 <div class="mapbox">{svg}<div class="zm"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">−</button></div></div>
 <a class="card" href="#"></a>

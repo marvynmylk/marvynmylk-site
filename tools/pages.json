@@ -3,169 +3,220 @@
   "path": "madison-county/madison.html",
   "kind": "point",
   "pin": [
-   249.7,
-   53.7
+   27.39,
+   8.68
   ],
   "label": "Madison",
   "title": "How Madison voted",
   "blurb": "Trump won it in 2024. Jones won it in 2026.",
-  "img": "share-town-madison.jpg"
+  "img": "share-town-madison.jpg",
+  "ll": [
+   -86.748,
+   34.699
+  ]
  },
  {
   "path": "madison-county/meridianville.html",
   "kind": "point",
   "pin": [
-   274.3,
-   27.7
+   30.28,
+   4.9
   ],
   "label": "Meridianville",
   "title": "How Meridianville voted",
   "blurb": "Both precincts flipped.",
-  "img": "share-meridianville.jpg"
+  "img": "share-meridianville.jpg",
+  "ll": [
+   -86.572,
+   34.851
+  ]
  },
  {
   "path": "madison-county/monrovia.html",
   "kind": "point",
   "pin": [
-   255.0,
-   39.8
+   27.81,
+   6.87
   ],
   "label": "Monrovia",
   "title": "How Monrovia voted",
   "blurb": "Both precincts flipped.",
-  "img": "share-town-monrovia.jpg"
+  "img": "share-town-monrovia.jpg",
+  "ll": [
+   -86.716,
+   34.776
+  ]
  },
  {
   "path": "limestone-county/athens.html",
   "kind": "point",
   "pin": [
-   218.3,
-   35.6
+   23.04,
+   6.71
   ],
   "label": "Athens",
   "title": "Athens swung 29 points left",
   "blurb": "Trump +35 in 2024. Tuberville +6 in 2026.",
-  "img": "share-town-athens.jpg"
+  "img": "share-town-athens.jpg",
+  "ll": [
+   -86.972,
+   34.803
+  ]
  },
  {
   "path": "madison-county/south-huntsville.html",
   "kind": "point",
   "pin": [
-   275.3,
-   59.6
+   31.01,
+   9.18
   ],
   "label": "South Huntsville",
   "title": "South Huntsville voted for Doug Jones",
   "blurb": "Jones won 8,983 to 8,809. Trump won here by 22 in 2024.",
-  "img": "share-town-south-huntsville.jpg"
+  "img": "share-town-south-huntsville.jpg",
+  "ll": [
+   -86.556,
+   34.662
+  ]
  },
  {
   "path": "madison-county/hampton-cove.html",
   "kind": "point",
   "pin": [
-   288.0,
-   61.4
+   32.64,
+   9.52
   ],
   "label": "Hampton Cove",
   "title": "Even Hampton Cove moved left",
   "blurb": "Trump +41 in 2024. Tuberville +20 in 2026.",
-  "img": "share-town-hampton-cove.jpg"
+  "img": "share-town-hampton-cove.jpg",
+  "ll": [
+   -86.47,
+   34.64
+  ]
  },
  {
   "path": "morgan-county/decatur.html",
   "kind": "point",
   "pin": [
-   216.8,
-   69.9
+   23.26,
+   11.22
   ],
   "label": "Decatur",
   "title": "Decatur voted for Doug Jones",
   "blurb": "Jones won 8,074 to 7,286. Trump won here by 24 in 2024.",
-  "img": "share-town-decatur.jpg"
+  "img": "share-town-decatur.jpg",
+  "ll": [
+   -86.983,
+   34.606
+  ]
  },
  {
   "path": "districts/alabama-house-district-25.html",
   "kind": "point",
   "pin": [
-   243.7,
-   40.7
+   25.6,
+   3.8
   ],
   "label": "District 25",
   "title": "House District 25 flipped blue",
   "blurb": "Allison Montgomery won by 1,556 votes.",
-  "img": "share-hd25.jpg"
+  "img": "share-hd25.jpg",
+  "area": [
+   "Madison",
+   "Limestone"
+  ]
  },
  {
   "path": "districts/alabama-house-district-10.html",
   "kind": "point",
   "pin": [
-   262.0,
-   52.0
+   34.0,
+   5.8
   ],
   "label": "House District 10",
   "title": "Marilyn Lands didn't give up",
   "blurb": "Lost by 973 in 2022. Won by 4,207 in 2026.",
-  "img": "share-hd10.jpg"
+  "img": "share-hd10.jpg",
+  "area": [
+   "Madison"
+  ]
  },
  {
   "path": "districts/alabama-senate-district-7.html",
   "kind": "point",
   "pin": [
-   278.5,
-   58.5
+   32.8,
+   2.2
   ],
   "label": "Senate District 7",
   "title": "Jared Sluss won by 646 votes",
   "blurb": "Senate District 7 flipped blue.",
-  "img": "share-sd7.jpg"
+  "img": "share-sd7.jpg",
+  "area": [
+   "Madison"
+  ]
  },
  {
   "path": "districts/alabama-house-district-8.html",
   "kind": "point",
   "pin": [
-   215.9,
-   75.1
+   26.0,
+   13.8
   ],
   "label": "House District 8",
   "title": "Janine Jordan came within 602 votes",
   "blurb": "Trump won it by 29%. Jones carried it.",
-  "img": "share-hd8.jpg"
+  "img": "share-hd8.jpg",
+  "area": [
+   "Morgan"
+  ]
  },
  {
   "path": "districts/alabama-house-district-21.html",
   "kind": "point",
   "pin": [
-   273.5,
-   30.4
+   33.6,
+   13.0
   ],
   "label": "House District 21",
   "title": "Forrest Satterfield came within 654 votes",
   "blurb": "Trump won it by 20%. Jones carried it.",
-  "img": "share-hd21.jpg"
+  "img": "share-hd21.jpg",
+  "area": [
+   "Madison"
+  ]
  },
  {
   "path": "districts/madison-county-commission-district-1.html",
   "kind": "point",
   "pin": [
-   283.0,
-   22.0
+   29.6,
+   12.6
   ],
   "label": "Commission District 1",
   "title": "Doug Jones carried County Commission District 1",
   "blurb": "No Democrat ran for it in 2024. Up in 2028.",
-  "img": "share-cc1.jpg"
+  "img": "share-cc1.jpg",
+  "area": [
+   "Madison"
+  ]
  },
  {
   "path": "articles/is-huntsville-turning-blue.html",
   "kind": "point",
   "pin": [
-   272.4,
-   48.3
+   30.3,
+   7.68
   ],
   "label": "Huntsville",
   "title": "Is Huntsville turning blue?",
   "blurb": "Trump by 9 in 2024. Jones by 16 in 2026.",
-  "img": "share-huntsville-blue.jpg"
+  "img": "share-huntsville-blue.jpg",
+  "ll": [
+   -86.586,
+   34.73
+  ]
  },
  {
   "path": "articles/madison-county-precinct-shifts-2026.html",
@@ -174,13 +225,16 @@
    "Madison"
   ],
   "pin": [
-   286.3,
-   70.0
+   36.4,
+   8.6
   ],
   "label": "Madison County",
   "title": "Every precinct in Madison County moved left",
   "blurb": "26 precincts flipped. Find yours.",
-  "img": "share-madison.jpg"
+  "img": "share-madison.jpg",
+  "area": [
+   "Madison"
+  ]
  },
  {
   "path": "articles/morgan-county-dale-strong-andrew-sneed-2026.html",
@@ -189,13 +243,16 @@
    "Morgan"
   ],
   "pin": [
-   237.0,
-   99.2
+   26.0,
+   17.4
   ],
   "label": "Morgan County",
   "title": "Morgan County moved toward Sneed",
   "blurb": "Every comparable precinct moved left.",
-  "img": "share-morgan.jpg"
+  "img": "share-morgan.jpg",
+  "area": [
+   "Morgan"
+  ]
  },
  {
   "path": "articles/alabama-5th-congressional-district-2026.html",
@@ -209,13 +266,20 @@
    "Lauderdale"
   ],
   "pin": [
-   347.8,
-   56.0
+   19.6,
+   8.2
   ],
   "label": "5th District",
   "title": "Alabama's 5th District was closer than you think",
   "blurb": "Decided by 17,075 votes.",
-  "img": "share-al5.jpg"
+  "img": "share-al5.jpg",
+  "area": [
+   "Lauderdale",
+   "Limestone",
+   "Madison",
+   "Jackson",
+   "Morgan"
+  ]
  },
  {
   "path": "articles/how-to-run-for-office-in-alabama.html",
@@ -256,25 +320,33 @@
   "path": "lauderdale-county/florence.html",
   "kind": "point",
   "pin": [
-   119.3,
-   35.8
+   10.07,
+   7.97
   ],
   "label": "Florence",
   "title": "Florence voted for Doug Jones",
   "blurb": "8 polling places flipped.",
-  "img": "share-town-florence.jpg"
+  "img": "share-town-florence.jpg",
+  "ll": [
+   -87.677,
+   34.8
+  ]
  },
  {
   "path": "colbert-county/muscle-shoals.html",
   "kind": "point",
   "pin": [
-   120.8,
-   45.3
+   10.37,
+   9.2
   ],
   "label": "Muscle Shoals",
   "title": "Muscle Shoals swung 32 points left",
   "blurb": "389 votes from flipping.",
-  "img": "share-town-muscle-shoals.jpg"
+  "img": "share-town-muscle-shoals.jpg",
+  "ll": [
+   -87.667,
+   34.745
+  ]
  },
  {
   "path": "articles/jones-won-no-democrat-ran-alabama-2026.html",
@@ -285,46 +357,67 @@
  },
  {
   "path": "shelby-county/pelham.html",
-  "kind": "state",
+  "kind": "point",
   "title": "Pelham's polling place flipped",
   "blurb": "Trump +22% in 2024. Jones +11% in 2026.",
-  "img": "share-town-pelham.jpg"
+  "img": "share-town-pelham.jpg",
+  "ll": [
+   -86.81,
+   33.286
+  ],
+  "label": "Pelham",
+  "pin": [
+   29.36,
+   40.94
+  ]
  },
  {
   "path": "etowah-county/gadsden.html",
   "kind": "point",
   "pin": [
-   354.1,
-   174.6
+   42.69,
+   22.87
   ],
   "label": "Gadsden",
   "title": "Gadsden voted for Doug Jones",
   "blurb": "Trump +21% in 2024. Jones +9% in 2026.",
-  "img": "share-town-gadsden.jpg"
+  "img": "share-town-gadsden.jpg",
+  "ll": [
+   -86.006,
+   34.014
+  ]
  },
  {
   "path": "marshall-county/guntersville.html",
   "kind": "point",
   "pin": [
-   313.5,
-   113.7
+   36.54,
+   15.6
   ],
   "label": "Guntersville",
   "title": "Guntersville swung 24 points left",
   "blurb": "Jones got more votes than Harris did.",
-  "img": "share-town-guntersville.jpg"
+  "img": "share-town-guntersville.jpg",
+  "ll": [
+   -86.294,
+   34.358
+  ]
  },
  {
   "path": "jackson-county/scottsboro.html",
   "kind": "point",
   "pin": [
-   350.2,
-   58.2
+   40.59,
+   7.96
   ],
   "label": "Scottsboro",
   "title": "Scottsboro swung 29 points left",
   "blurb": "Jones got more votes than Harris did.",
-  "img": "share-town-scottsboro.jpg"
+  "img": "share-town-scottsboro.jpg",
+  "ll": [
+   -86.034,
+   34.672
+  ]
  },
  {
   "path": "limestone-county/limestone-county-2026.html",
@@ -333,13 +426,16 @@
    "Limestone"
   ],
   "pin": [
-   196.0,
-   20.0
+   20.0,
+   4.6
   ],
   "label": "Limestone County",
   "title": "Limestone County swung 29 points left",
   "blurb": "A bigger move than Madison County.",
-  "img": "share-limestone.jpg"
+  "img": "share-limestone.jpg",
+  "area": [
+   "Limestone"
+  ]
  },
  {
   "path": "jackson-county/jackson-county-2026.html",
@@ -348,13 +444,16 @@
    "Jackson"
   ],
   "pin": [
-   372.0,
-   30.0
+   42.0,
+   4.6
   ],
   "label": "Jackson County",
   "title": "Jackson County swung 25 points left",
   "blurb": "Every polling place moved left.",
-  "img": "share-jackson.jpg"
+  "img": "share-jackson.jpg",
+  "area": [
+   "Jackson"
+  ]
  },
  {
   "path": "articles/universal-healthcare-small-business.html",
@@ -400,9 +499,18 @@
  },
  {
   "path": "articles/auburn-voted-against-tuberville.html",
-  "kind": "state",
+  "kind": "point",
   "title": "Auburn voted against Tommy Tuberville",
   "blurb": "Trump +20% in 2024. Jones +7% in 2026.",
-  "img": "share-auburn.jpg"
+  "img": "share-auburn.jpg",
+  "ll": [
+   -85.481,
+   32.61
+  ],
+  "label": "Auburn",
+  "pin": [
+   55.97,
+   53.69
+  ]
  }
 ]
