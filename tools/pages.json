@@ -122,7 +122,11 @@
   "title": "House District 25 flipped blue",
   "blurb": "Allison Montgomery won by 1,556 votes.",
   "img": "share-hd25.jpg",
-  "district": "sldl:25"
+  "district": "sldl:25",
+  "people": [
+   "people/allison-montgomery.html",
+   "people/phillip-rigsby.html"
+  ]
  },
  {
   "path": "districts/alabama-house-district-10.html",
@@ -135,7 +139,11 @@
   "title": "Marilyn Lands didn't give up",
   "blurb": "Lost by 973 in 2022. Won by 4,207 in 2026.",
   "img": "share-hd10.jpg",
-  "district": "sldl:10"
+  "district": "sldl:10",
+  "people": [
+   "people/marilyn-lands.html",
+   "people/aaron-thomas.html"
+  ]
  },
  {
   "path": "districts/alabama-senate-district-7.html",
@@ -148,7 +156,11 @@
   "title": "Jared Sluss won by 646 votes",
   "blurb": "Senate District 7 flipped blue.",
   "img": "share-sd7.jpg",
-  "district": "sldu:7"
+  "district": "sldu:7",
+  "people": [
+   "people/jared-sluss.html",
+   "people/sam-givhan.html"
+  ]
  },
  {
   "path": "districts/alabama-house-district-8.html",
@@ -161,7 +173,11 @@
   "title": "Janine Jordan came within 602 votes",
   "blurb": "Trump won it by 29%. Jones carried it.",
   "img": "share-hd8.jpg",
-  "district": "sldl:8"
+  "district": "sldl:8",
+  "people": [
+   "people/patrick-johnson.html",
+   "people/janine-jordan.html"
+  ]
  },
  {
   "path": "districts/alabama-house-district-21.html",
@@ -174,7 +190,11 @@
   "title": "Forrest Satterfield came within 654 votes",
   "blurb": "Trump won it by 20%. Jones carried it.",
   "img": "share-hd21.jpg",
-  "district": "sldl:21"
+  "district": "sldl:21",
+  "people": [
+   "people/rex-reynolds.html",
+   "people/forrest-satterfield.html"
+  ]
  },
  {
   "path": "districts/madison-county-commission-district-1.html",
@@ -276,6 +296,10 @@
   "near": [
    -87.25,
    34.82
+  ],
+  "people": [
+   "people/andrew-sneed.html",
+   "people/dale-strong.html"
   ]
  },
  {
@@ -302,6 +326,10 @@
   "pin": [
    25.25,
    28.0
+  ],
+  "people": [
+   "people/doug-jones.html",
+   "people/tommy-tuberville.html"
   ]
  },
  {

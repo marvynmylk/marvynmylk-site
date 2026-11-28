@@ -54,12 +54,12 @@ PIN='M0,0 C-1.2,-2.6 -4.2,-4.6 -4.2,-8 A4.2,4.2 0 1 1 4.2,-8 C4.2,-4.6 1.2,-2.6 
 def block(cur, root, home=False):
     pts=[p for p in PAGES if p['kind'] in ('point','area')]
     st=[p for p in PAGES if p['kind']=='state']
-    sel=next((i for i,p in enumerate(pts) if p['path']==cur),0)
+    sel=next((i for i,p in enumerate(pts) if p['path']==cur),next((i for i,p in enumerate(pts) if cur in p.get('people',[])),0))  # a candidate's page opens on their race's pin
     svg=f'<svg viewBox="{" ".join(map(str,VB))}" role="img" aria-label="Map of Alabama with pins for each local story"><defs><linearGradient id="smg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8a3c3"/><stop offset="1" stop-color="#c9a7e8"/></linearGradient></defs>'
     svg+=''.join(f'<path class="cty{" home" if c["n"]=="Madison" else ""}" data-c="{html.escape(c["n"])}" d="{c["d"]}"/>' for c in B['counties'])
     svg+=''.join(f'<text class="cl" x="{c["cx"]}" y="{c["cy"]+0.5}">{html.escape(c["n"])}</text>' for c in B['counties'] if c['cy']<VB[1]+VB[3]-2)
-    for i,p in enumerate(pts):
-        x,y=p['pin']; here=p['path']==cur
+    for i in [j for j in range(len(pts)) if j!=sel]+[sel]:   # the open pin draws last, on top
+        p=pts[i]; x,y=p['pin']; here=p['path']==cur
         svg+=f'<g transform="translate({x},{y}) scale({PS})"><g class="pin{" sel" if i==sel else ""}" data-i="{i}" style="transition-delay:{120+i*140}ms" tabindex="0" role="button" aria-label="{html.escape(p["title"])}">'
         if here: svg+='<circle class="here" cx="0" cy="-8" r="5"/>'
         svg+=f'<path d="{PIN}"/><circle cx="0" cy="-8" r="1.6"/><text x="{-5.5 if x>VB[0]+VB[2]*0.6 else 5.5}" y="-6" text-anchor="{"end" if x>VB[0]+VB[2]*0.6 else "start"}">{html.escape(("You are here · " if here else "")+p["label"])}</text></g></g>'
@@ -67,7 +67,7 @@ def block(cur, root, home=False):
     data=[dict(t=p['title'],b=p['blurb'],u=root+p['path'],img=root+'images/'+p['img'],c=p.get('counties',[]),here=p['path']==cur) for p in pts]
     states=''.join(f'<a href="{root}{p["path"]}"{" class=cur" if p["path"]==cur else ""}><img src="{root}images/{p["img"]}" alt="" loading="lazy" width="1200" height="630"><b>{html.escape(p["title"])}</b></a>' for p in st)
     js='''<script>(function(){var s=document.getElementById('smx');if(!s)return;var D=%s,card=s.querySelector('.card'),pins=s.querySelectorAll('.pin');
-function show(i){var d=D[i];pins.forEach(function(p){p.classList.toggle('sel',p.dataset.i==i)});s.querySelectorAll('.cty').forEach(function(c){c.classList.toggle('hl',d.c.indexOf(c.dataset.c)>-1)});
+function show(i){var d=D[i];pins.forEach(function(p){p.classList.toggle('sel',p.dataset.i==i);if(p.dataset.i==i)p.parentNode.parentNode.appendChild(p.parentNode)});s.querySelectorAll('.cty').forEach(function(c){c.classList.toggle('hl',d.c.indexOf(c.dataset.c)>-1)});
 card.href=d.u;card.innerHTML='<img src="'+d.img+'" alt=""><span><b>'+d.t+'</b><small>'+d.b+'</small><em>'+(d.here?'You\\u2019re on this page':'Read it \\u2192')+'</em></span>';card.style.animation='none';card.offsetHeight;card.style.animation=''}
 pins.forEach(function(p){p.addEventListener('click',function(){show(+p.dataset.i)});p.addEventListener('keydown',function(e){if(e.key==='Enter')show(+p.dataset.i)})});
 
@@ -89,7 +89,7 @@ sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);sv.a
 sv.addEventListener('dblclick',function(e){e.preventDefault();zoom(.6,e.clientX,e.clientY)});
 new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){s.classList.add('on');o.disconnect()}})},{threshold:.1}).observe(s);show(%d)})();</script>'''%(json.dumps(data),sel)
     NB=[5,-2,46,46*VB[3]/VB[2]]   # opening view: North Alabama; zoom out for the rest of the state
-    me=next((p for p in pts if p['path']==cur),None)
+    me=next((p for p in pts if p['path']==cur or cur in p.get('people',[])),None)
     init=VB if (me and not (NB[0]<=me['pin'][0]<=NB[0]+NB[2] and NB[1]<=me['pin'][1]<=NB[1]+NB[3])) else NB
     js=js.replace('new IntersectionObserver(','V='+json.dumps(init)+';apply();new IntersectionObserver(',1)
     js=js.replace('(1.5*Math.max','('+str(PS)+'*Math.max').replace('var mw=V0[2]/6','var mw=V0[2]/14')
