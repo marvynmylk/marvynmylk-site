@@ -312,7 +312,7 @@
   "label": "Run for office",
   "pin": [
    12.0,
-   31.25
+   26.5
   ]
  },
  {
@@ -324,8 +324,8 @@
   "free": true,
   "label": "Governor 2026",
   "pin": [
-   25.25,
-   28.0
+   30.25,
+   24.5
   ],
   "people": [
    "people/doug-jones.html",
@@ -341,7 +341,7 @@
   "free": true,
   "label": "Who stayed home",
   "pin": [
-   35.75,
+   37.25,
    31.75
   ]
  },
@@ -354,8 +354,8 @@
   "free": true,
   "label": "How to vote",
   "pin": [
-   9.25,
-   20.25
+   21.25,
+   27.75
   ]
  },
  {
@@ -367,8 +367,8 @@
   "free": true,
   "label": "How close? (game)",
   "pin": [
-   18.25,
-   22.25
+   13.75,
+   17.5
   ]
  },
  {
@@ -412,8 +412,8 @@
   "free": true,
   "label": "No Democrat ran",
   "pin": [
-   32.75,
-   23.5
+   19.75,
+   21.0
   ]
  },
  {
@@ -532,8 +532,8 @@
   "free": true,
   "label": "Health bill",
   "pin": [
-   14.75,
-   15.25
+   16.0,
+   31.75
   ]
  },
  {
@@ -559,8 +559,8 @@
   "free": true,
   "label": "Alabama turning blue?",
   "pin": [
-   19.25,
-   31.75
+   36.25,
+   22.25
   ]
  },
  {
@@ -595,8 +595,150 @@
   "free": true,
   "label": "Your county",
   "pin": [
-   26.25,
-   21.25
+   31.0,
+   18.25
+  ]
+ },
+ {
+  "path": "jefferson-county/jefferson-county-2026.html",
+  "kind": "area",
+  "title": "How Jefferson County voted in 2026",
+  "blurb": "Harris +10% in 2024. Jones +37% in 2026. Every race on the ballot.",
+  "img": "share-county-jefferson.jpg",
+  "area": [
+   "Jefferson"
+  ],
+  "label": "Jefferson County",
+  "pin": [
+   27.19,
+   35.1
+  ]
+ },
+ {
+  "path": "mobile-county/mobile-county-2026.html",
+  "kind": "state",
+  "title": "How Mobile County voted in 2026",
+  "blurb": "Trump +16% in 2024. Jones +9% in 2026. Every race on the ballot.",
+  "img": "share-county-mobile.jpg",
+  "label": "Mobile County"
+ },
+ {
+  "path": "madison-county/madison-county-2026.html",
+  "kind": "area",
+  "title": "How Madison County voted in 2026",
+  "blurb": "Trump +9% in 2024. Jones +16% in 2026. Every race on the ballot.",
+  "img": "share-county-madison.jpg",
+  "area": [
+   "Madison"
+  ],
+  "label": "Madison County",
+  "pin": [
+   27.96,
+   4.59
+  ]
+ },
+ {
+  "path": "baldwin-county/baldwin-county-2026.html",
+  "kind": "state",
+  "title": "How Baldwin County voted in 2026",
+  "blurb": "Trump +58% in 2024. Tuberville +39% in 2026. Every race on the ballot.",
+  "img": "share-county-baldwin.jpg",
+  "label": "Baldwin County"
+ },
+ {
+  "path": "tuscaloosa-county/tuscaloosa-county-2026.html",
+  "kind": "area",
+  "title": "How Tuscaloosa County voted in 2026",
+  "blurb": "Trump +20% in 2024. Jones +9% in 2026. Every race on the ballot.",
+  "img": "share-county-tuscaloosa.jpg",
+  "area": [
+   "Tuscaloosa"
+  ],
+  "label": "Tuscaloosa County",
+  "pin": [
+   15.94,
+   42.18
+  ]
+ },
+ {
+  "path": "montgomery-county/montgomery-county-2026.html",
+  "kind": "state",
+  "title": "How Montgomery County voted in 2026",
+  "blurb": "Harris +31% in 2024. Jones +50% in 2026. Every race on the ballot.",
+  "img": "share-county-montgomery.jpg",
+  "label": "Montgomery County"
+ },
+ {
+  "path": "shelby-county/shelby-county-2026.html",
+  "kind": "area",
+  "title": "How Shelby County voted in 2026",
+  "blurb": "Trump +41% in 2024. Tuberville +13% in 2026. Every race on the ballot.",
+  "img": "share-county-shelby.jpg",
+  "area": [
+   "Shelby"
+  ],
+  "label": "Shelby County",
+  "pin": [
+   32.27,
+   41.06
+  ]
+ },
+ {
+  "path": "lee-county/lee-county-2026.html",
+  "kind": "area",
+  "title": "How Lee County voted in 2026",
+  "blurb": "Trump +28% in 2024. Tuberville +3% in 2026. Every race on the ballot.",
+  "img": "share-county-lee.jpg",
+  "area": [
+   "Lee"
+  ],
+  "label": "Lee County",
+  "pin": [
+   58.31,
+   53.63
+  ]
+ },
+ {
+  "path": "morgan-county/morgan-county-2026.html",
+  "kind": "area",
+  "title": "How Morgan County voted in 2026",
+  "blurb": "Trump +52% in 2024. Tuberville +25% in 2026. Every race on the ballot.",
+  "img": "share-county-morgan.jpg",
+  "area": [
+   "Morgan"
+  ],
+  "label": "Morgan County",
+  "pin": [
+   23.99,
+   15.46
+  ]
+ },
+ {
+  "path": "calhoun-county/calhoun-county-2026.html",
+  "kind": "area",
+  "title": "How Calhoun County voted in 2026",
+  "blurb": "Trump +45% in 2024. Tuberville +17% in 2026. Every race on the ballot.",
+  "img": "share-county-calhoun.jpg",
+  "area": [
+   "Calhoun"
+  ],
+  "label": "Calhoun County",
+  "pin": [
+   46.71,
+   28.09
+  ]
+ },
+ {
+  "path": "guides/alabama-election-dates-2027-2028.html",
+  "kind": "point",
+  "title": "Alabama election dates 2027 and 2028",
+  "blurb": "The next elections, with a countdown and calendar reminders.",
+  "img": "share-election-dates.jpg",
+  "free": true,
+  "label": "Election dates",
+  "pin": [
+   31.25,
+   30.5
   ]
  }
 ]
