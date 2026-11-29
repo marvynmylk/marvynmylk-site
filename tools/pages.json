@@ -585,5 +585,18 @@
    55.97,
    53.69
   ]
+ },
+ {
+  "path": "articles/did-your-county-move-left-alabama-2026.html",
+  "kind": "point",
+  "title": "Did your county move left?",
+  "blurb": "Pick your Alabama county. See how far it moved from 2024 to 2026.",
+  "img": "share-county.jpg",
+  "free": true,
+  "label": "Your county",
+  "pin": [
+   26.25,
+   21.25
+  ]
  }
 ]
