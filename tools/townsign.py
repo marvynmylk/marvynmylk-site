@@ -74,7 +74,8 @@ try{var r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-
 step(3);ls('mm_signed','1');gc('signup-sheet');setTimeout(function(){sh.classList.remove('up')},3200)}
 catch(x){st.textContent='Something went wrong. Please try again.'}b.disabled=false});
 var seen=[];try{seen=JSON.parse(ls(K)||'[]')}catch(x){}var here=location.pathname;if(seen.indexOf(here)<0){seen.push(here);ls(K,JSON.stringify(seen.slice(-50)))}
-if(ls('mm_signed')||ls('mm_sheet')||seen.length<2)return;  // pops up once per reader, ever
+var AUTO=false;  // automatic pop-up is off for now; the link near the end still opens it
+if(!AUTO||ls('mm_signed')||ls('mm_sheet')||seen.length<2)return;  // when on: once per reader, ever
 var done=false;function chk(){if(done)return;var y=window.scrollY+innerHeight,h=document.documentElement.scrollHeight;var j=document.getElementById('join');
 if(j&&j.getBoundingClientRect().top<innerHeight)return;if(y/h>.4){done=true;open('auto')}}
 addEventListener('scroll',chk,{passive:true});addEventListener('scroll',function(){var j=document.getElementById('join');if(j&&sh.classList.contains('up')&&j.getBoundingClientRect().top<innerHeight*.8)sh.classList.remove('up')},{passive:true});setTimeout(chk,12000)})();</script><!--/tsjs-->

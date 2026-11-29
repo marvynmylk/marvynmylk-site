@@ -369,53 +369,22 @@ th{position:sticky;top:0;background:var(--ink-2);color:var(--muted);font-size:13
 @keyframes cout{to{opacity:0;transform:scale(.85)}}
 @keyframes cpop{50%{transform:scale(1.15)}to{opacity:0;transform:scale(1.4)}}
 @media (prefers-reduced-motion:reduce){.orb .chip{animation:none}}
-
-
-
-
-
-/*smx*/.smx{margin:36px 0 0}
-.smx h2{margin:0 0 4px}.smx .sub2{margin:0 0 12px;color:var(--muted);font-size:14.5px}
-.smx .sub{margin:0 0 14px;color:var(--muted);font-size:15px}
-.smx .mapbox{position:relative;border-radius:18px;overflow:hidden;background:#1a1526;border:1px solid var(--line);touch-action:pan-y}
-.smx .mapbox.zoomed{touch-action:none}.smx .mapbox svg{cursor:grab}
-.smx .zm{position:absolute;left:8px;bottom:8px;display:flex;flex-direction:column;gap:6px}
-.smx .zm button{width:34px;height:34px;border-radius:10px;border:1px solid rgba(251,239,216,.2);background:rgba(22,18,31,.85);color:#fbefd8;font:700 18px/1 Karla,sans-serif;cursor:pointer}
-.smx svg{display:block;width:100%;height:auto}
-.smx .cty{fill:#2a2438;stroke:#16121f;stroke-width:.15;transition:fill .5s ease}
-.smx .cty.home{fill:#342c47}.smx .cty.hl{fill:#4b3b7a}
-.smx .cl{font:700 1.3px Karla,sans-serif;fill:rgba(251,239,216,.35);text-anchor:middle;pointer-events:none}
-.smx .pin{cursor:pointer;transform-box:fill-box;transform-origin:50% 100%;opacity:0;transform:translateY(-6px) scale(.3);transition:opacity .45s ease,transform .55s cubic-bezier(.3,1.6,.5,1)}
-.smx.on .pin{opacity:1;transform:none}
-.smx .pin path{fill:url(#smg);stroke:#16121f;stroke-width:.7}
-.smx .pin circle{fill:#16121f}
-.smx .pin.sel path{fill:#fbefd8}
-.smx .pin text{font:700 4px Karla,sans-serif;fill:#fbefd8;paint-order:stroke;stroke:#16121f;stroke-width:1.4px;opacity:0;transition:opacity .2s}
-.smx .pin.sel text,.smx .pin:hover text{opacity:1}
-.smx .here{fill:none;stroke:#f3b37a;stroke-width:.8;transform-box:fill-box;transform-origin:center;animation:smxp 1.8s ease-out infinite}
-@keyframes smxp{from{transform:scale(.6);opacity:1}to{transform:scale(2.2);opacity:0}}
-.smx .card{display:flex;gap:12px;align-items:center;margin:12px 0 0;padding:10px;border-radius:16px;background:var(--ink-2);border:1px solid var(--line);color:var(--cream);text-decoration:none;animation:smxc .35s ease}
-.smx .card img{flex:0 0 auto;width:92px;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:10px}
-.smx .card b{display:block;font:600 15px/1.25 "Fraunces",Georgia,serif}
-.smx .card small{display:none}
-.smx .card em{display:block;font-style:normal;font-weight:700;font-size:13.5px;color:#e8a3c3;margin-top:5px}
-@keyframes smxc{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.smx .state{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:10px -20px 0;padding:2px 20px 6px}
-.smx .state::-webkit-scrollbar{display:none}
-.smx .state a{flex:0 0 auto;padding:8px 13px;border-radius:999px;background:var(--ink-2);border:1px solid var(--line);color:var(--cream);text-decoration:none}
-.smx .state a.cur{border-color:#f3b37a}
-.smx .state img{display:none}
-.smx .state b{display:block;white-space:nowrap;font:700 13px/1.2 Karla,sans-serif; "Fraunces",Georgia,serif}
-.smx .hint{font-size:12.5px;color:var(--muted);margin:8px 0 0;text-align:center}
-.smx .strip{position:relative;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:12px -20px 0;padding:2px 20px 8px;scroll-padding:0 20px}
-.smx .strip::-webkit-scrollbar{display:none}
-.smx .sc{flex:0 0 148px;scroll-snap-align:start;color:var(--cream);text-decoration:none;border-radius:14px;padding:6px 6px 8px;background:var(--ink-2);border:1.5px solid var(--line);transition:border-color .3s,transform .3s}
-.smx .sc img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:9px}
-.smx .sc b{display:-webkit-box;-webkit-line-clamp:3;min-height:3.75em;-webkit-box-orient:vertical;overflow:hidden;margin:7px 2px 0;font:600 13.5px/1.25 "Fraunces",Georgia,serif}
-.smx .sc.cur{border-color:#e8a3c3;transform:translateY(-2px)}.smx .sc.me{border-color:#f3b37a}
-.smx .sc small{display:block;margin:4px 2px 0;font:700 11.5px Karla,sans-serif;color:#e8a3c3}
-@media (prefers-reduced-motion:reduce){.smx .pin{opacity:1;transform:none;transition:none}.smx .here{animation:none}}/*/smx*/
-/*town*/.join input[name=town]{width:100%;text-align:center;padding:15px 16px;border-radius:14px;border:1px solid rgba(251,239,216,.25);background:#16121f;color:#fbefd8;font:500 17px Karla,sans-serif}
+/*sst*/.sst{margin:34px 0 8px}
+.sst h2{margin:0 0 4px}.sst .sub{margin:0 0 14px;color:var(--muted);font-size:15px}
+.sst .hero{position:relative;display:block;border-radius:20px;overflow:hidden;color:#fbefd8;text-decoration:none;background:#0b0918;box-shadow:0 20px 44px rgba(0,0,0,.45)}
+.sst .hero img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;transition:transform 6s ease}
+.sst .hero:hover img,.sst.on .hero img{transform:scale(1.06)}
+.sst .hero span{display:block;padding:12px 16px 16px;background:linear-gradient(180deg,#241d33,#1a1526)}
+.sst .hero b{display:block;font:600 21px/1.2 "Fraunces",Georgia,serif}.sst .hero small{display:block;margin-top:4px;color:#e8a3c3;font:700 13.5px Karla,sans-serif}
+.sst .row{display:flex;gap:12px;overflow-x:auto;margin:14px -16px 0;padding:2px 16px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sst .row::-webkit-scrollbar{display:none}
+.sst .c{flex:0 0 220px;color:#fbefd8;text-decoration:none}
+.sst .c i{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0b0918}
+.sst .c img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;transition:transform .4s ease}.sst .c:hover img{transform:scale(1.05)}
+.sst .c b{display:block;margin-top:7px;font:600 15px/1.25 "Fraunces",Georgia,serif}
+.sst .all{display:block;width:100%;margin:16px 0 0;padding:13px;border-radius:14px;border:1px solid rgba(232,163,195,.5);background:rgba(232,163,195,.08);color:#fbefd8;font:700 15px Karla,sans-serif;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.sst .hero img,.sst .c img{transition:none}}
+/*/sst*//*town*/.join input[name=town]{width:100%;text-align:center;padding:15px 16px;border-radius:14px;border:1px solid rgba(251,239,216,.25);background:#16121f;color:#fbefd8;font:500 17px Karla,sans-serif}
 .townnudge{text-align:center;margin:28px 0 0}.townnudge a{color:#e8a3c3;font-weight:700;font-size:15px;text-decoration:none;border-bottom:1px dashed rgba(232,163,195,.5)}
 .tsheet{position:fixed;left:10px;right:10px;bottom:10px;z-index:60;max-width:420px;margin:0 auto;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#ffe27a,#ffd23f 60%,#f9c22e);color:#1a1430;box-shadow:0 24px 60px rgba(0,0,0,.55);transform:translateY(130%);transition:transform .5s cubic-bezier(.2,.9,.3,1)}
 .tsheet.up{transform:none}
@@ -521,9 +490,6 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-alls
 b.addEventListener('click',function(){set(true)});n.querySelector('.x').addEventListener('click',function(){set(false)});n.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});var ly=scrollY;addEventListener('scroll',function(){var y=scrollY;b.classList.toggle('hide',y>ly&&y>120);ly=y},{passive:true})})();</script><!--/menu-->
 
 
-
-
-
 <main>
 <a class="home" href="../"><img src="../images/profile.webp" alt="">Marvyn Mylk</a>
 <article>
@@ -573,9 +539,6 @@ V=[5, -2, 46, 37.95];apply();new IntersectionObserver(function(es,o){es.forEach(
   <h2 id="join-h">Want <span>your town next?</span></h2>
   <p>Sign up and tell me your town. I'll send you its story when I dig into it, plus a heads-up when my books come out.</p>
   
-
-
-
 <!--bks--><a class="bks" href="../about/"><span class="cv2"><img src="../images/purple-south-cover.jpg" alt="The Purple South" width="38" height="57" loading="lazy"><img src="../images/monster-on-tv-cover.jpg" alt="The Monster on TV" width="38" height="57" loading="lazy"></span><span><b>The Purple South &amp; The Monster on TV</b><small>Two new books, coming soon. Be the first to know.</small></span></a><!--/bks-->
 <form class="signup" name="book-news" method="POST" data-netlify="true" netlify-honeypot="bot-field">
     <input type="hidden" name="form-name" value="book-news"><input type="hidden" name="signup-spot" value="index">
@@ -653,7 +616,8 @@ try{var r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-
 step(3);ls('mm_signed','1');gc('signup-sheet');setTimeout(function(){sh.classList.remove('up')},3200)}
 catch(x){st.textContent='Something went wrong. Please try again.'}b.disabled=false});
 var seen=[];try{seen=JSON.parse(ls(K)||'[]')}catch(x){}var here=location.pathname;if(seen.indexOf(here)<0){seen.push(here);ls(K,JSON.stringify(seen.slice(-50)))}
-if(ls('mm_signed')||ls('mm_sheet')||seen.length<2)return;  // pops up once per reader, ever
+var AUTO=false;  // automatic pop-up is off for now; the link near the end still opens it
+if(!AUTO||ls('mm_signed')||ls('mm_sheet')||seen.length<2)return;  // when on: once per reader, ever
 var done=false;function chk(){if(done)return;var y=window.scrollY+innerHeight,h=document.documentElement.scrollHeight;var j=document.getElementById('join');
 if(j&&j.getBoundingClientRect().top<innerHeight)return;if(y/h>.4){done=true;open('auto')}}
 addEventListener('scroll',chk,{passive:true});addEventListener('scroll',function(){var j=document.getElementById('join');if(j&&sh.classList.contains('up')&&j.getBoundingClientRect().top<innerHeight*.8)sh.classList.remove('up')},{passive:true});setTimeout(chk,12000)})();</script><!--/tsjs-->

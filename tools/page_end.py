@@ -4,7 +4,7 @@ Pages in subfolders (articles/, play/, madison-county/) link back with ../; the 
 import sys, os, re, json, subprocess
 T=os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0,T)
-import orbit, footer, storymap, chrome, candcolor, bookstrip, lockmap, shift, townsign
+import orbit, footer, storymap, storystrip, chrome, candcolor, bookstrip, lockmap, shift, townsign
 ns={}; exec(open(T+'/signup.py').read(),ns)
 p=sys.argv[1]; landing=os.path.basename(p)=='index.html' and os.path.dirname(os.path.abspath(p))==os.path.dirname(T)
 root='' if landing else '../'
@@ -25,14 +25,13 @@ if 'id="orb"' not in s:
 # 3. story map above the sign-up (rebuilt every run so new pages appear)
 s=re.sub(r'<!--storymap-->.*?<!--/storymap-->\n?','',s,flags=re.S)
 s=re.sub(r'\n?(/\*smx\*/)?\.smx\{.*?(\.smx \.here\{animation:none\}\}(/\*/smx\*/)?)','',s,count=1,flags=re.S)
-s=s.replace('</style>',storymap.CSS+'</style>',1)
+s=re.sub(r'\n?/\*sst\*/.*?/\*/sst\*/\n?','',s,flags=re.S)
+s=s.replace('</style>',storystrip.CSS+'</style>',1)
 cur=os.path.relpath(os.path.abspath(p),os.path.dirname(T)).replace(os.sep,'/')
 s=lockmap.apply(s,cur)
 s=shift.apply(s)
 s=townsign.apply(s,landing)
-blk=storymap.block(cur,root,home=(cur=='index.html'))
-import stories as _st
-_i=blk.rfind('</section>'); blk=blk[:_i]+_st.near_block(cur,root)+blk[_i:]
+blk=storystrip.block(cur,root)   # 'Keep reading' strip; the full story map lives on the Explore hub
 if landing: blk='<!--storymap--><div class="wrap narrow">'+blk.replace('<!--storymap-->','',1).replace('<!--/storymap-->','',1)+'</div><!--/storymap-->\n'
 if 'data-hub="1"' not in s:
     i=s.index('<section class="join"'); s=s[:i]+blk+s[i:]
