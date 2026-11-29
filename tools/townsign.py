@@ -51,7 +51,7 @@ SHEET = ('<!--tsheet--><div class="tsheet" id="tsheet" role="dialog" aria-labell
  '<input type="email" id="tsh-e" placeholder="Your email" autocomplete="email" aria-label="Email address">'
  '<input type="text" id="tsh-t" placeholder="Your town (optional)" list="towns" autocomplete="address-level2" aria-label="Your town (optional)">'
  '<button class="go sb" type="button">Keep me posted</button><p class="fine">Free. No spam. Unsubscribe anytime.</p></div>'
- '<div class="step done" data-s="3" hidden><div style="font-size:30px">🗳️</div><b class="dh">You\'re in.</b><p>Watch your inbox. I'll keep it short.</p></div>'
+ '<div class="step done" data-s="3" hidden><div style="font-size:30px">🗳️</div><b class="dh">You\'re in.</b><p>Watch your inbox. I\'ll keep it short.</p></div>'
  '<p class="st" role="status"></p></div></div><!--/tsheet-->\n')
 JS = '''<!--tsjs--><script>(function(){
 var K='mm_pages',ls=function(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
