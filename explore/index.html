@@ -288,6 +288,47 @@ th{position:sticky;top:0;background:var(--ink-2);color:var(--muted);font-size:13
 .dc .av{float:right;width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid #5c5a70;margin:0 0 6px 10px}
 .dc .av.d{border-color:#2d6eff}.dc .av.r{border-color:#e24854}
 
+/*smx*/.smx{margin:36px 0 0}
+.smx h2{margin:0 0 4px}.smx .sub2{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+.smx .sub{margin:0 0 14px;color:var(--muted);font-size:15px}
+.smx .mapbox{position:relative;border-radius:18px;overflow:hidden;background:#1a1526;border:1px solid var(--line);touch-action:pan-y}
+.smx .mapbox.zoomed{touch-action:none}.smx .mapbox svg{cursor:grab}
+.smx .zm{position:absolute;left:8px;bottom:8px;display:flex;flex-direction:column;gap:6px}
+.smx .zm button{width:34px;height:34px;border-radius:10px;border:1px solid rgba(251,239,216,.2);background:rgba(22,18,31,.85);color:#fbefd8;font:700 18px/1 Karla,sans-serif;cursor:pointer}
+.smx svg{display:block;width:100%;height:auto}
+.smx .cty{fill:#2a2438;stroke:#16121f;stroke-width:.15;transition:fill .5s ease}
+.smx .cty.home{fill:#342c47}.smx .cty.hl{fill:#4b3b7a}
+.smx .cl{font:700 1.3px Karla,sans-serif;fill:rgba(251,239,216,.35);text-anchor:middle;pointer-events:none}
+.smx .pin{cursor:pointer;transform-box:fill-box;transform-origin:50% 100%;opacity:0;transform:translateY(-6px) scale(.3);transition:opacity .45s ease,transform .55s cubic-bezier(.3,1.6,.5,1)}
+.smx.on .pin{opacity:1;transform:none}
+.smx .pin path{fill:url(#smg);stroke:#16121f;stroke-width:.7}
+.smx .pin circle{fill:#16121f}
+.smx .pin.sel path{fill:#fbefd8}
+.smx .pin text{font:700 4px Karla,sans-serif;fill:#fbefd8;paint-order:stroke;stroke:#16121f;stroke-width:1.4px;opacity:0;transition:opacity .2s}
+.smx .pin.sel text,.smx .pin:hover text{opacity:1}
+.smx .here{fill:none;stroke:#f3b37a;stroke-width:.8;transform-box:fill-box;transform-origin:center;animation:smxp 1.8s ease-out infinite}
+@keyframes smxp{from{transform:scale(.6);opacity:1}to{transform:scale(2.2);opacity:0}}
+.smx .card{display:flex;gap:12px;align-items:center;margin:12px 0 0;padding:10px;border-radius:16px;background:var(--ink-2);border:1px solid var(--line);color:var(--cream);text-decoration:none;animation:smxc .35s ease}
+.smx .card img{flex:0 0 auto;width:92px;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:10px}
+.smx .card b{display:block;font:600 15px/1.25 "Fraunces",Georgia,serif}
+.smx .card small{display:none}
+.smx .card em{display:block;font-style:normal;font-weight:700;font-size:13.5px;color:#e8a3c3;margin-top:5px}
+@keyframes smxc{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.smx .state{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:10px -20px 0;padding:2px 20px 6px}
+.smx .state::-webkit-scrollbar{display:none}
+.smx .state a{flex:0 0 auto;padding:8px 13px;border-radius:999px;background:var(--ink-2);border:1px solid var(--line);color:var(--cream);text-decoration:none}
+.smx .state a.cur{border-color:#f3b37a}
+.smx .state img{display:none}
+.smx .state b{display:block;white-space:nowrap;font:700 13px/1.2 Karla,sans-serif; "Fraunces",Georgia,serif}
+.smx .hint{font-size:12.5px;color:var(--muted);margin:8px 0 0;text-align:center}
+.smx .strip{position:relative;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:12px -20px 0;padding:2px 20px 8px;scroll-padding:0 20px}
+.smx .strip::-webkit-scrollbar{display:none}
+.smx .sc{flex:0 0 148px;scroll-snap-align:start;color:var(--cream);text-decoration:none;border-radius:14px;padding:6px 6px 8px;background:var(--ink-2);border:1.5px solid var(--line);transition:border-color .3s,transform .3s}
+.smx .sc img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:9px}
+.smx .sc b{display:-webkit-box;-webkit-line-clamp:3;min-height:3.75em;-webkit-box-orient:vertical;overflow:hidden;margin:7px 2px 0;font:600 13.5px/1.25 "Fraunces",Georgia,serif}
+.smx .sc.cur{border-color:#e8a3c3;transform:translateY(-2px)}.smx .sc.me{border-color:#f3b37a}
+.smx .sc small{display:block;margin:4px 2px 0;font:700 11.5px Karla,sans-serif;color:#e8a3c3}
+@media (prefers-reduced-motion:reduce){.smx .pin{opacity:1;transform:none;transition:none}.smx .here{animation:none}}/*/smx*/
 
 .hubhead{margin:4px 0 20px}.hubhead h1{margin:0 0 10px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}

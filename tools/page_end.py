@@ -24,7 +24,7 @@ if 'id="orb"' not in s:
     s=s.replace('<script data-goatcounter',orbit.JS%(json.dumps(root),json.dumps(orbit.YOU),json.dumps(orbit.BOOKS))+'<script data-goatcounter',1)
 # 3. story map above the sign-up (rebuilt every run so new pages appear)
 s=re.sub(r'<!--storymap-->.*?<!--/storymap-->\n?','',s,flags=re.S)
-s=re.sub(r'\n?(/\*smx\*/)?\.smx\{.*?(\.smx \.here\{animation:none\}\}(/\*/smx\*/)?)','',s,count=1,flags=re.S)
+if 'data-hub="1"' not in s: s=re.sub(r'\n?(/\*smx\*/)?\.smx\{.*?(\.smx \.here\{animation:none\}\}(/\*/smx\*/)?)','',s,count=1,flags=re.S)
 s=re.sub(r'\n?/\*sst\*/.*?/\*/sst\*/\n?','',s,flags=re.S)
 s=s.replace('</style>',storystrip.CSS+'</style>',1)
 cur=os.path.relpath(os.path.abspath(p),os.path.dirname(T)).replace(os.sep,'/')
