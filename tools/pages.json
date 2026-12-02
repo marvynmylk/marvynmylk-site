@@ -256,7 +256,7 @@
    "Morgan"
   ],
   "pin": [
-   25.99,
+   26.74,
    14.46
   ],
   "label": "Morgan County",
@@ -311,8 +311,8 @@
   "free": true,
   "label": "Run for office",
   "pin": [
-   12.0,
-   26.5
+   9.25,
+   21.75
   ]
  },
  {
@@ -324,8 +324,8 @@
   "free": true,
   "label": "Governor 2026",
   "pin": [
-   30.25,
-   24.5
+   30.5,
+   24.75
   ],
   "people": [
    "people/doug-jones.html",
@@ -341,7 +341,7 @@
   "free": true,
   "label": "Who stayed home",
   "pin": [
-   37.25,
+   37.5,
    31.75
   ]
  },
@@ -354,8 +354,8 @@
   "free": true,
   "label": "How to vote",
   "pin": [
-   21.25,
-   27.75
+   17.75,
+   21.25
   ]
  },
  {
@@ -367,8 +367,8 @@
   "free": true,
   "label": "How close? (game)",
   "pin": [
-   13.75,
-   17.5
+   12.0,
+   31.75
   ]
  },
  {
@@ -412,8 +412,8 @@
   "free": true,
   "label": "No Democrat ran",
   "pin": [
-   19.75,
-   21.0
+   13.25,
+   15.75
   ]
  },
  {
@@ -446,6 +446,38 @@
   "ll": [
    -86.006,
    34.014
+  ]
+ },
+ {
+  "path": "walker-county/jasper.html",
+  "kind": "point",
+  "label": "Jasper",
+  "title": "Jasper moved 29% left",
+  "blurb": "Trump +53% in 2024. Tuberville +24% in 2026.",
+  "img": "share-town-jasper.jpg",
+  "ll": [
+   -87.277,
+   33.831
+  ],
+  "pin": [
+   19.46,
+   29.37
+  ]
+ },
+ {
+  "path": "morgan-county/hartselle.html",
+  "kind": "point",
+  "label": "Hartselle",
+  "title": "Hartselle moved 26% left",
+  "blurb": "Jones got more votes than Harris did.",
+  "img": "share-town-hartselle.jpg",
+  "ll": [
+   -86.935,
+   34.443
+  ],
+  "pin": [
+   24.5,
+   14.84
   ]
  },
  {
@@ -532,8 +564,8 @@
   "free": true,
   "label": "Health bill",
   "pin": [
-   16.0,
-   31.75
+   24.5,
+   21.75
   ]
  },
  {
@@ -560,7 +592,7 @@
   "label": "Alabama turning blue?",
   "pin": [
    36.25,
-   22.25
+   22.0
   ]
  },
  {
@@ -595,8 +627,8 @@
   "free": true,
   "label": "Your county",
   "pin": [
-   31.0,
-   18.25
+   25.75,
+   29.0
   ]
  },
  {
@@ -709,8 +741,8 @@
   ],
   "label": "Morgan County",
   "pin": [
-   23.99,
-   15.46
+   25.24,
+   12.71
   ]
  },
  {
@@ -737,8 +769,8 @@
   "free": true,
   "label": "Election dates",
   "pin": [
-   31.25,
-   30.5
+   14.0,
+   26.0
   ]
  }
 ]
