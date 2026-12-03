@@ -4,7 +4,7 @@ Pages in subfolders (articles/, play/, madison-county/) link back with ../; the 
 import sys, os, re, json, subprocess
 T=os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0,T)
-import orbit, footer, storymap, storystrip, chrome, candcolor, bookstrip, lockmap, shift, townsign
+import orbit, footer, storymap, storystrip, blogrows, chrome, candcolor, bookstrip, lockmap, shift, townsign
 ns={}; exec(open(T+'/signup.py').read(),ns)
 p=sys.argv[1]; landing=os.path.basename(p)=='index.html' and os.path.dirname(os.path.abspath(p))==os.path.dirname(T)
 root='' if landing else '../'
@@ -31,6 +31,7 @@ cur=os.path.relpath(os.path.abspath(p),os.path.dirname(T)).replace(os.sep,'/')
 s=lockmap.apply(s,cur)
 s=shift.apply(s)
 s=townsign.apply(s,landing)
+s=blogrows.apply(s,cur,root)   # blog page rows, newest first (tools/blogrows.py)
 blk=storystrip.block(cur,root)   # 'Keep reading' strip; the full story map lives on the Explore hub
 if landing: blk='<!--storymap--><div class="wrap narrow">'+blk.replace('<!--storymap-->','',1).replace('<!--/storymap-->','',1)+'</div><!--/storymap-->\n'
 if 'data-hub="1"' not in s:
