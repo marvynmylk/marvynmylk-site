@@ -37,7 +37,8 @@ def blurb(x):
 def channel(x):
     for k, ps in PICK.items():
         if x['path'] in ps: return k
-    if x['g'] in ('towns', 'districts'): return x['g']
+    if x['path'].startswith('districts/'): return 'districts'
+    if '-county/' in x['path']: return 'towns'
     return 'numbers'
 
 def items():
