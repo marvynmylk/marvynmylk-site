@@ -34,7 +34,7 @@ s=townsign.apply(s,landing)
 s=blogrows.apply(s,cur,root)   # blog page rows, newest first (tools/blogrows.py)
 blk=storystrip.block(cur,root)   # 'Keep reading' strip; the full story map lives on the Explore hub
 if landing: blk='<!--storymap--><div class="wrap narrow">'+blk.replace('<!--storymap-->','',1).replace('<!--/storymap-->','',1)+'</div><!--/storymap-->\n'
-if 'data-hub="1"' not in s:
+if 'data-hub="1"' not in s and 'name="mm:strip" content="off"' not in s:   # review pages opt out with <meta name="mm:strip" content="off">
     i=s.index('<section class="join"'); s=s[:i]+blk+s[i:]
 # 4. menu + FAQ styles
 s=re.sub(r'\n?/\*chrome\*/.*?/\*/chrome\*/','',s,flags=re.S)
