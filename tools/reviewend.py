@@ -4,9 +4,9 @@ Review pages end with the page's own 'Hi, I'm Marvyn' card (book covers + 'See m
 then the fine print and footer. page_end.py skips the 'Keep reading' strip for them, and
 this removes the sign-up block it builds (no form on review pages, by Marvyn's choice)."""
 import re
-MARK = '<meta name="mm:ending" content="review">'
+MARKS = ('<meta name="mm:ending" content="review">', '<meta name="mm:ending" content="reader">')
 
-def is_review(s): return MARK in s
+def is_review(s): return any(m in s for m in MARKS)
 
 def apply(s):
     if not is_review(s): return s
