@@ -37,13 +37,15 @@ def blurb(x):
 def channel(x):
     for k, ps in PICK.items():
         if x['path'] in ps: return k
+    if x['path'].startswith('books/'): return 'ideas'   # book reviews
     if x['path'].startswith('districts/'): return 'districts'
     if '-county/' in x['path']: return 'towns'
     return 'numbers'
 
 def items():
     A = added(); now = int(time.time()) + 1
-    xs = [x for x in S.ALL if x['g'] != 'people' and x['path'] != 'articles/index.html']
+    BOOKS = {'books/index.html', 'books/the-monster-on-tv.html', 'books/the-purple-south.html'}   # book landing pages aren't articles
+    xs = [x for x in S.ALL if x['g'] != 'people' and x['path'] != 'articles/index.html' and x['path'] not in BOOKS]
     for x in xs: x['when'] = A.get(x['path'], now)
     return sorted(xs, key=lambda x: (-x['when'], -x['o'], x['path']))
 
