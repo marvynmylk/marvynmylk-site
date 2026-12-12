@@ -772,5 +772,18 @@
    14.0,
    26.0
   ]
+ },
+ {
+  "path": "articles/alabama-small-business-health-insurance-options.html",
+  "kind": "point",
+  "title": "Small business health insurance in Alabama",
+  "blurb": "Group plans, SHOP, QSEHRA, ICHRA or just you.",
+  "img": "share-hi-options.jpg",
+  "free": true,
+  "label": "Health options",
+  "pin": [
+   31.25,
+   18.5
+  ]
  }
 ]
