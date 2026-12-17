@@ -10,8 +10,8 @@ HERO_N, NEW_N = 3, 10
 # Hand-picked channels. Anything not listed still shows in "Newest" and the town and district rows.
 CH = [('numbers', 'The numbers'), ('ideas', 'Big ideas'), ('howto', 'How-to')]
 PICK = {
-    'ideas': ['articles/books-for-reality-tv-fans.html', 'articles/universal-healthcare-small-business.html', 'articles/alabama-universal-healthcare-small-business.html'],
-    'howto': ['articles/alabama-small-business-health-insurance-options.html', 'articles/holidays-family-votes-differently.html', 'articles/how-to-run-for-office-in-alabama.html',
+    'ideas': ['articles/have-your-own-gravity.html', 'articles/books-for-reality-tv-fans.html', 'articles/universal-healthcare-small-business.html', 'articles/alabama-universal-healthcare-small-business.html'],
+    'howto': ['articles/how-to-finish-writing-a-book.html', 'articles/how-to-play-big-brother-at-home.html', 'articles/alabama-small-business-health-insurance-options.html', 'articles/holidays-family-votes-differently.html', 'articles/how-to-run-for-office-in-alabama.html',
               'guides/how-to-vote-in-alabama.html', 'guides/alabama-election-dates-2027-2028.html', 'play/how-close-alabama-2026.html'],
 }
 CHN = {'numbers': 'The numbers', 'ideas': 'Big ideas', 'howto': 'How-to', 'towns': 'Your town', 'districts': 'Districts'}
