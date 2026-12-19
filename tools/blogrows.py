@@ -44,7 +44,7 @@ def channel(x):
 
 def items():
     A = added(); now = int(time.time()) + 1
-    BOOKS = {'books/index.html', 'books/the-monster-on-tv.html', 'books/the-purple-south.html'}   # book landing pages aren't articles
+    BOOKS = {'books/index.html', 'the-monster-on-tv/index.html', 'books/the-monster-on-tv.html', 'books/the-purple-south.html'}   # book landing pages aren't articles
     xs = [x for x in S.ALL if x['g'] != 'people' and x['path'] != 'articles/index.html' and x['path'] not in BOOKS]
     for x in xs: x['when'] = A.get(x['path'], now)
     return sorted(xs, key=lambda x: (-x['when'], -x['o'], x['path']))

@@ -21,14 +21,15 @@ def is_book(s): return MARK in s
 
 def _book_pages():
     out = []
-    d = os.path.join(R, 'articles')
-    for f in sorted(os.listdir(d)):
+    for sub in ('the-monster-on-tv', 'articles'):   # the Monster rabbit hole first, then book articles
+      d = os.path.join(R, sub)
+      for f in sorted(os.listdir(d)):
         if not f.endswith('.html'): continue
         s = open(os.path.join(d, f)).read()
         if MARK not in s: continue
         t = re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S)
         img = re.search(r'og:image" content="[^"]*/images/([^"]+)"', s)
-        out.append(dict(path='articles/' + f, t=html.unescape(re.sub(r'<[^>]+>', '', t.group(1))).strip().rstrip('.') if t else f,
+        out.append(dict(path=sub + '/' + f, t=html.unescape(re.sub(r'<[^>]+>', '', t.group(1))).strip().rstrip('.') if t else f,
                         img=img.group(1) if img else 'share.jpg'))
     return out
 
@@ -52,6 +53,13 @@ def apply(s, root, cur):
     s = re.sub(r'<p class="townnudge">.*?</p>', '', s)
     s = re.sub(r'<h2 id="join-h">.*?</h2>', '<h2 id="join-h">Be first to read <span>The Monster on TV.</span></h2>', s, count=1, flags=re.S)
     s = re.sub(r'(<h2 id="join-h">.*?</h2>\s*)<p>.*?</p>', r"\1<p>I'm Marvyn. My novel puts eight players on a reality show aboard a flying saucer, and America votes who stays. Get a heads-up the day it's out.</p>", s, count=1, flags=re.S)
+    # optional per-page sign-up wording: <meta name="mm:join-h" content="First part|gradient part"> and <meta name="mm:join-p" content="...">
+    jh = re.search(r'<meta name="mm:join-h" content="([^"]*)">', s); jp = re.search(r'<meta name="mm:join-p" content="([^"]*)">', s)
+    if jh:
+        a, _, b = jh.group(1).partition('|')
+        s = re.sub(r'<h2 id="join-h">.*?</h2>', lambda m: f'<h2 id="join-h">{a} <span>{b}</span></h2>', s, count=1, flags=re.S)
+    if jp:
+        s = re.sub(r'(<h2 id="join-h">.*?</h2>\s*)<p>.*?</p>', lambda m: m.group(1) + '<p>' + jp.group(1) + '</p>', s, count=1, flags=re.S)
     s = re.sub(r'(<form class="signup".*?<button type="submit">)[^<]*(</button>)', r'\1Count me in\2', s, count=1, flags=re.S)
     # 3. Monster-only chips and book strip
     s = re.sub(r'(,Y=)\[.*?\](,B=)\[\[.*?\]\]', lambda m: m.group(1) + json.dumps(ORB_YOU) + m.group(2) + json.dumps(ORB_BOOKS), s, count=1, flags=re.S)

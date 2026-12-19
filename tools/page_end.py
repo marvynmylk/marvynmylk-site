@@ -54,7 +54,7 @@ open(p,'w').write(s)
 s=open(p).read()
 s=re.sub(r'\n?/\*cand\*/.*?/\*/cand\*/\n?','',s,flags=re.S)
 s=s.replace('</style>',candcolor.CSS+'</style>',1)
-if '/books/' not in '/'+p.replace(os.sep,'/'):   # book pages and reviews keep the author's text as written
+if not any(d in '/'+p.replace(os.sep,'/') for d in ('/books/','/the-monster-on-tv/')):   # book pages, reviews and the Monster rabbit hole keep the author's text as written
     s=candcolor.color(s)
     s=candcolor.avatars(s,root,os.path.relpath(os.path.abspath(p),os.path.dirname(T)).replace(os.sep,'/'))
     s=candcolor.link(s,root,os.path.relpath(os.path.abspath(p),os.path.dirname(T)).replace(os.sep,'/'))
