@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reality Check: crew only</title>
+<meta name="claude:search" content="A hidden crew-only page on the in-world Reality Check website from the novel The Monster on TV. Visitors enter a code to open a production memo for elimination night. Dark control-room look with a keypad.">
+<meta name="robots" content="noindex">
+<meta name="mm:ending" content="book">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Karla:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05070f;--ink:#e6ecff;--muted:#8a95b8;--holo:#6fe3ff;--red:#ff2d45;--gold:#f6c453}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Karla,system-ui,sans-serif;min-height:100vh;
+ background-image:repeating-linear-gradient(0deg,rgba(111,227,255,.03) 0 1px,transparent 1px 4px)}
+main{max-width:720px;margin:0 auto;padding:60px 20px}
+h1{font:800 clamp(44px,9vw,72px)/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:12px 0}
+.tag{display:inline-block;font:700 14px "JetBrains Mono",monospace;color:var(--red);border:1px solid var(--red);padding:4px 10px;border-radius:4px}
+.door{margin-top:30px;border:1px solid rgba(111,227,255,.25);border-radius:16px;padding:26px;background:#0a0e1f}
+.door p{margin:0 0 16px;color:var(--muted)}
+.code{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1 1 180px;font:700 28px "JetBrains Mono",monospace;letter-spacing:10px;text-align:center;padding:12px;border-radius:10px;border:1px solid rgba(111,227,255,.35);background:#05070f;color:var(--holo)}
+button{font:800 20px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:1px;padding:12px 24px;border:0;border-radius:10px;background:var(--holo);color:#05070f;cursor:pointer;min-height:48px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.err{color:var(--red);font:700 15px "JetBrains Mono",monospace;margin-top:12px;min-height:1.4em}
+.memo{display:none;margin-top:30px;font-family:"JetBrains Mono",monospace;font-size:15px;line-height:1.7;background:#0b0f20;border:1px solid rgba(246,196,83,.4);border-radius:12px;padding:26px}
+.memo.on{display:block}
+.memo h2{font:800 30px "Barlow Condensed",sans-serif;color:var(--gold);margin:0 0 10px;text-transform:uppercase}
+.memo ol{padding-left:22px}
+.memo .x{background:var(--ink);color:var(--ink);border-radius:2px}
+a{color:var(--holo)}
+.back{margin-top:40px;font-size:15px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+ <span class="tag">CREW ONLY · DO NOT BROADCAST</span>
+ <h1>Production office</h1>
+ <div class="door">
+  <p>Enter the door code. Hint from Autumn: it's the first vote of the season. Both numbers, no symbols.</p>
+  <form class="code" id="door">
+   <input id="pin" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Door code" placeholder="····">
+   <button type="submit">Open</button>
+  </form>
+  <div class="err" id="err" role="status"></div>
+ </div>
+
+ <div class="memo" id="memo" aria-live="polite">
+  <h2>Run of show: first elimination</h2>
+  <p>From: Autumn, Production<br>To: Control room<br>Re: Tonight</p>
+  <ol>
+   <li>Both players in pods outside the glass wall by T-minus 10. Confirm they're floating, not touching the walls.</li>
+   <li>Safe players to the living room. Couches, soft light. Keep them in frame.</li>
+   <li>I call it over the speaker: "Game faces on."</li>
+   <li>Pod lights ON. Full flash. Hold it.</li>
+   <li>Nete gives the margin before the result. His call how much he says.</li>
+   <li>Lights to red, saucer and both pods.</li>
+   <li>Launch on Nete's word. Nobody else's.</li>
+  </ol>
+  <p>Note: watch the Novus player's eyes on camera 3. Whatever she feels, America sees it first.</p>
+  <p>Files 7 and 8: <span class="x">████████████</span> Sealed until the season airs.</p>
+  <p style="color:var(--gold)">You found the crew door. Want to be first to know when the real thing airs? <a href="https://marvynmylk.com/the-monster-on-tv/">Get the heads-up from Marvyn</a>.</p>
+ </div>
+
+ <p class="back"><a href="./">Back to Reality Check</a> · Reality Check is the fictional show inside <i>The Monster on TV</i> by Marvyn Mylk.</p>
+</main>
+<script>
+{
+const memo=document.getElementById('memo'),err=document.getElementById('err'),pin=document.getElementById('pin');
+const tries=['Wrong code. Security has been notified. (Not really.)','Still wrong. It was a close vote.','Hint: the vote that put Lora in the pod was close. Look it up on the ship tour.'];
+let n=0;
+document.getElementById('door').addEventListener('submit',e=>{
+ e.preventDefault();
+ if(pin.value.trim()==='5743'){memo.classList.add('on');err.textContent='Door open.';document.querySelector('.door').style.display='none';memo.scrollIntoView({behavior:'smooth'});}
+ else{err.textContent=tries[Math.min(n++,tries.length-1)];pin.value='';}
+});
+}
+</script>
+</body>
+</html>

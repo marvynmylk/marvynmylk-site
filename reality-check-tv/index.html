@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reality Check: live from orbit</title>
+<meta name="claude:search" content="An in-world fan website for Reality Check, the fictional reality show inside the novel The Monster on TV. Visitors meet the players, learn how America votes to save a player, read viewer comments and find hidden Easter eggs. Dark broadcast-TV look with a flying saucer in orbit.">
+<meta name="description" content="Reality Check: eight players, one flying saucer, ten million dollars, and every round America votes to save a player. The show inside The Monster on TV by Marvyn Mylk.">
+<meta name="mm:ending" content="book">
+<meta property="og:title" content="Reality Check: live from orbit">
+<meta property="og:description" content="Eight players. One flying saucer. Every round, America votes to save a player.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Karla:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<!--
+  PRODUCTION NOTE (Autumn): crew door moved. It's at backstage.html now.
+  Code is the first vote of the season, both numbers, no symbols.
+  Do NOT leave this note in the live build. -Nete
+-->
+<style>
+:root{color-scheme:dark;--bg:#080b18;--deep:#0e1430;--ink:#eef3ff;--muted:#9aa6c8;--holo:#6fe3ff;--red:#ff2d45;--gold:#f6c453;--line:rgba(111,227,255,.18)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Karla,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--holo)}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:1.02;margin:0}
+h2{font-size:clamp(38px,7vw,60px);text-transform:uppercase}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+nav{position:sticky;top:0;z-index:20;background:rgba(8,11,24,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:58px}
+.logo{font-family:"Barlow Condensed";font-weight:800;font-size:26px;letter-spacing:1px;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red);animation:blink 1.6s infinite}
+nav .links{margin-left:auto;display:flex;gap:18px;overflow-x:auto}
+nav .links a{color:var(--muted);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
+@keyframes blink{50%{opacity:.35}}
+
+/* hero */
+.hero{position:relative;padding:40px 0 0;background:radial-gradient(1200px 600px at 70% 20%,#1b2559,transparent 70%),var(--bg);overflow:hidden}
+.hero .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:30px;align-items:center}
+.onair{display:inline-flex;gap:10px;align-items:center;background:var(--red);color:#fff;font:800 18px "Barlow Condensed";letter-spacing:2px;padding:6px 14px;border-radius:6px}
+.onair:before{content:"";width:10px;height:10px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
+.hero h1{font-size:clamp(64px,12vw,128px);text-transform:uppercase;margin:18px 0 10px;letter-spacing:1px;text-shadow:0 0 40px rgba(111,227,255,.35)}
+.hero p.big{font-size:22px;max-width:520px;color:#d6dcf2}
+.rule{margin:26px 0 0;padding:18px 22px;border:1px solid var(--line);border-left:4px solid var(--holo);background:rgba(111,227,255,.06);border-radius:10px;font-size:19px}
+.clock{margin-top:26px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.clock .t{font:800 54px "Barlow Condensed";font-variant-numeric:tabular-nums;color:var(--holo);text-shadow:0 0 20px rgba(111,227,255,.5)}
+.clock small{color:var(--muted);font-size:15px;line-height:1.3}
+.stage svg{width:100%;height:auto;display:block}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-top:30px}
+.stats div{padding:22px 10px;text-align:center;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font:800 clamp(34px,6vw,52px) "Barlow Condensed";color:var(--ink)}
+.stats span{color:var(--muted);font-size:15px}
+
+/* players */
+.cast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
+.pl{background:linear-gradient(180deg,#141b3d,#0c1128);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative;overflow:hidden;min-height:260px;display:flex;flex-direction:column}
+.pl .num{position:absolute;top:10px;right:14px;font:800 44px "Barlow Condensed";color:rgba(111,227,255,.15)}
+.pl svg{width:84px;height:100px;margin-bottom:10px}
+.pl h3{font-size:34px;text-transform:uppercase}
+.pl .tag{color:var(--holo);font-weight:700;font-size:14px;margin:2px 0 8px}
+.pl p{margin:0;color:#cfd6ee;font-size:15px;line-height:1.45}
+.pl.sealed{background:repeating-linear-gradient(135deg,#0c1128 0 14px,#10173a 14px 28px);align-items:center;justify-content:center;text-align:center}
+.pl.sealed h3{color:var(--gold)}
+.pl.sealed p{color:var(--muted)}
+.novus{position:absolute;left:18px;top:52px;display:flex;gap:16px;margin-left:21px}
+.novus i{width:9px;height:9px;border-radius:50%;background:var(--c,#ff8fcf);box-shadow:0 0 10px 3px var(--c,#ff8fcf);transition:background .6s,box-shadow .6s}
+
+/* host */
+.host{background:linear-gradient(180deg,var(--deep),var(--bg))}
+.host .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.holo{aspect-ratio:1;max-width:420px;width:100%;margin:0 auto;border-radius:50%;position:relative;background:radial-gradient(circle at 50% 40%,rgba(111,227,255,.25),transparent 65%)}
+.holo svg{width:100%;height:100%;animation:flick 5s infinite}
+@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.4}95%{opacity:.9}96%{opacity:.5}}
+.press{display:grid;gap:12px;margin-top:22px}
+.press div{border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:rgba(255,255,255,.02)}
+.press b{color:var(--holo)}
+
+/* how */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px;counter-reset:s}
+.st{border:1px solid var(--line);border-radius:14px;padding:22px;background:#0c1128;counter-increment:s;position:relative}
+.st:before{content:counter(s);font:800 48px "Barlow Condensed";color:var(--holo);display:block;line-height:1}
+.st h3{font-size:28px;text-transform:uppercase;margin:6px 0}
+.st p{margin:0;color:#cfd6ee;font-size:16px}
+.st.r{border-color:rgba(255,45,69,.5);background:linear-gradient(180deg,rgba(255,45,69,.12),#0c1128)}
+.st.r:before{color:var(--red)}
+.pa{margin-top:26px;border-radius:14px;padding:22px 24px;background:#111836;border:1px dashed rgba(246,196,83,.5);font-size:18px}
+.pa b{color:var(--gold)}
+
+/* wall */
+.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.c{background:#0f1533;border-radius:14px;padding:16px 18px;border:1px solid rgba(255,255,255,.06)}
+.c .who{font-weight:700;font-size:14px;color:var(--muted)}
+.c p{margin:6px 0 0;font-size:16px}
+.c.flag{opacity:.7}
+.c.flag p{font-style:italic}
+.sample{color:var(--muted);font-size:13px;margin-top:12px}
+
+/* casting */
+.cast2{background:radial-gradient(800px 400px at 50% 0,rgba(255,45,69,.2),transparent 70%),var(--deep);text-align:center}
+.cast2 p{max-width:600px;margin:14px auto}
+form{display:flex;gap:10px;max-width:520px;margin:26px auto 0;flex-wrap:wrap;justify-content:center}
+input[type=email]{flex:1 1 260px;font:16px Karla;padding:14px 16px;border-radius:10px;border:1px solid var(--line);background:#0a0f24;color:var(--ink)}
+button{font:800 20px "Barlow Condensed";letter-spacing:1px;text-transform:uppercase;padding:14px 26px;border-radius:10px;border:0;background:var(--red);color:#fff;cursor:pointer;min-height:48px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hp{position:absolute;left:-9999px}
+.fine{color:var(--muted);font-size:13px;margin-top:14px}
+
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:grid;gap:10px}
+footer .real{color:var(--ink);font-size:16px}
+
+/* easter eggs */
+.bug{position:absolute;width:26px;height:26px;cursor:pointer;border:0;background:none;padding:0;min-height:0}
+.bug:after{content:"";position:absolute;left:8px;top:8px;width:10px;height:10px;border-radius:50%;background:#ffe9a6;box-shadow:0 0 8px 3px rgba(246,196,83,.9),0 0 26px 10px rgba(246,196,83,.3);animation:glow 3.4s infinite}
+@keyframes glow{0%,100%{opacity:.25}50%{opacity:1}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:#111836;border:1px solid var(--gold);color:var(--ink);padding:14px 20px;border-radius:12px;z-index:50;max-width:min(92vw,460px);transition:transform .4s,visibility .4s;visibility:hidden;font-size:16px;text-align:center}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+body.redlight{--bg:#1a0509;--deep:#2a0710;--line:rgba(255,45,69,.35);--holo:#ff6b7d}
+body.redlight .hero{background:radial-gradient(1200px 600px at 70% 20%,#5a0c18,transparent 70%),var(--bg)}
+@media(max-width:860px){
+ .hero .top,.host .wrap{grid-template-columns:minmax(0,1fr)}
+ .cast,.wall{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats div:nth-child(2){border-right:0}
+ nav .links{display:none}
+}
+@media(max-width:420px){.cast,.wall{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+ <a class="logo" href="#top"><i></i>REALITY CHECK</a>
+ <div class="links"><a href="#players">Players</a><a href="#host">Host</a><a href="#vote">How to vote</a><a href="#wall">Viewers</a><a href="#casting">Season 2</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+ <div class="wrap top">
+  <div>
+   <span class="onair">LIVE FROM ORBIT</span>
+   <h1>Reality<br>Check</h1>
+   <p class="big">Eight players. One flying saucer. Ten million dollars. And America decides who gets to stay.</p>
+   <div class="rule">Reality Check has many twists, but one rule will never change: <b>every round, America votes to save a player.</b></div>
+   <div class="clock"><div class="t" id="clock">24:00:00</div><small>left in this<br>round's vote</small></div>
+  </div>
+  <div class="stage" aria-hidden="true">
+   <svg viewBox="0 0 600 460">
+    <defs>
+     <radialGradient id="earth" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#3f7fd6"/><stop offset=".55" stop-color="#173a7a"/><stop offset="1" stop-color="#0a1736"/></radialGradient>
+     <linearGradient id="hull" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c8d3ee"/><stop offset="1" stop-color="#5d6a91"/></linearGradient>
+     <radialGradient id="dome" cx="50%" cy="70%" r="70%"><stop offset="0" stop-color="#bff4ff" stop-opacity=".9"/><stop offset="1" stop-color="#6fe3ff" stop-opacity=".15"/></radialGradient>
+     <filter id="gl"><feGaussianBlur stdDeviation="6"/></filter>
+    </defs>
+    <g fill="#fff" opacity=".7"><circle cx="40" cy="40" r="1.4"/><circle cx="140" cy="90" r="1"/><circle cx="520" cy="30" r="1.6"/><circle cx="440" cy="120" r="1"/><circle cx="80" cy="200" r="1.2"/><circle cx="560" cy="210" r="1"/><circle cx="300" cy="20" r="1"/></g>
+    <ellipse cx="300" cy="760" rx="560" ry="380" fill="url(#earth)"/>
+    <ellipse cx="300" cy="760" rx="560" ry="380" fill="none" stroke="#6fe3ff" stroke-opacity=".5" stroke-width="3" filter="url(#gl)"/>
+    <g id="saucer">
+     <ellipse cx="290" cy="215" rx="190" ry="34" fill="#6fe3ff" opacity=".18" filter="url(#gl)"/>
+     <path d="M150 210 Q290 120 430 210" fill="url(#dome)" stroke="#bff4ff" stroke-opacity=".6"/>
+     <ellipse cx="290" cy="212" rx="180" ry="30" fill="url(#hull)"/>
+     <ellipse cx="290" cy="222" rx="120" ry="14" fill="#2b355c"/>
+     <g fill="#f6c453"><circle cx="150" cy="214" r="4"/><circle cx="200" cy="226" r="4"/><circle cx="260" cy="232" r="4"/><circle cx="320" cy="232" r="4"/><circle cx="380" cy="226" r="4"/><circle cx="430" cy="214" r="4"/></g>
+    </g>
+    <g class="pods">
+     <circle cx="500" cy="150" r="26" fill="rgba(255,255,255,.08)" stroke="#eef3ff" stroke-width="2"/>
+     <circle cx="500" cy="150" r="26" fill="none" stroke="#ff2d45" stroke-width="2" opacity=".0" id="pod1"/>
+     <circle cx="540" cy="215" r="26" fill="rgba(255,255,255,.08)" stroke="#eef3ff" stroke-width="2"/>
+     <circle cx="540" cy="215" r="26" fill="none" stroke="#ff2d45" stroke-width="2" opacity=".0" id="pod2"/>
+     <g fill="#ff8fcf"><circle cx="495" cy="146" r="2.4"/><circle cx="505" cy="146" r="2.4"/></g>
+    </g>
+   </svg>
+  </div>
+ </div>
+ <button class="bug" style="left:6%;top:72%" aria-label="A lightning bug" data-bug="1"></button>
+ <div class="wrap stats">
+  <div><b>8</b><span>players</span></div><div><b>1</b><span>flying saucer</span></div><div><b>$10M</b><span>prize</span></div><div><b>24h</b><span>to vote, every round</span></div>
+ </div>
+</header>
+
+<section id="players"><div class="wrap">
+ <h2>Meet the players</h2>
+ <p style="color:var(--muted);max-width:620px">Eight people signed up to live on a spaceship on live TV. Here's who America meets first. Two players' files stay sealed until the season airs.</p>
+ <div class="cast" id="cast"></div>
+</div></section>
+
+<section class="host" id="host"><div class="wrap">
+ <div class="holo" aria-hidden="true">
+  <svg viewBox="0 0 300 300"><defs><pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#6fe3ff" opacity=".55"/></pattern></defs>
+   <circle cx="150" cy="105" r="48" fill="url(#scan)"/><path d="M60 260c6-70 44-100 90-100s84 30 90 100z" fill="url(#scan)"/>
+   <ellipse cx="150" cy="272" rx="110" ry="12" fill="#6fe3ff" opacity=".35"/></svg>
+ </div>
+ <div>
+  <span class="onair" style="background:#14204a;color:var(--holo)">YOUR HOST</span>
+  <h2 style="margin-top:14px">Nete Charles</h2>
+  <p>The man who dreamed up Reality Check and the calm, steady voice behind it. Players hear him through the ship's speakers and see him as a hologram on every screen aboard.</p>
+  <p>Before launch, he was on every talk show in America, promising a game where the players don't decide who stays. The country does.</p>
+  <div class="press">
+   <div><b>On elimination night</b>, Nete may tell the players how close the vote was before he says who America saved.</div>
+   <div><b>Behind him</b> is Autumn, the production assistant whose voice comes over the ship's speakers when the broadcast goes live.</div>
+  </div>
+ </div>
+</div></section>
+
+<section id="vote"><div class="wrap">
+ <h2>How America votes</h2>
+ <p style="color:var(--muted);max-width:640px">On other shows, the players pick who goes. On Reality Check, you do. And you're not voting anyone off. You're voting to save.</p>
+ <div class="steps">
+  <div class="st"><h3>Two go to the pods</h3><p>Two players float in evacuation pods outside the ship's glass wall. The pods sit outside the saucer's spin, so there's no gravity in there.</p></div>
+  <div class="st"><h3>You vote to save</h3><p>America has 24 hours to vote on which of the two to save. Not who to send home. Who to save.</p></div>
+  <div class="st"><h3>We go live</h3><p>The lights around the pods flash on like a camera flash that won't go away. It's showtime.</p></div>
+  <div class="st"><h3>Nete gives a hint</h3><p>He might tell the players how close it was before he says who won.</p></div>
+  <div class="st r"><h3>The lights turn red</h3><p>Red inside the saucer and inside both pods. The players brace for evacuation.</p></div>
+  <div class="st r"><h3>One pod goes home</h3><p>The player America didn't save is launched back down to Earth. The $10 million is gone for good.</p></div>
+ </div>
+ <div class="pa"><b>Message from Production:</b> "Game faces on. Remember, this is the first elimination of the game. Anything you say or do could be broadcast live to our millions of viewers. Look alive!"</div>
+ <p style="margin-top:22px">Think you'd survive the pod? <a href="https://marvynmylk.com/the-monster-on-tv/would-america-save-you.html">Take your turn in it</a>.</p>
+</div></section>
+
+<section id="wall" style="background:var(--deep)"><div class="wrap" style="position:relative">
+ <h2>What America is saying</h2>
+ <div class="wall" id="wallgrid"></div>
+ <p class="sample">Viewer comments are from the world of the book.</p>
+ <button class="bug" style="right:2%;top:6px" aria-label="A lightning bug" data-bug="2"></button>
+</div></section>
+
+<section class="cast2" id="casting"><div class="wrap">
+ <span class="onair">NOW CASTING</span>
+ <h2 style="margin-top:16px">Would America save you?</h2>
+ <p>Season 2 is coming. Leave your email and you'll be first to know when it launches.</p>
+ <form name="book-news" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="castform">
+  <input type="hidden" name="form-name" value="book-news">
+  <input type="hidden" name="signup-spot" value="reality-check-tv">
+  <p class="hp"><label>Leave this empty <input name="bot-field" id="botfield"></label></p>
+  <input type="email" name="email" id="castemail" required placeholder="Your email" aria-label="Email address">
+  <button type="submit">Apply</button>
+ </form>
+ <p class="fine">In the real world, this signs you up for news about <i>The Monster on TV</i> from Marvyn Mylk. No spam. Your email is never sold.</p>
+ <p id="thanks" hidden style="color:var(--gold);font-weight:700">Application received. Game faces on.</p>
+</div></section>
+
+<footer><div class="wrap">
+ <div>Reality Check is broadcast live from low Earth orbit. Votes after the 24-hour window closes don't count. Players in evacuation pods are not held by the saucer's gravity.</div>
+ <div class="real">Reality Check isn't real. It's the show inside <a href="https://marvynmylk.com/the-monster-on-tv/"><i>The Monster on TV</i></a>, a sci-fi thriller by Marvyn Mylk. <a href="https://marvynmylk.com/the-monster-on-tv/reality-check.html">Tour the ship</a>.</div>
+</div></footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const players=[
+ {n:"Lora",t:"23 · Huntsville, Alabama · Novus",p:"Her eyes glow with every feeling she has. She says she came to win.",novus:1},
+ {n:"Jonah",t:"Lineman · Tennessee",p:"Blue eyes, a groomed beard and a habit of looking across the room."},
+ {n:"Kelly",t:"Here for a good time",p:"Smiling for the cameras even when she's up for a vote."},
+ {n:"Ruby Montgomery",t:"Novus",p:"The oldest Novus person Lora has ever met."},
+ {n:"Trianna",t:"Player",p:"Jonah's teammate. A great friend to Lora. So far."},
+ {n:"Howie",t:"Player",p:"Jonah's teammate."},
+ {sealed:1},{sealed:1}
+];
+const head=`<svg viewBox="0 0 84 100"><circle cx="42" cy="32" r="22" fill="#26305a"/><path d="M6 100c3-32 18-44 36-44s33 12 36 44z" fill="#26305a"/></svg>`;
+$('#cast').innerHTML=players.map((p,i)=>p.sealed
+ ?`<div class="pl sealed"><span class="num">0${i+1}</span><h3>Sealed</h3><p>File ${i+1} opens when the season airs.</p></div>`
+ :`<div class="pl"><span class="num">0${i+1}</span>${p.novus?'<div class="novus" id="lora"><i></i><i></i></div>':''}${head}<h3>${p.n}</h3><div class="tag">${p.t}</div><p>${p.p}</p></div>`).join('');
+
+const wall=[
+ ["Dee, Birmingham","The saucer SPINS so they can walk around?? I need to lie down."],
+ ["Marcus, Knoxville","Ten million dollars and you still couldn't pay me to get in that pod."],
+ ["Pam, Tulsa","Nete Charles could read me the phone book and I'd stay up for it."],
+ ["Anonymous","Why is there a Novus on this show? Just asking.",1],
+ ["Jo, Huntsville","A Novus girl from Huntsville on primetime. Didn't think I'd live to see it."],
+ ["Ray, Columbus","My whole office has a group chat just for vote night."],
+ ["Bree, Memphis","Imagine falling for somebody on live TV with your whole family watching."],
+ ["Anonymous","Can they just turn the eyes off? Asking for my mom.",1],
+ ["Tasha, Mobile","I don't care what anybody says, I'm voting every round."]
+];
+$('#wallgrid').innerHTML=wall.map(([w,p,f])=>`<div class="c${f?' flag':''}"><div class="who">${w}</div><p>${p}</p></div>`).join('');
+
+// vote clock counts down to the next midnight, like a real 24-hour window
+const pad=n=>String(n).padStart(2,'0');
+function tick(){const d=new Date(),e=new Date(d);e.setHours(24,0,0,0);let s=Math.floor((e-d)/1000);$('#clock').textContent=pad(s/3600|0)+':'+pad(s/60%60|0)+':'+pad(s%60);}
+tick();setInterval(tick,1000);
+
+// Lora's eyes drift through her feelings
+const cols=['#ff8fcf','#ff8a8a','#5fe08a','#ffd84a','#5aa9ff','#ff8fcf'];let ci=0;
+setInterval(()=>{const l=$('#lora');if(l)l.style.setProperty('--c',cols[ci=(ci+1)%cols.length]);},2600);
+
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),4200);};
+
+// Easter egg 1: lightning bugs
+const found=new Set();
+document.querySelectorAll('.bug').forEach(b=>b.addEventListener('click',()=>{
+ found.add(b.dataset.bug);b.style.visibility='hidden';
+ toast(found.size<2?"A lightning bug. That means you're live. Smile for America. (1 of 2)":"Both bugs found. The crew left a note in this page's source code.");
+}));
+
+// Easter egg 2: type "game faces" and the lights go red
+let buf='';
+addEventListener('keydown',e=>{if(e.key.length!==1)return;buf=(buf+e.key.toLowerCase()).slice(-10);
+ if(buf==='game faces'){document.body.classList.add('redlight');['#pod1','#pod2'].forEach(s=>$(s).setAttribute('opacity','1'));toast('The lights turn red. Brace for evacuation.');setTimeout(()=>document.body.classList.remove('redlight'),7000);}
+});
+
+// Easter egg 3: a note for anyone who opens the console
+console.log('%c REALITY CHECK ','background:#ff2d45;color:#fff;font:800 20px sans-serif','\nCrew only past this point. Production keeps its door somewhere in this page\'s source.\nTry typing "game faces" on the page, too.');
+
+// In a preview, don't send the form anywhere
+$('#castform').addEventListener('submit',e=>{if(!/marvynmylk\.com$/.test(location.hostname)){e.preventDefault();$('#castform').reset();$('#thanks').hidden=false;}});
+}
+</script>
+</body>
+</html>
