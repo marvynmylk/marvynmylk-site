@@ -64,6 +64,12 @@ blockquote cite{display:block;margin-top:6px;font:700 13.5px Karla,sans-serif;fo
 .bugn{margin:0;text-align:center;font-size:15px;color:var(--muted)}.bugn b{color:var(--gold)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 /*/trail*/
+.beats{margin:30px 0;padding:26px 0 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.beats p{margin:0}.beats .b1{font:italic 400 18px/1.55 Fraunces,Georgia,serif;color:var(--muted);max-width:32ch}
+.beats .b2{margin-top:22px;font:600 clamp(25px,7vw,32px)/1.2 Fraunces,Georgia,serif;color:var(--cream)}
+.beats .b3{margin-top:14px;font:800 clamp(46px,13vw,68px)/.95 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;color:#ff2d45;text-shadow:0 0 22px rgba(255,45,69,.55),0 0 60px rgba(255,45,69,.3);opacity:0;transform:scale(.94);transition:opacity 1.1s .5s,transform 1.1s .5s}
+.beats.in .b3{opacity:1;transform:none}.beats .bc{margin-top:12px;font:700 13.5px Karla,sans-serif;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.beats .b3{opacity:1;transform:none}}
 .hero{display:flex;gap:18px;align-items:center;margin:8px 0 6px}
 .hero img{flex:none;width:118px;height:auto;border-radius:6px 10px 10px 6px;box-shadow:0 18px 40px -14px #000,0 0 50px -10px rgba(212,31,85,.6)}
 .hero p{margin:0;font-size:16px;color:var(--muted)}.hero p b{display:block;font:600 20px/1.25 Fraunces,Georgia,serif;color:var(--cream);margin-bottom:4px}
@@ -250,7 +256,8 @@ b.addEventListener('click',function(){set(true)});n.querySelector('.x').addEvent
 <h2>What it's about</h2>
 <p>Lora's glowing Novus eyes give away every feeling she has, live on camera, in front of a country that isn't sure her kind belongs. She came to win anyway.</p>
 <p>She didn't plan on falling for Jonah. And she definitely didn't plan for what's waiting on this ship.</p>
-<blockquote>My biggest nightmare has always been that I'd be some monster on TV. And here I am.<cite>Lora, The Monster on TV</cite></blockquote>
+<div class="beats" id="beats"><p class="b1">I'm just a Novus girl. And a lot of America doesn't seem to want my kind to be involved in society at all, much less on their televisions.</p>
+<p class="b2">My biggest nightmare has always been that I'd be some monster on TV.</p><p class="b3">And here I am.</p><p class="bc">Lora, The Monster on TV</p></div>
 <h2>Go down the rabbit hole</h2>
 <p>I built this little corner of the site for anyone who wants more before the book is out. Each page opens the next one. Start anywhere.</p>
 <div class="doors"><a class="door rv" href="reality-check.html"><img src="../images/share-reality-check.jpg" alt="" width="1200" height="630" loading="lazy"><span><b>How do you vote someone off a spaceship?</b><small>Inside Reality Check, the game show in orbit.</small></span></a><a class="door rv" href="novus.html"><img src="../images/share-novus.jpg" alt="" width="1200" height="630" loading="lazy"><span><b>Why do her eyes glow?</b><small>What a Novus is, and why Lora hides it.</small></span></a><a class="door rv" href="characters.html"><img src="../images/share-monster-characters.jpg" alt="" width="1200" height="630" loading="lazy"><span><b>Who is on the ship?</b><small>Lora, Jonah, Nete and the rest of the cast.</small></span></a><a class="door rv" href="would-america-save-you.html"><img src="../images/share-america-save-you.jpg" alt="" width="1200" height="630" loading="lazy"><span><b>Would America save you?</b><small>Float in the pod. Wait for the vote.</small></span></a></div>
@@ -296,7 +303,8 @@ b.addEventListener('click',function(){set(true)});n.querySelector('.x').addEvent
 t.querySelectorAll('.bugs a').forEach(function(a){if(v.indexOf(a.dataset.k)>-1){a.classList.add('lit');if(a.dataset.k===h&&fresh)a.classList.add('new')}});
 t.querySelector('.bc').textContent=Math.min(v.length,5);document.dispatchEvent(new CustomEvent('trail',{detail:v}))})();
 (function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)})})();</script>
-<script>(function(){function chk(v){if(v&&v.length>=5)document.getElementById('secret').classList.add('open')}try{chk(JSON.parse(localStorage.getItem('mmMonsterTrail')||'[]'))}catch(e){}document.addEventListener('trail',function(e){chk(e.detail)})})();</script>
+<script>(function(){var bt=document.getElementById('beats');if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){bt.classList.add('in');o.disconnect()}})},{rootMargin:'0px 0px -30% 0px'});o.observe(bt)}else bt.classList.add('in')})();
+(function(){function chk(v){if(v&&v.length>=5)document.getElementById('secret').classList.add('open')}try{chk(JSON.parse(localStorage.getItem('mmMonsterTrail')||'[]'))}catch(e){}document.addEventListener('trail',function(e){chk(e.detail)})})();</script>
 <script>
 document.querySelectorAll('form.signup').forEach(function(f){var st=f.parentNode.querySelector('.st'),b=f.querySelector('button');
 f.addEventListener('submit',async function(e){e.preventDefault();b.disabled=true;st.textContent='Adding you…';
