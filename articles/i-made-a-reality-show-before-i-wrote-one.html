@@ -65,15 +65,15 @@ h1 b{display:block;background:var(--grad);-webkit-background-clip:text;backgroun
 /* ranking game */
 .rank h3{margin:0 0 6px;font:600 22px Fraunces,Georgia,serif}
 .rank .how{font-size:16px;color:var(--muted);margin:0 0 14px}
-.pole{display:grid;gap:8px;counter-reset:r;margin:0;padding:0}
+.rk{display:grid;gap:8px;counter-reset:r;margin:0;padding:0}
 .art.rank{margin-left:-34px;padding:18px 14px}
-.pole li{list-style:none;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:14px;background:#2a2340;border:1px solid var(--line);transition:transform .25s,background .3s}
-.pole li::before{counter-increment:r;content:counter(r);flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(251,239,216,.1);font:700 14px Karla,sans-serif}
-.pole li span{flex:1 1 auto;min-width:0;font-weight:700;line-height:1.25}.pole li span small{display:block;font-weight:400;color:var(--muted);font-size:14px}
-.pole .ar{flex:none;display:flex;flex-direction:column;gap:4px;font-style:normal}
-.pole li button{width:34px;height:28px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--cream);font-size:16px;cursor:pointer}
-.pole li.out{background:rgba(212,31,85,.25);border-color:#d41f55}
-.pole ol{margin:0;padding:0}
+.rk li{list-style:none;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:14px;background:#2a2340;border:1px solid var(--line);transition:transform .25s,background .3s}
+.rk li::before{counter-increment:r;content:counter(r);flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(251,239,216,.1);font:700 14px Karla,sans-serif}
+.rk li span{flex:1 1 auto;min-width:0;font-weight:700;line-height:1.25}.rk li span small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.rk .ar{flex:none;display:flex;flex-direction:column;gap:4px;font-style:normal}
+.rk li button{width:34px;height:28px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--cream);font-size:16px;cursor:pointer}
+.rk li.out{background:rgba(212,31,85,.25);border-color:#d41f55}
+.rk ol{margin:0;padding:0}
 .fineprint{margin-top:40px}.fine{font-size:13px;line-height:1.5;color:var(--muted)}
 .verdict{min-height:1.5em;margin:14px 0 0;font-weight:700;color:#ffb3c0}
 /* tiles */
@@ -295,11 +295,11 @@ b.addEventListener('click',function(){set(true)});n.querySelector('.x').addEvent
 <section class="stop rv">
 <h2>My own show is born</h2>
 <p>In January 2018, I was watching Celebrity Big Brother when a HouseGuest said something that made a light bulb go off. I designed a game in about 45 minutes in a notebook.</p>
-<p>We played it on my college campus in Arkansas. Hundreds of students played. There were waiting lists. Here's how it works.</p>
+<p>We played it on my college campus. Hundreds of students played. There were waiting lists. Here's how it works.</p>
 <div class="art rank">
 <h3>You won the challenge. Rank them.</h3>
 <p class="how">Move players up or down. Whoever you leave at the bottom goes home.</p>
-<ol class="pole" id="pole">
+<ol class="rk" id="rk">
 <li data-k="ally"><span>Your closest ally<small>Has protected you twice</small></span><i class="ar"><button type="button" aria-label="Move up">↑</button><button type="button" aria-label="Move down">↓</button></i></li>
 <li data-k="threat"><span>The challenge beast<small>Won three in a row</small></span><i class="ar"><button type="button" aria-label="Move up">↑</button><button type="button" aria-label="Move down">↓</button></i></li>
 <li data-k="floater"><span>The floater<small>Nobody knows whose side she's on</small></span><i class="ar"><button type="button" aria-label="Move up">↑</button><button type="button" aria-label="Move down">↓</button></i></li>
@@ -313,7 +313,7 @@ b.addEventListener('click',function(){set(true)});n.querySelector('.x').addEvent
 
 <section class="stop rv">
 <h2>Three seasons on YouTube</h2>
-<p>Season 1 premiered January 25, 2019, with 13 students from my college competing for the top of the pole. I directed. By Season 2, I was hosting too, because I could say the rules in my sleep. Season 3 opened casting to everyone.</p>
+<p>Season 1 premiered in 2019, with 13 students from my college competing for the top spot. I directed. By Season 2, I was hosting too, because I could say the rules in my sleep. Season 3 opened casting to everyone.</p>
 <div class="tiles"><div><b>3</b><span>seasons</span></div><div><b>1 day</b><span>to film Seasons 1 and 2</span></div><div><b>5 days</b><span>at a lake house for Season 3</span></div></div>
 <p>Making it was its own reality show:</p>
 <div class="oops">
@@ -322,7 +322,6 @@ b.addEventListener('click',function(){set(true)});n.querySelector('.x').addEvent
 <div><em>🌊</em><span>In Season 3, a drone hit a tree and fell into the lake. A producer dove in after it.</span></div>
 <div><em>🎮</em><span>My show got added to an online reality-show simulator, next to Survivor and Big Brother.</span></div>
 </div>
-<blockquote class="q">Season 3 is like putting Season 2 on steroids.</blockquote>
 </section>
 </div>
 
@@ -366,13 +365,13 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 var names=['Kelsey','Marcus','Dani','Tre','Jo','Avery'],rot=0,w=document.getElementById('wheel'),r=document.getElementById('spinres');
 document.getElementById('spin').addEventListener('click',function(){var k=Math.floor(Math.random()*6);rot+=1440+ (360-k*60-30) - (rot%360);w.style.transform='rotate('+rot+'deg)';r.textContent='';setTimeout(function(){r.textContent=names[k]+' is nominated.'},3000)});
-var pole=document.getElementById('pole'),v=document.getElementById('verdict');
-pole.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var li=b.closest('li');
- if(b.getAttribute('aria-label')==='Move up'&&li.previousElementSibling)pole.insertBefore(li,li.previousElementSibling);
- if(b.getAttribute('aria-label')==='Move down'&&li.nextElementSibling)pole.insertBefore(li.nextElementSibling,li);
- pole.querySelectorAll('li').forEach(function(x){x.classList.remove('out')});v.textContent='';});
+var rk=document.getElementById('rk'),v=document.getElementById('verdict');
+rk.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var li=b.closest('li');
+ if(b.getAttribute('aria-label')==='Move up'&&li.previousElementSibling)rk.insertBefore(li,li.previousElementSibling);
+ if(b.getAttribute('aria-label')==='Move down'&&li.nextElementSibling)rk.insertBefore(li.nextElementSibling,li);
+ rk.querySelectorAll('li').forEach(function(x){x.classList.remove('out')});v.textContent='';});
 var says={ally:"You cut your closest ally. Bold. They'll never trust you, and neither will anyone watching.",threat:"You sent home the challenge beast. Smart. Now you're the biggest threat left.",floater:"You sent home the floater. Safe, quiet, and nobody will remember this round.",sweet:"You cut everyone's favorite. Strategically right. Socially, you just painted a target on your back.",enemy:"Revenge. It feels great, and everyone saw it coming."};
-document.getElementById('lock').addEventListener('click',function(){var lis=pole.querySelectorAll('li'),last=lis[lis.length-1];lis.forEach(function(x){x.classList.remove('out')});last.classList.add('out');v.textContent=says[last.dataset.k]+' That\'s the game.';});
+document.getElementById('lock').addEventListener('click',function(){var lis=rk.querySelectorAll('li'),last=lis[lis.length-1];lis.forEach(function(x){x.classList.remove('out')});last.classList.add('out');v.textContent=says[last.dataset.k]+' That\'s the game.';});
 })();
 </script>
 <script>
