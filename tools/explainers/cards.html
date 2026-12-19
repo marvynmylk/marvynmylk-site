@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Explainer cards for The Monster on TV. Render with: node tools/explainers/render.js -->
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=Karla:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16121f;--cream:#fbefd8;--muted:#bdb4c7;--gold:#f6c453;--red:#d41f55}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000}
+.card{width:1080px;height:1350px;position:relative;overflow:hidden;color:var(--cream);font-family:Karla,sans-serif;
+  background:
+   radial-gradient(900px 700px at 80% 30%,rgba(140,70,170,.28),transparent 70%),
+   radial-gradient(700px 600px at 10% 100%,rgba(212,31,85,.16),transparent 70%),
+   repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 26px),
+   var(--ink);margin-bottom:20px}
+.pad{position:absolute;inset:84px 84px 84px 84px;display:flex;flex-direction:column}
+h1{font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;font-size:136px;line-height:.9;letter-spacing:.5px}
+h1 .g{background:linear-gradient(90deg,#c9a7e8,#e8a3c3 55%,#f3b37a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:38px;line-height:1.3;color:var(--cream);margin-top:34px;max-width:880px}
+.lede em{font-family:Fraunces,serif;font-style:italic}
+.pill{display:inline-block;background:var(--cream);color:var(--ink);font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;font-size:40px;letter-spacing:.5px;padding:16px 32px;border-radius:999px}
+.foot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.cover{width:150px;border-radius:8px;box-shadow:0 0 60px rgba(212,31,85,.45),0 10px 30px rgba(0,0,0,.6)}
+.bug{position:absolute;width:34px;height:34px}
+.bug i{position:absolute;left:11px;top:11px;width:12px;height:12px;border-radius:50%;background:#ffe9a6;box-shadow:0 0 10px 4px rgba(246,196,83,.9),0 0 34px 12px rgba(246,196,83,.35)}
+.bug b{position:absolute;top:6px;width:12px;height:8px;border-radius:50%;background:rgba(255,255,255,.35)}
+.bug b:first-of-type{left:3px;transform:rotate(-25deg)}.bug b:last-of-type{right:3px;transform:rotate(25deg)}
+
+/* 1 compare */
+.rows{margin-top:56px;display:flex;flex-direction:column;gap:18px}
+.row{display:grid;grid-template-columns:330px 1fr;align-items:center;padding:28px 34px;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.row .s{font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;font-size:46px;color:var(--muted)}
+.row .w{font-size:36px;color:var(--muted)}
+.row.rc{background:linear-gradient(90deg,rgba(212,31,85,.28),rgba(140,70,170,.22));border:2px solid rgba(246,196,83,.7);box-shadow:0 0 50px rgba(212,31,85,.25)}
+.row.rc .s{color:var(--gold)}.row.rc .w{color:var(--cream);font-weight:700}
+
+/* 2 steps */
+.steps{margin-top:60px;display:flex;flex-direction:column;gap:34px}
+.step{display:grid;grid-template-columns:76px 1fr;gap:28px;align-items:center}
+.n{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:44px;color:var(--ink);background:var(--cream)}
+.step p{font-size:36px;line-height:1.25}
+.step.red .n{background:var(--red);color:var(--cream);box-shadow:0 0 30px rgba(212,31,85,.7)}
+.step.onair .n{background:var(--gold)}
+
+/* 3 eyes */
+.eyes{margin-top:80px;display:grid;grid-template-columns:1fr 1fr;gap:70px 40px}
+.eye{display:flex;align-items:center;gap:30px}
+.eye .d{width:96px;height:96px;border-radius:50%;flex:none;background:radial-gradient(circle,#fff 0 18%,var(--c) 42%,rgba(0,0,0,.6) 72%);box-shadow:0 0 40px 10px color-mix(in srgb,var(--c) 55%,transparent),0 0 0 3px rgba(0,0,0,.5)}
+.eye .t{font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;font-size:62px;line-height:1}
+.eye .m{font-size:36px;color:var(--muted);margin-top:4px}
+
+/* 4 cast */
+.cast{margin-top:52px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.p{height:290px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:18px 10px 22px;position:relative;overflow:hidden}
+.p svg{position:absolute;top:20px;left:50%;transform:translateX(-50%);width:100px;height:125px}
+.p .nm{font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;font-size:40px;line-height:1}
+.p .rl{font-size:22px;color:var(--muted);text-align:center;margin-top:6px;line-height:1.2}
+.p.lora{border:2px solid #ff8fcf;box-shadow:0 0 40px rgba(255,143,207,.25)}
+.p.q{border:2px dashed rgba(246,196,83,.6);background:rgba(246,196,83,.05)}
+.p.q .nm{color:var(--gold);font-size:90px;position:absolute;top:40px}
+.host{margin-top:26px;display:flex;align-items:center;gap:26px;padding:24px 30px;border-radius:20px;background:linear-gradient(90deg,rgba(90,169,255,.16),rgba(90,169,255,.04));border:1px solid rgba(90,169,255,.4)}
+.host .nm{font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;font-size:46px}
+.host .rl{font-size:30px;color:var(--muted)}
+.holo{width:64px;height:64px;border-radius:50%;flex:none;background:repeating-linear-gradient(0deg,rgba(90,169,255,.9) 0 3px,rgba(90,169,255,.3) 3px 6px);box-shadow:0 0 30px rgba(90,169,255,.6)}
+
+/* 5 gravity */
+.diag{margin:40px auto 0;width:912px;height:636px}
+
+/* 6 bug */
+.bigbug{position:absolute;right:120px;top:520px;width:300px;height:300px}
+.bigbug i{position:absolute;inset:95px;border-radius:50%;background:#fff3c4;box-shadow:0 0 60px 30px rgba(246,196,83,.85),0 0 220px 90px rgba(246,196,83,.35)}
+.bigbug b{position:absolute;top:40px;width:110px;height:70px;border-radius:50%;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.3)}
+.bigbug b:first-of-type{left:6px;transform:rotate(-28deg)}.bigbug b:last-of-type{right:6px;transform:rotate(28deg)}
+.live{display:inline-flex;align-items:center;gap:14px;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:44px;color:var(--cream);background:var(--red);padding:10px 24px;border-radius:10px;letter-spacing:2px}
+.live:before{content:"";width:18px;height:18px;border-radius:50%;background:#fff}
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="card" id="vote-to-save">
+ <div class="bug" style="right:58px;top:690px"><b></b><b></b><i></i></div>
+ <div class="pad">
+  <h1>America votes<br><span class="g">to save.</span></h1>
+  <p class="lede">Not to evict. That's the one rule on <em>Reality Check</em>, the show inside my novel.</p>
+  <div class="rows">
+   <div class="row"><div class="s">Big Brother</div><div class="w">The houseguests vote to evict</div></div>
+   <div class="row"><div class="s">Survivor</div><div class="w">The tribe votes at Tribal Council</div></div>
+   <div class="row"><div class="s">The Traitors</div><div class="w">The players vote to banish</div></div>
+   <div class="row rc"><div class="s">Reality Check</div><div class="w">America votes to save, every round</div></div>
+  </div>
+  <div class="foot"><span class="pill">The Monster on TV</span><img class="cover" src="../../images/monster-on-tv-cover.jpg"></div>
+ </div>
+</section>
+
+<!-- 2 -->
+<section class="card" id="elimination">
+ <div class="bug" style="left:40px;top:1180px"><b></b><b></b><i></i></div>
+ <div class="pad">
+  <h1>How you get<br><span class="g">sent home</span></h1>
+  <div class="steps">
+   <div class="step"><div class="n">1</div><p>Two players float in evacuation pods outside the ship's glass wall.</p></div>
+   <div class="step"><div class="n">2</div><p>America votes for 24 hours on which one to <b>save</b>.</p></div>
+   <div class="step onair"><div class="n">3</div><p>The lights flash on. It's live, in front of millions.</p></div>
+   <div class="step"><div class="n">4</div><p>Host Nete Charles hints how close the vote was.</p></div>
+   <div class="step red"><div class="n">5</div><p>The lights turn red. Both players brace.</p></div>
+   <div class="step"><div class="n">6</div><p>One pod launches home. The $10 million is gone for good.</p></div>
+  </div>
+  <div class="foot"><span class="pill">Reality Check · Elimination night</span><img class="cover" src="../../images/monster-on-tv-cover.jpg"></div>
+ </div>
+</section>
+
+<!-- 3 -->
+<section class="card" id="novus-colors">
+ <div class="bug" style="right:300px;top:150px"><b></b><b></b><i></i></div>
+ <div class="pad">
+  <h1>Her eyes<br><span class="g">say everything</span></h1>
+  <p class="lede">Lora is Novus. Her pupils glow with whatever she feels, live on camera, with no way to turn it off.</p>
+  <div class="eyes">
+   <div class="eye" style="--c:#ff8fcf"><div class="d"></div><div><div class="t">Pink</div><div class="m">attraction</div></div></div>
+   <div class="eye" style="--c:#ff8a8a"><div class="d"></div><div><div class="t">Soft red</div><div class="m">anxiety</div></div></div>
+   <div class="eye" style="--c:#ff2d45"><div class="d"></div><div><div class="t">Red</div><div class="m">anger</div></div></div>
+   <div class="eye" style="--c:#5aa9ff"><div class="d"></div><div><div class="t">Blue</div><div class="m">grief</div></div></div>
+   <div class="eye" style="--c:#ffd84a"><div class="d"></div><div><div class="t">Yellow</div><div class="m">fear</div></div></div>
+   <div class="eye" style="--c:#5fe08a"><div class="d"></div><div><div class="t">Green</div><div class="m">excitement</div></div></div>
+  </div>
+  <div class="foot"><span class="pill">Feel two at once? They mix.</span><img class="cover" src="../../images/monster-on-tv-cover.jpg"></div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="card" id="cast">
+ <div class="bug" style="right:46px;top:96px"><b></b><b></b><i></i></div>
+ <div class="pad">
+  <h1>Who's on<br><span class="g">the ship</span></h1>
+  <p class="lede">Eight players. One flying saucer. Ten million dollars.</p>
+  <div class="cast">
+   <div class="p lora"><svg viewBox="0 0 120 150"><circle cx="60" cy="48" r="34" fill="#3a3049"/><path d="M8 150c4-46 26-62 52-62s48 16 52 62z" fill="#3a3049"/><circle cx="48" cy="48" r="5" fill="#ff8fcf"/><circle cx="72" cy="48" r="5" fill="#ff8fcf"/><circle cx="48" cy="48" r="13" fill="#ff8fcf" opacity=".25"/><circle cx="72" cy="48" r="13" fill="#ff8fcf" opacity=".25"/></svg><div class="nm">Lora</div><div class="rl">Novus · Huntsville</div></div>
+   <div class="p"><svg viewBox="0 0 120 150"><circle cx="60" cy="48" r="34" fill="#3a3049"/><path d="M8 150c4-46 26-62 52-62s48 16 52 62z" fill="#3a3049"/></svg><div class="nm">Jonah</div><div class="rl">Lineman · Tennessee</div></div>
+   <div class="p"><svg viewBox="0 0 120 150"><circle cx="60" cy="48" r="34" fill="#3a3049"/><path d="M8 150c4-46 26-62 52-62s48 16 52 62z" fill="#3a3049"/></svg><div class="nm">Kelly</div><div class="rl">Lora's first opponent</div></div>
+   <div class="p"><svg viewBox="0 0 120 150"><circle cx="60" cy="48" r="34" fill="#3a3049"/><path d="M8 150c4-46 26-62 52-62s48 16 52 62z" fill="#3a3049"/></svg><div class="nm">Ruby</div><div class="rl">Novus</div></div>
+   <div class="p"><svg viewBox="0 0 120 150"><circle cx="60" cy="48" r="34" fill="#3a3049"/><path d="M8 150c4-46 26-62 52-62s48 16 52 62z" fill="#3a3049"/></svg><div class="nm">Trianna</div><div class="rl">Jonah's teammate</div></div>
+   <div class="p"><svg viewBox="0 0 120 150"><circle cx="60" cy="48" r="34" fill="#3a3049"/><path d="M8 150c4-46 26-62 52-62s48 16 52 62z" fill="#3a3049"/></svg><div class="nm">Howie</div><div class="rl">Jonah's teammate</div></div>
+   <div class="p q"><div class="nm">?</div><div class="rl">Meet them in the book</div></div>
+   <div class="p q"><div class="nm">?</div><div class="rl">Meet them in the book</div></div>
+  </div>
+  <div class="host"><div class="holo"></div><div><div class="nm">Nete Charles</div><div class="rl">Host and creator. A calm voice and a hologram on every screen.</div></div></div>
+ </div>
+</section>
+
+<!-- 5 -->
+<section class="card" id="gravity">
+ <div class="bug" style="left:470px;top:1210px"><b></b><b></b><i></i></div>
+ <div class="pad">
+  <h1>Why the pods<br><span class="g">float</span></h1>
+  <svg class="diag" viewBox="0 0 860 600">
+   <defs>
+    <radialGradient id="sg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3a2d4f"/><stop offset="1" stop-color="#211a2e"/></radialGradient>
+    <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f6c453"/></marker>
+   </defs>
+   <circle cx="330" cy="300" r="230" fill="url(#sg)" stroke="#c9a7e8" stroke-width="4"/>
+   <circle cx="330" cy="300" r="70" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2"/>
+   <path d="M330 42 A258 258 0 0 1 572 210" fill="none" stroke="#f6c453" stroke-width="6" marker-end="url(#ar)"/>
+   <path d="M330 558 A258 258 0 0 1 88 390" fill="none" stroke="#f6c453" stroke-width="6" marker-end="url(#ar)"/>
+   <!-- people standing on the rim, feet outward -->
+   <g fill="#fbefd8">
+    <g transform="rotate(200 330 300)"><circle cx="330" cy="108" r="11"/><rect x="323" y="119" width="14" height="40" rx="6"/></g>
+    <g transform="rotate(250 330 300)"><circle cx="330" cy="108" r="11"/><rect x="323" y="119" width="14" height="40" rx="6"/></g>
+    <g transform="rotate(320 330 300)"><circle cx="330" cy="108" r="11"/><rect x="323" y="119" width="14" height="40" rx="6"/></g>
+   </g>
+   <!-- glass wall -->
+   <path d="M543 205 A230 230 0 0 1 543 395" fill="none" stroke="#5aa9ff" stroke-width="10" opacity=".8"/>
+   <!-- pods -->
+   <g><circle cx="700" cy="230" r="58" fill="rgba(255,255,255,.06)" stroke="#fbefd8" stroke-width="3"/>
+    <g transform="rotate(-35 700 230)" fill="#ff8fcf"><circle cx="700" cy="208" r="10"/><rect x="694" y="218" width="12" height="34" rx="6"/></g></g>
+   <g><circle cx="720" cy="390" r="58" fill="rgba(255,255,255,.06)" stroke="#fbefd8" stroke-width="3"/>
+    <g transform="rotate(50 720 390)" fill="#fbefd8"><circle cx="720" cy="368" r="10"/><rect x="714" y="378" width="12" height="34" rx="6"/></g></g>
+   <text x="330" y="292" text-anchor="middle" fill="#bdb4c7" font-family="Barlow Condensed" font-weight="800" font-size="34">THE SAUCER</text>
+   <text x="330" y="326" text-anchor="middle" fill="#bdb4c7" font-family="Karla" font-size="24">spins slowly</text>
+   <text x="710" y="500" text-anchor="middle" fill="#bdb4c7" font-family="Barlow Condensed" font-weight="800" font-size="34">THE PODS</text>
+   <text x="710" y="532" text-anchor="middle" fill="#bdb4c7" font-family="Karla" font-size="24">outside the spin</text>
+  </svg>
+  <p class="lede" style="margin-top:20px">The saucer turns as it circles the Earth, and that spin keeps everyone's feet on the floor. The pods sit outside the spin, so whoever's up for elimination floats.</p>
+  <div class="foot"><span class="pill">Reality Check · Filmed in orbit</span><img class="cover" src="../../images/monster-on-tv-cover.jpg"></div>
+ </div>
+</section>
+
+<!-- 6 -->
+<section class="card" id="lightning-bug">
+ <div class="bigbug"><b></b><b></b><i></i></div>
+ <div class="pad">
+  <h1>See a<br>lightning bug?<br><span class="g">You're live.</span></h1>
+  <p class="lede" style="max-width:560px">On the ship, a lightning bug means right now, on camera, in front of millions.</p>
+  <p class="lede" style="max-width:560px;margin-top:26px">I hid five of them on my website. Find them all and you'll learn the trick Lora uses to hide her eyes.</p>
+  <div style="margin-top:40px"><span class="live">LIVE</span></div>
+  <div class="foot"><span class="pill">The Monster on TV</span><img class="cover" src="../../images/monster-on-tv-cover.jpg"></div>
+ </div>
+</section>
+
+</body>
+</html>
