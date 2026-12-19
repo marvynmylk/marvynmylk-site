@@ -295,7 +295,7 @@ b.addEventListener('click',function(){set(true)});n.querySelector('.x').addEvent
 <section class="stop rv">
 <h2>My own show is born</h2>
 <p>In January 2018, I was watching Celebrity Big Brother when a HouseGuest said something that made a light bulb go off. I designed a game in about 45 minutes in a notebook.</p>
-<p>We played it on my college campus in Arkansas. Hundreds of students played. There were waiting lists. Here's how it works.</p>
+<p>We played it on my college campus. Hundreds of students played. There were waiting lists. Here's how it works.</p>
 <div class="art rank">
 <h3>You won the challenge. Rank them.</h3>
 <p class="how">Move players up or down. Whoever you leave at the bottom goes home.</p>
@@ -371,7 +371,7 @@ rk.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)r
  if(b.getAttribute('aria-label')==='Move down'&&li.nextElementSibling)rk.insertBefore(li.nextElementSibling,li);
  rk.querySelectorAll('li').forEach(function(x){x.classList.remove('out')});v.textContent='';});
 var says={ally:"You cut your closest ally. Bold. They'll never trust you, and neither will anyone watching.",threat:"You sent home the challenge beast. Smart. Now you're the biggest threat left.",floater:"You sent home the floater. Safe, quiet, and nobody will remember this round.",sweet:"You cut everyone's favorite. Strategically right. Socially, you just painted a target on your back.",enemy:"Revenge. It feels great, and everyone saw it coming."};
-document.getElementById('lock').addEventListener('click',function(){var lis=pole.querySelectorAll('li'),last=lis[lis.length-1];lis.forEach(function(x){x.classList.remove('out')});last.classList.add('out');v.textContent=says[last.dataset.k]+' That\'s the game.';});
+document.getElementById('lock').addEventListener('click',function(){var lis=rk.querySelectorAll('li'),last=lis[lis.length-1];lis.forEach(function(x){x.classList.remove('out')});last.classList.add('out');v.textContent=says[last.dataset.k]+' That\'s the game.';});
 })();
 </script>
 <script>
