@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="Marvyn Mylk">
 <meta property="og:url" content="https://marvynmylk.com/articles/i-made-a-reality-show-before-i-wrote-one.html">
 <meta property="og:title" content="I made a reality show before I wrote one.">
-<meta property="og:description" content="Notebooks, Sims seasons, an online game, three seasons of my own show. And now a book.">
+<meta property="og:description" content="Notebooks, Sims seasons, an online game, three seasons of my own show on YouTube. And now a book.">
 <meta property="og:image" content="https://marvynmylk.com/images/share-reality-show.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -293,9 +293,9 @@ b.addEventListener('click',function(){set(true)});n.querySelector('.x').addEvent
 </section>
 
 <section class="stop rv">
-<h2>My own game is born</h2>
-<p>In January 2018, I was watching Celebrity Big Brother when a HouseGuest said they felt like they were at the very bottom. I just immediately had a light bulb go off. I designed a game in about 45 minutes in a notebook.</p>
-<p>We played it on my college campus. Hundreds of students played. There were waiting lists. Here's how it works.</p>
+<h2>My own show is born</h2>
+<p>In January 2018, I was watching Celebrity Big Brother when a HouseGuest said something that made a light bulb go off. I designed a game in about 45 minutes in a notebook.</p>
+<p>We played it on my college campus in Arkansas. Hundreds of students played. There were waiting lists. Here's how it works.</p>
 <div class="art rank">
 <h3>You won the challenge. Rank them.</h3>
 <p class="how">Move players up or down. Whoever you leave at the bottom goes home.</p>
@@ -320,6 +320,7 @@ b.addEventListener('click',function(){set(true)});n.querySelector('.x').addEvent
 <div><em>⛈️</em><span>Season 2 was filmed in one day, 8 a.m. to about 11:30 p.m. A storm knocked out the power.</span></div>
 <div><em>📷</em><span>A camera died. A drone got lost in the trees.</span></div>
 <div><em>🌊</em><span>In Season 3, a drone hit a tree and fell into the lake. A producer dove in after it.</span></div>
+<div><em>🎮</em><span>My show got added to an online reality-show simulator, next to Survivor and Big Brother.</span></div>
 </div>
 </section>
 </div>
@@ -370,7 +371,7 @@ rk.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)r
  if(b.getAttribute('aria-label')==='Move down'&&li.nextElementSibling)rk.insertBefore(li.nextElementSibling,li);
  rk.querySelectorAll('li').forEach(function(x){x.classList.remove('out')});v.textContent='';});
 var says={ally:"You cut your closest ally. Bold. They'll never trust you, and neither will anyone watching.",threat:"You sent home the challenge beast. Smart. Now you're the biggest threat left.",floater:"You sent home the floater. Safe, quiet, and nobody will remember this round.",sweet:"You cut everyone's favorite. Strategically right. Socially, you just painted a target on your back.",enemy:"Revenge. It feels great, and everyone saw it coming."};
-document.getElementById('lock').addEventListener('click',function(){var lis=rk.querySelectorAll('li'),last=lis[lis.length-1];lis.forEach(function(x){x.classList.remove('out')});last.classList.add('out');v.textContent=says[last.dataset.k]+' That\'s the game.';});
+document.getElementById('lock').addEventListener('click',function(){var lis=pole.querySelectorAll('li'),last=lis[lis.length-1];lis.forEach(function(x){x.classList.remove('out')});last.classList.add('out');v.textContent=says[last.dataset.k]+' That\'s the game.';});
 })();
 </script>
 <script>
