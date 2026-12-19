@@ -61,6 +61,19 @@ def apply(s, root, cur):
     if jp:
         s = re.sub(r'(<h2 id="join-h">.*?</h2>\s*)<p>.*?</p>', lambda m: m.group(1) + '<p>' + jp.group(1) + '</p>', s, count=1, flags=re.S)
     s = re.sub(r'(<form class="signup".*?<button type="submit">)[^<]*(</button>)', r'\1Count me in\2', s, count=1, flags=re.S)
+    # optional book club interest form instead of the email sign-up: <meta name="mm:join-form" content="book-club"> (still one form per page)
+    if re.search(r'<meta name="mm:join-form" content="book-club">', s):
+        s = re.sub(r'(<form class="signup") name="book-news"', r'\1 name="book-club"', s, count=1)
+        s = s.replace('<input type="hidden" name="form-name" value="book-news">', '<input type="hidden" name="form-name" value="book-club">', 1)
+        if 'id="jname"' not in s:
+            hid = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)'
+            nm = f'<label for="jname" style="{hid}">Your name</label><input id="jname" name="name" type="text" placeholder="Your name" autocomplete="name">'
+            more = (f'<label for="jclub" style="{hid}">Book club and town (optional)</label><input id="jclub" name="club" type="text" placeholder="Book club and town (optional)">'
+                    f'<label for="jnote" style="{hid}">Anything else (optional)</label><textarea id="jnote" name="note" rows="3" placeholder="Anything you want me to know (optional)"></textarea>')
+            s = re.sub(r'(<form class="signup" name="book-club".*?)(<label for="jemail")', lambda m: m.group(1) + nm + m.group(2), s, count=1, flags=re.S)
+            s = re.sub(r'(<form class="signup" name="book-club".*?<input id="jemail"[^>]*>)', lambda m: m.group(1) + more, s, count=1, flags=re.S)
+        s = re.sub(r'(<form class="signup" name="book-club".*?<button type="submit">)[^<]*(</button>)', r'\1Send\2', s, count=1, flags=re.S)
+        s = s.replace('<p class="fine2">No spam. I\'ll never sell your email.</p>', '<p class="fine2">No dates needed yet. I\'ll write back.</p>', 1)
     # 3. Monster-only chips and book strip
     s = re.sub(r'(,Y=)\[.*?\](,B=)\[\[.*?\]\]', lambda m: m.group(1) + json.dumps(ORB_YOU) + m.group(2) + json.dumps(ORB_BOOKS), s, count=1, flags=re.S)
     s = re.sub(r'<!--bks-->.*?<!--/bks-->', f'<!--bks--><a class="bks" href="{root}about/"><span class="cv2"><img src="{root}images/monster-on-tv-cover.jpg" alt="The Monster on TV" width="38" height="57" loading="lazy"></span><span><b>The Monster on TV</b><small>A sci-fi thriller. Coming soon.</small></span></a><!--/bks-->', s, count=1, flags=re.S)
