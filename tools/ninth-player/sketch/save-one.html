@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Save One preview</title>
+<meta name="claude:search" content="A clickable preview of Save One, a 24-hour online vote where four creators compete and each visitor saves one. Shows the voting screen, the winner, the casting form and a sample approval sheet. Very dark, calm look with four large silhouettes with glowing eyes. Earlier called The Ninth Player, also known as the creator show.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#0c0a12;color:#fbefd8;font:17px/1.45 Karla,Arial,sans-serif}
+nav{display:flex;gap:4px;padding:6px 12px;background:#1b1725;justify-content:center}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 13px;border-radius:10px;color:#cfc6d8;font-size:15px;text-decoration:none}nav a[aria-current]{background:#352d47;color:#fff;font-weight:700}
+main{max-width:460px;margin:0 auto;padding:18px 18px 56px}
+h1,h2{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:1;margin:0}
+h1{font-size:54px}h2{font-size:34px}p{margin:8px 0 0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px}
+.clk{font:800 30px/1.1 "Barlow Condensed",Impact,sans-serif;font-variant-numeric:tabular-nums;color:#f6c453;text-align:right}.clk small{display:block;font:400 15px/1.2 Karla,sans-serif;color:#cfc6d8}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.who{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:700 17px/1.2 Karla,sans-serif;text-align:left;cursor:pointer}
+.pic{display:block;position:relative;aspect-ratio:1/.92;border-radius:16px;overflow:hidden;background:#231d30;outline:3px solid transparent;transition:opacity .3s,outline-color .3s}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}.who>span:last-child{display:block;margin-top:7px}
+.pic b{position:absolute;left:12px;bottom:8px;font:800 42px/1 "Barlow Condensed",Impact,sans-serif;color:#fff}
+.chosen .who:not([aria-pressed=true]) .pic{opacity:.45}.who[aria-pressed=true] .pic{outline-color:#fbefd8}.who:focus-visible{outline:none}.who:focus-visible .pic{outline-color:#8ec5ff}
+.voted .who .pic{opacity:1!important}
+#panel{min-height:168px;padding-top:16px}#panel p{margin:0 0 12px}
+.b{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin:0 0 6px;padding:8px 16px;border:0;border-radius:14px;background:#fbefd8;color:#16121f;font:700 18px/1.2 Karla,sans-serif;text-decoration:none;cursor:pointer}
+.l{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;border:0;background:none;color:#fbefd8;font:400 16px/1.3 Karla,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.b:focus-visible,.l:focus-visible,nav a:focus-visible{outline:3px solid #8ec5ff;outline-offset:2px}
+.cta{margin-top:44px;padding-top:34px;border-top:1px solid #352d47}.cta .b{margin-top:16px}
+.big .pic{aspect-ratio:1/.86}.others{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}.others a{color:inherit;font-size:15px;line-height:1.25}.others .pic{margin-bottom:6px;border-radius:12px}
+ul{margin:18px 0 26px;padding:0;list-style:none}li{padding:11px 0;border-top:1px solid #352d47}
+label{display:block;margin:0 0 16px;font-weight:700}input:not([type=checkbox]){display:block;width:100%;margin-top:6px;padding:13px;border:1px solid #6b6080;border-radius:12px;background:#15111d;color:#fbefd8;font:400 17px Karla,sans-serif}
+.sheet{overflow-x:auto;margin:18px 0;background:#fff;border-radius:8px}table{border-collapse:collapse;width:100%;color:#1f1f1f;font:15px/1.3 Arial,sans-serif}td,th{border:1px solid #d5d8dc;padding:8px;text-align:left}th{background:#eef1f4}
+td button{width:48px;height:44px;border:1px solid #8a9096;border-radius:8px;background:#fff;font-size:21px;cursor:pointer}td button[aria-pressed=true]{background:#d7f0dc;border-color:#2c7a43}
+.n{font-size:15px;color:#cfc6d8}
+@media(max-width:359px){h1{font-size:42px}nav a{padding:0 9px;white-space:nowrap;font-size:14px}.clk{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<nav aria-label="Parts of the preview"><a href="#vote">Vote</a><a href="#winner">Winner</a><a href="#cast">Get cast</a><a href="#sheet">Your sheet</a></nav>
+<main>
+<section id="v-vote"><div class="top"><h1>Save one.</h1><div class="clk"><span id="clk">23:14:08</span><small>left to vote</small></div></div>
+<div class="four" id="four"></div><div id="panel" aria-live="polite"></div>
+<div class="cta"><h2>Want to be next?</h2><p>Four new creators every week. Your people vote for 24 hours.</p><a class="b" href="#cast">Get cast</a></div>
+<p class="n">Sample creators. Nothing here is live.</p></section>
+<section id="v-winner" hidden><h1 id="wh"></h1><p id="wp"></p><div class="big" id="wpic" style="margin:16px 0"></div><a class="b" href="https://www.instagram.com/" target="_blank" rel="noopener">Follow them on Instagram</a>
+<h2 style="margin-top:34px">Meet the other three</h2><div class="others" id="others"></div>
+<div class="cta"><h2>Next vote opens Thursday</h2><p>Four new creators. 7 PM Central.</p><a class="b" href="#cast">Get cast</a></div></section>
+<section id="v-cast" hidden><h1>Get cast.</h1><p>Four creators. 24 hours. Your people vote to save you.</p>
+<ul><li><b>New people see you.</b> Everybody who votes meets the other three.</li><li><b>Your post is made for you.</b> A graphic and a link, ready to share.</li><li><b>Win a signed copy</b> of The Monster on TV and the top spot on the page all week.</li></ul>
+<form id="form"><label>Your name or handle<input id="c1" maxlength="32" required></label><label>Your main page<input id="c2" placeholder="tiktok.com/@you" required></label><label>What is it about?<input id="c3" maxlength="40" placeholder="Survivor recaps" required></label><label>Why should they save you?<input id="c4" maxlength="80" required></label><label>A photo of you<input id="c5" type="file" accept="image/*"></label><label>Your email<input id="c6" type="email" required></label><button class="b">Send it</button><p class="n">It's free. Nobody pays or gets paid. You need to be 18 or older.</p></form><p id="sent" role="status"></p></section>
+<section id="v-sheet" hidden><h1>You tap thumbs up.</h1><p id="ss" role="status"></p><div class="sheet"><table><thead><tr><th>OK?</th><th>Name</th><th>About</th><th>Followers</th></tr></thead><tbody id="rows"></tbody></table></div><p class="n">A sample of the Google Sheet with made-up people. Everybody who fills out the form lands here.</p></section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),BODY='M82 118h36v36c22 6 42 18 48 50H34c6-32 26-44 48-50z',
+C=[{n:'Horror reader',a:'Scary books and scarier opinions',q:'If I go home, who screams at the twist?',g:'#ff8ab8',p:27,w:'TikTok',h:'M100 40c-36 0-50 24-50 56 0 26-2 44-10 58 16 6 30 2 38-4 12 6 32 6 44 0 8 6 22 10 38 4-8-14-10-32-10-58 0-32-14-56-50-56z'},
+{n:'Drag Race recapper',a:'Every episode, full commitment',q:'I brought an outfit for this.',g:'#6ee7a0',p:23,w:'YouTube',h:'M62 60c-6-18 14-30 28-20 10-10 34-10 42 2 16-2 22 14 14 26 4 40-10 76-46 76S54 108 62 60z'},
+{n:'Survivor superfan',a:'Knows every boot order by heart',q:'I have trained for this on my couch since I was nine.',g:'#f6c453',p:31,w:'Instagram',h:'M100 26c12 0 20 8 18 18 20 6 28 24 28 48 0 30-18 52-46 52s-46-22-46-52c0-24 8-42 28-48-2-10 6-18 18-18z'},
+{n:'Sci-fi podcaster',a:'Two hours on one alien',q:'I am the only one who read the ship manual.',g:'#8ec5ff',p:19,w:'Threads',h:'M100 44c-30 0-44 20-44 48 0 30 18 52 44 52s44-22 44-52c0-28-14-48-44-48z'}];
+const face=(c,x='')=>`<span class="pic"><svg viewBox="22 22 156 143" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#08060c" d="${BODY}"/><path fill="#08060c" d="${c.h}"/>${[83,117].map(e=>`<circle cx="${e}" cy="92" r="11" fill="${c.g}" opacity=".25"/><circle cx="${e}" cy="92" r="5.5" fill="${c.g}"/>`).join('')}</svg>${x}</span>`;
+let pick=-1,voted=false;const top=C[2];
+function draw(){
+ const f=$('four');f.className='four'+(pick>-1?' chosen':'')+(voted?' voted':'');
+ f.innerHTML=C.map((c,i)=>`<button class="who" id="w${i}" aria-pressed="${pick===i}">${face(c,voted?`<b>${c.p}%</b>`:'')}<span>${c.n}</span></button>`).join('');
+ C.forEach((c,i)=>$('w'+i).onclick=()=>{if(!voted)pick=i;else look=i;draw();$('w'+i).focus({preventScroll:true})});
+ const c=C[pick],p=$('panel');
+ if(voted){const d=top.p-c.p;const o=look>-1&&look!==pick?C[look]:null;
+  p.innerHTML=o?`<p><b>${o.a}.</b> “${o.q}”</p><a class="b" href="https://www.${o.w.toLowerCase()}.com/" target="_blank" rel="noopener">Follow on ${o.w}</a>`:`<p><b>You saved the ${c.n}.</b> ${d?`They're ${d} points behind.`:'They\'re winning right now.'}</p><button class="b" id="sh">Get them more votes</button><a class="l" href="https://www.${c.w.toLowerCase()}.com/" target="_blank" rel="noopener">Follow on ${c.w}</a>`;
+  if($('sh'))$('sh').onclick=e=>{e.target.textContent='On the real page this opens your texts'};return}
+ p.innerHTML=c?`<p><b>${c.a}.</b> “${c.q}”</p><button class="b" id="go">Save the ${c.n}</button><a class="l" href="https://www.${c.w.toLowerCase()}.com/" target="_blank" rel="noopener">See their page</a>`:'<p>Tap a face to meet them.</p>';
+ if(c)$('go').onclick=()=>{voted=true;look=-1;draw()}
+}
+let look=-1;draw();
+let t=23*3600+14*60+8;setInterval(()=>{t--;$('clk').textContent=[t/3600|0,(t%3600)/60|0,t%60].map(x=>String(x).padStart(2,'0')).join(':')},1000);
+$('wh').textContent=top.n+' wins.';$('wp').textContent='Saved by '+top.p+'% of voters.';$('wpic').innerHTML=face(top);
+$('others').innerHTML=C.filter(c=>c!==top).map(c=>`<a href="https://www.${c.w.toLowerCase()}.com/" target="_blank" rel="noopener">${face(c)}${c.n}</a>`).join('');
+$('form').onsubmit=e=>{e.preventDefault();$('form').hidden=true;$('sent').innerHTML='<b>Got it.</b> You\'ll hear from me if you\'re in the next four.'};
+const R=[...C.map((c,i)=>[c.n,c.a,['4,100','2,900','3,800','3,000'][i]]),['Romance reader','Crying about fictional men','9,400']],on=[1,1,1,0,0];
+function rows(){$('rows').innerHTML=R.map((r,i)=>`<tr><td><button id="r${i}" aria-label="Thumbs up for ${r[0]}" aria-pressed="${!!on[i]}">${on[i]?'👍':''}</button></td>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('');R.forEach((_,i)=>$('r'+i).onclick=()=>{on[i]=!on[i];rows();$('r'+i).focus()});
+ const n=on.filter(Boolean).length;$('ss').textContent=n<4?`${n} of 4 picked. ${4-n} more and the next vote schedules itself.`:n===4?'That\'s four. Their vote opens Thursday at 7 PM, all on its own.':'The first four go Thursday. The next one waits for the week after.'}rows();
+const V=['vote','winner','cast','sheet'];function go(){const h=V.includes(location.hash.slice(1))?location.hash.slice(1):'vote';V.forEach(v=>$('v-'+v).hidden=v!==h);document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+h));scrollTo(0,0)}addEventListener('hashchange',go);go();
+}</script></body></html>
