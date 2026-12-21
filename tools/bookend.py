@@ -17,6 +17,8 @@ CSS = '''/*bkend*/.bkr{margin:30px 0 0}.bkr h3{margin:0 0 10px;font:600 20px/1.2
 .bkr a b{display:block;font:600 15.5px/1.25 "Fraunces",Georgia,serif}/*/bkend*/
 '''
 
+OWN = '<meta name="mm:join-form" content="own">'   # the page has its own form (the casting call), so tools/reviewend.py takes the sign-up out
+
 def is_book(s): return MARK in s
 
 def _book_pages():

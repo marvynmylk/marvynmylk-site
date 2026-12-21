@@ -15,7 +15,7 @@ def _keep_one(s, block):
     if i < 0: return s
     j = i + len(block)
     return s[:j] + s[j:].replace(block, '')
-MARKS = ('<meta name="mm:ending" content="review">', '<meta name="mm:ending" content="reader">')
+MARKS = ('<meta name="mm:ending" content="review">', '<meta name="mm:ending" content="reader">', '<meta name="mm:join-form" content="own">')
 
 def is_review(s): return any(m in s for m in MARKS)
 
