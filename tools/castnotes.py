@@ -2,6 +2,7 @@
 In the light you read what they'd let someone find. Turn the light off and the rest shows.
 Usage: python3 tools/castnotes.py            writes every page in CAST, then runs page_end.py on each
 To add a player: add an entry to CAST (notes, fonts, colors) and set 'open' for them in WALL.
+HOLD: these pages show the March 9 release date (WALL). Don't publish them before Wesley's date reveal, planned for Jan 12, 2027.
 Eye colors for Novus players match the-monster-on-tv/novus.html."""
 import html, json, os, random, subprocess, sys
 T = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(T)
