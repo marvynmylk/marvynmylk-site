@@ -543,7 +543,7 @@ requestAnimationFrame(f)})(last)})})();</script><!--/storymap-->
 
 
 
-<!--bks--><a class="bks" href="../about/"><span class="cv2"><img src="../images/purple-south-cover.jpg" alt="The Purple South" width="38" height="57" loading="lazy"><img src="../images/monster-on-tv-cover.jpg" alt="The Monster on TV" width="38" height="57" loading="lazy"></span><span><b>The Purple South &amp; The Monster on TV</b><small>Two new books, coming soon. Be the first to know.</small></span></a><!--/bks-->
+<!--bks--><a class="bks" href="../about/"><span class="cv2"><img src="../images/purple-south-cover.jpg" alt="The Purple South" width="38" height="57" loading="lazy"><img src="../images/the-monster-on-tv-cover.jpg" alt="The Monster on TV" width="38" height="57" loading="lazy"></span><span><b>The Purple South &amp; The Monster on TV</b><small>Two new books, coming soon. Be the first to know.</small></span></a><!--/bks-->
 <form class="signup" name="book-news" method="POST" data-netlify="true" netlify-honeypot="bot-field">
     <input type="hidden" name="form-name" value="book-news"><input type="hidden" name="signup-spot" value="index">
     <p hidden><label>Leave this empty <input name="bot-field"></label></p>
@@ -590,7 +590,7 @@ var life=setTimeout(function(){kill(c,occ,'out')},rm?999999:7500+Math.random()*2
 c.addEventListener('click',function(){clearTimeout(life);kill(c,occ,'pop');setTimeout(spawn,250)})}
 function spawn(){n++;var rows=[[0,1,'top'],[4,5,'bot']].filter(function(r){return!slots[r[0]]&&!slots[r[1]]});
 if(n%3===0&&rows.length){var r=rows[Math.floor(Math.random()*rows.length)],b=BQ[bi%BQ.length];bi++;
-make('bk wide '+r[2]+' '+b[0],'<img src="'+R+'images/'+(b[0]==='ps'?'purple-south-cover.jpg':'monster-on-tv-cover.jpg')+'" alt=""><span>'+b[1]+'<small>'+(b[0]==='ps'?'The Purple South':'The Monster on TV')+'</small></span>',[r[0],r[1]]);return}
+make('bk wide '+r[2]+' '+b[0],'<img src="'+R+'images/'+(b[0]==='ps'?'purple-south-cover.jpg':'the-monster-on-tv-cover.jpg')+'" alt=""><span>'+b[1]+'<small>'+(b[0]==='ps'?'The Purple South':'The Monster on TV')+'</small></span>',[r[0],r[1]]);return}
 var f=free();if(!f.length)return;var s=f[Math.floor(Math.random()*f.length)];make('s'+s,YQ[yi%YQ.length],[s]);yi++}
 function kill(c,occ,cls){if(c.dataset.d)return;c.dataset.d=1;c.classList.add(cls);setTimeout(function(){c.remove();occ.forEach(function(i){slots[i]=0})},cls==='out'?920:460)}
 for(var q=0;q<(rm?6:4);q++)setTimeout(spawn,q*600);

@@ -22,7 +22,7 @@ def shadowed(layer, pos, blur=18, off=(0,22), alpha=170):
 def cover(fn,h,ang):
     c=Image.open(R+fn).convert("RGBA"); c=c.resize((round(c.width*h/c.height),h),Image.LANCZOS)
     return c.rotate(ang,expand=True,resample=Image.BICUBIC)
-c1=cover("purple-south-cover.jpg",350,-4); c2=cover("monster-on-tv-cover.jpg",350,4)
+c1=cover("purple-south-cover.jpg",350,-4); c2=cover("the-monster-on-tv-cover.jpg",350,4)
 shadowed(c1,(690,92)); shadowed(c2,(915,122))
 p=Image.open(R+"profile.webp").convert("RGBA").resize((190,190),Image.LANCZOS)
 shadowed(p,(628,405),blur=14,off=(0,16),alpha=200)

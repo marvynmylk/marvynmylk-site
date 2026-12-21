@@ -76,7 +76,7 @@ def apply(s, root, cur):
         s = s.replace('<p class="fine2">No spam. I\'ll never sell your email.</p>', '<p class="fine2">No dates needed yet. I\'ll write back.</p>', 1)
     # 3. Monster-only chips and book strip
     s = re.sub(r'(,Y=)\[.*?\](,B=)\[\[.*?\]\]', lambda m: m.group(1) + json.dumps(ORB_YOU) + m.group(2) + json.dumps(ORB_BOOKS), s, count=1, flags=re.S)
-    s = re.sub(r'<!--bks-->.*?<!--/bks-->', f'<!--bks--><a class="bks" href="{root}about/"><span class="cv2"><img src="{root}images/monster-on-tv-cover.jpg" alt="The Monster on TV" width="38" height="57" loading="lazy"></span><span><b>The Monster on TV</b><small>A sci-fi thriller. Coming soon.</small></span></a><!--/bks-->', s, count=1, flags=re.S)
+    s = re.sub(r'<!--bks-->.*?<!--/bks-->', f'<!--bks--><a class="bks" href="{root}about/"><span class="cv2"><img src="{root}images/the-monster-on-tv-cover.jpg" alt="The Monster on TV" width="38" height="57" loading="lazy"></span><span><b>The Monster on TV</b><small>A sci-fi thriller. Coming soon.</small></span></a><!--/bks-->', s, count=1, flags=re.S)
     return s
 
 def footer(s):
