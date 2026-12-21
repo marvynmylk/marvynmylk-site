@@ -221,7 +221,7 @@ function rank_(ids, saves, season) {
 /* ---------- casting ---------- */
 function apply_(b) {
   var name = clean_(b.name, 32), link = clean_(b.link, 200), contact = clean_(b.contact, 120);
-  if (!name || !clean_(b.known, 60) || !/^https:\/\/[^\s"']+\.[^\s"']+$/.test(link) || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact)) return { ok: false, why: 'fields' };
+  if (!name || !clean_(b.known, 40) || !/^https:\/\/[^\s"']+\.[^\s"']+$/.test(link) || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact)) return { ok: false, why: 'fields' };
   if (!b.adult || !b.agree) return { ok: false, why: 'agree' };
   var says = (b.says || []).map(function (x) { return clean_(x, 160); });
   if (says.length !== 3 || says.some(function (x) { return !x; })) return { ok: false, why: 'fields' };
@@ -230,7 +230,7 @@ function apply_(b) {
   if (row && ['Invited', 'New'].indexOf(row.Status) < 0) return { ok: false, why: 'already' };
   if (!row && all.some(function (r) { return r.Contact === contact && r.Status === 'New'; })) return { ok: false, why: 'already' };
   if (all.filter(function (r) { return r.Status === 'New'; }).length >= 500) return { ok: false, why: 'busy' };
-  var o = { Status: 'New', Name: name, 'Known for': clean_(b.known, 60), 'Main link': link, Followers: clean_(b.followers, 24), Contact: contact,
+  var o = { Status: 'New', Name: name, 'Known for': clean_(b.known, 40), 'Main link': link, Followers: clean_(b.followers, 24), Contact: contact,
     Glow: COLORS.indexOf(b.glow) > -1 ? b.glow : 'yellow', 'Came from': clean_(b.from, 40), Applied: new Date(), Photo: photo };
   says.forEach(function (x, i) { o[H.Casting[6 + i]] = x; });
   if (row) { o.Thumbs = ''; put_('Casting', row._r, o); return { ok: true }; }   // new answers always need a fresh thumbs up

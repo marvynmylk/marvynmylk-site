@@ -29,7 +29,7 @@ var NINTH = (function () {
   /* A player's card: face, name, what they're known for, one answer, follow button. */
   function card(p, q, onFollow) {
     var c = el('div', 'tell'); c.dataset.glow = p.glow; var f = el('span', 'face'); face(f, p); c.appendChild(f);
-    c.appendChild(el('h3', '', p.name || 'Your name')); c.appendChild(el('p', 'kn', p.known || 'What people know you for'));
+    c.appendChild(el('h3', '', p.name || 'Your name')); c.appendChild(el('p', 'kn', p.known || 'What your page is about'));
     if (p.says && p.says[q]) { var b = el('blockquote'); b.appendChild(el('small', '', QS[q])); b.appendChild(document.createTextNode('\u201c' + p.says[q] + '\u201d')); c.appendChild(b); }
     c.appendChild(follow(p, onFollow)); return c;
   }
