@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Save One preview</title>
-<meta name="claude:search" content="A clickable preview of Save One, a 24-hour online vote where four creators compete and each visitor saves one. Shows the voting screen, the winner, the creator benefits and form, the first three rounds and a sample approval sheet. Very dark, calm look with four large silhouettes with glowing eyes. Earlier called The Ninth Player, also known as the creator show.">
+<meta name="claude:search" content="A clickable preview of Save One, a 24-hour online vote where four creators compete and each visitor saves one. Shows what fans see, what creators see including the sign-up and the email they get, and the private planning pages. Very dark, calm look with four large silhouettes with glowing eyes. Earlier called The Ninth Player, also known as the creator show.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Karla:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:#0c0a12;color:#fbefd8;font:17px/1.45 Karla,Arial,sans-serif}
-nav{display:flex;gap:4px;padding:6px 12px;background:#1b1725;justify-content:center}
+nav{display:flex;gap:4px;padding:6px 10px 0;background:#1b1725;justify-content:center}#n2{padding:2px 10px 6px}#n2 a[aria-current]{background:none;text-decoration:underline;text-underline-offset:5px}
 nav a{display:flex;align-items:center;min-height:44px;padding:0 13px;border-radius:10px;color:#cfc6d8;font-size:15px;text-decoration:none}nav a[aria-current]{background:#352d47;color:#fff;font-weight:700}
 main{max-width:460px;margin:0 auto;padding:18px 18px 56px}
 h1,h2{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:1;margin:0}
@@ -29,6 +29,12 @@ h1{font-size:54px}h2{font-size:34px}p{margin:8px 0 0}
 .big3{margin:22px 0 30px}.big3 div{padding:18px 0;border-top:1px solid #352d47}.big3 h2{font-size:38px;color:#f6c453}
 .post{margin:14px 0 34px;padding:18px;border-radius:16px;background:#fbefd8;color:#16121f}.post p{margin:0 0 14px;white-space:pre-line}.post .b{background:#16121f;color:#fff;margin:0}
 .round{padding:18px 0;border-top:1px solid #352d47}.round p{margin:6px 0 0}
+.row4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:20px 0 14px}.row4 .pic{border-radius:12px;aspect-ratio:1/1.1}
+.wl{display:grid;gap:12px;margin-bottom:18px}.wl>div{padding:16px;border-radius:16px}.w{display:flex;gap:16px;align-items:center;background:#f6c453;color:#16121f}.w img{width:84px;height:auto;border-radius:6px;flex:none}.lo{background:#231d30}.wl p{margin-top:4px}
+fieldset{margin:0;padding:0;border:0}.ck{display:flex;gap:12px;align-items:flex-start;font-weight:400}.ck input{width:24px;height:24px;flex:none;margin:0;accent-color:#f6c453}h1:focus{outline:none}
+.mail{padding:20px 18px;border-radius:16px;background:#fff;color:#1c1826}.mail h2{font-size:44px;margin:14px 0 0}.mail h3{margin:28px 0 8px;font:700 18px/1.3 Karla,sans-serif}.mail .b{background:#16121f;color:#fff;margin-top:14px}.mail .cap{padding:14px;border-radius:12px;background:#f1edf6;white-space:pre-line;margin:0}
+.mate{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:8px 0}.mate .pic{border-radius:10px;aspect-ratio:1}.mate a{display:flex;align-items:center;min-height:44px;color:#1c1826;font-weight:700}.mate small{display:block;font-size:15px}
+.b.o{background:none;border:1px solid #6b6080;color:#fbefd8}
 .cta{margin-top:44px;padding-top:34px;border-top:1px solid #352d47}.cta .b{margin-top:16px}
 .big .pic{aspect-ratio:1/.86}.others{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}.others a{color:inherit;font-size:15px;line-height:1.25}.others .pic{margin-bottom:6px;border-radius:12px}
 ul{margin:18px 0 26px;padding:0;list-style:none}li{padding:11px 0;border-top:1px solid #352d47}
@@ -47,14 +53,14 @@ td button{width:48px;height:44px;border:1px solid #8a9096;border-radius:8px;back
 .bub:focus-visible{outline:3px solid #fff}@keyframes bob{to{transform:translate(8px,-18px)}}
 #found{padding-top:16px}#found h2{margin-bottom:12px}
 .ex{display:block;margin-top:34px;padding:16px 18px;border-radius:16px;background:#231d30;color:#fbefd8;text-decoration:none}.ex b{display:block}
-@media(max-width:359px){h1{font-size:42px}nav a{padding:0 9px;white-space:nowrap;font-size:14px}.clk{font-size:26px}}
+@media(max-width:359px){h1{font-size:42px}nav a{padding:0 7px;white-space:nowrap;font-size:13.5px}.clk{font-size:26px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
-<nav aria-label="Parts of the preview"><a href="#vote">Vote</a><a href="#winner">Winner</a><a href="#cast">Creators</a><a href="#rounds">Rounds</a><a href="#sheet">Sheet</a></nav>
+<nav id="n1" aria-label="Who is looking"><a href="#vote">What fans see</a><a href="#cast">What creators see</a><a href="#rounds">Only you</a></nav><nav id="n2" aria-label="Pages"></nav>
 <main>
 <section id="v-vote"><div class="top"><h1>Save one.</h1><div class="clk"><span id="clk">23:14:08</span><small>left to vote</small></div></div>
 <div class="four" id="four"></div><div id="panel" aria-live="polite"></div>
-<div class="cta"><h2>Want to be next?</h2><p>Three other creators send their people to you. You send yours to them.</p><a class="b" href="#cast">Get cast</a></div>
+<div class="cta"><h2>Want to be next?</h2><p>Win or lose, three new audiences meet you.</p><a class="b" href="#cast">Get cast</a></div>
 <div class="cta"><div class="book"><img src="images/cover.jpg" alt="The Monster on TV book cover" width="360" height="540"><div><h2>The Monster on TV</h2><p>A novel about eight players on a flying saucer. America votes on who stays.</p></div></div>
 <h2 style="margin-top:30px">Pop one.</h2><p>There's something inside.</p><div id="field" role="group" aria-label="Bubbles to pop"></div><div id="found" aria-live="polite"></div></div>
 <a class="ex" href="https://marvynmylk.com/articles/reality-tv-bingo.html" target="_blank" rel="noopener"><b>You made it to the bottom. Here's a free game for watch night.</b>Reality TV bingo on your phone. You don't have to sign up for anything.</a>
@@ -62,20 +68,28 @@ td button{width:48px;height:44px;border:1px solid #8a9096;border-radius:8px;back
 <section id="v-winner" hidden><h1 id="wh"></h1><p id="wp"></p><div class="big" id="wpic" style="margin:16px 0"></div><a class="b" href="https://www.instagram.com/" target="_blank" rel="noopener">Follow them on Instagram</a>
 <h2 style="margin-top:34px">Meet the other three</h2><div class="others" id="others"></div>
 <div class="cta"><h2>Next vote opens Thursday</h2><p>Four new creators. 7 PM Central.</p><a class="b" href="#cast">Get cast</a></div></section>
-<section id="v-cast" hidden><h1>Get seen by three new audiences.</h1><p>You and three other creators. Your people vote to save you. It's free.</p>
-<div class="big3"><div><h2>Their fans meet you</h2><p>All four of you send people to one page. Everybody who comes sees your face, what you talk about and buttons to your pages.</p></div>
-<div><h2>Your fans get something</h2><p>You pick a gift for the people who vote for you. A list, a code, a video nobody has seen. They get it the second they vote.</p></div>
-<div><h2>The winner takes the week</h2><p>You're at the top of the page for seven days, I post about you on my pages, and you get a signed copy of The Monster on TV. One of your voters gets a copy too.</p></div></div>
-<h2>Your post is already written</h2><div class="post"><p id="cap">I'm in a quick competition and I need you. Tap the link and save me. It takes ten seconds.
+<section id="v-cast" hidden><div id="pitch"><h1>Win or lose, you get seen.</h1><p>Four creators share one page for 24 hours. Your fans meet them, and their fans meet you.</p>
+<div class="row4" id="row4" aria-hidden="true"></div>
+<div class="wl"><div class="w"><img src="images/cover.jpg" alt="The Monster on TV book cover" width="360" height="540"><div><h2>You win</h2><p>A signed copy for you. A signed copy for one of your voters. The top spot all week.</p></div></div>
+<div class="lo"><h2>You don't</h2><p>Three new audiences still just met you.</p></div></div>
+<button class="b" id="start">Count me in</button><p class="n" style="text-align:center">It's free and takes a minute.</p></div>
+<form id="form" hidden><h1 id="fh" tabindex="-1"></h1><p class="n" id="fs" style="margin-bottom:20px"></p>
+<fieldset><label>Your name or handle<input id="c1" maxlength="32" autocomplete="nickname" required></label><label>Your main page<input id="c2" placeholder="tiktok.com/@you" required></label></fieldset>
+<fieldset><label>What do you talk about?<input id="c3" maxlength="60" placeholder="Survivor, blindsides, island food" required></label><label>What will you give people who vote for you?<input id="c4" maxlength="60" placeholder="My 10 favorite episodes" required></label></fieldset>
+<fieldset><label>A photo of you<input id="c5" type="file" accept="image/*"></label><label>Your email<input id="c6" type="email" autocomplete="email" required></label><label class="ck"><input id="c7" type="checkbox" required>I'm 18 or older and you can show my name, photo and page</label></fieldset>
+<button class="b" id="nx">Next</button><button class="l" type="button" id="bk">Go back</button></form>
+<div id="sent" hidden><h1 id="sh1" tabindex="-1"></h1><p>If you're picked, I'll email you your time and who you're sharing the page with.</p><div id="scard" style="width:62%;margin:22px 0"></div><p class="n">This is how you'll look on the page.</p></div></section>
+<section id="v-email" hidden><p class="n" style="margin:0 0 12px">The email they get when you tap thumbs up</p><div class="mail"><p><b>You've been selected for Save One</b></p><h2>You're in.</h2><p>Your vote opens <b>Thursday, January 21 at 7 PM Central</b> and runs for 24 hours.</p><button class="b" id="yes">I'll be there</button>
+<h3>Who you're sharing fans with</h3><div id="mates"></div>
+<h3>Your post for Thursday</h3><p class="cap" id="cap">I'm in a quick competition and I need you. Tap the link and save me. It takes ten seconds.
 
-You get my list of 5 scary books for people who hate blood, and if I win, one of you wins a signed book too. It ends tomorrow at 7.</p><button class="b" id="cp">Copy it</button></div>
-<h2 style="margin-bottom:16px">Get cast</h2><form id="form"><label>Your name or handle<input id="c1" maxlength="32" required></label><label>Your main page<input id="c2" placeholder="tiktok.com/@you" required></label><label>Another page, if you have one<input id="c8"></label><label>What do you talk about?<input id="c3" maxlength="40" placeholder="Survivor recaps" required></label><label>Tell people who you are<input id="c7" maxlength="120" placeholder="One or two sentences" required></label><label>What do people get for voting for you?<input id="c4" maxlength="60" placeholder="My 5 favorite scary books" required></label><label>A photo of you<input id="c5" type="file" accept="image/*"></label><label>Your email<input id="c6" type="email" required></label><button class="b">Send it</button><p class="n">It's free. Nobody pays or gets paid. You need to be 18 or older.</p></form><p id="sent" role="status"></p></section>
+You get my bingo card for watch night, and if I win, one of you wins a signed book.</p><button class="b" id="cp">Copy it</button><p>I'll email you again when your vote opens. Can't make it? Reply and I'll move you.</p><p>Marvyn</p></div></section>
 <section id="v-rounds" hidden><h1>Three rounds to start.</h1><p>You invite these twelve yourself. Each round is one kind of creator, so the fans like all four.</p><div id="rl" style="margin-top:20px"></div>
-<h2 style="margin-top:14px">What you send them</h2><div class="post"><p id="inv">Hey [name], I'm Marvyn. I write books and I love your page. I'm starting a quick vote called Save One, and I want you in the first one.
+<h2 style="margin-top:14px">What you send them</h2><div class="post"><p id="inv">Hey [name], I'm Marvyn. I write books, and I want you in something quick.
 
-It's you and three other creators for 24 hours. Your people vote to save you, and their people find out about you. It's free, and I write the post for you.
+You and three other creators share one page for 24 hours. Your fans vote to save you, and all of you meet each other's fans. The winner gets a signed copy of my novel, and so does one of their voters.
 
-If you win, you get the top spot for a week and a signed copy of my novel. Want in?</p><button class="b" id="ci">Copy it</button></div></section>
+It's free and I write the post for you. Want in?</p><button class="b" id="ci">Copy it</button></div></section>
 <section id="v-sheet" hidden><h1>You tap thumbs up.</h1><p id="ss" role="status"></p><div class="sheet"><table><thead><tr><th>OK?</th><th>Name</th><th>About</th><th>Followers</th></tr></thead><tbody id="rows"></tbody></table></div><p class="n">A sample of the Google Sheet with made-up people. Everybody who fills out the form lands here.</p></section>
 </main>
 <script>{
@@ -86,17 +100,17 @@ C=[{n:'Horror reader',a:'Scary books and scarier opinions',q:'If I go home, who 
 {n:'Sci-fi podcaster',a:'Two hours on one alien',q:'I am the only one who read the ship manual.',g:'#8ec5ff',p:19,w:'Threads',x:"A secret episode I never posted",b:"I pick one alien, one movie or one book and go way too deep on it.",t:"aliens, space movies, science that sounds fake",l:["Threads", "YouTube"],h:'M100 44c-30 0-44 20-44 48 0 30 18 52 44 52s44-22 44-52c0-28-14-48-44-48z'}];
 const face=(c,x='')=>`<span class="pic"><svg viewBox="22 22 156 143" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#08060c" d="${BODY}"/><path fill="#08060c" d="${c.h}"/>${[83,117].map(e=>`<circle cx="${e}" cy="92" r="11" fill="${c.g}" opacity=".25"/><circle cx="${e}" cy="92" r="5.5" fill="${c.g}"/>`).join('')}</svg>${x}</span>`;
 const info=c=>`<div class="info"><h2>Meet the ${c.n}</h2><p>${c.b}</p><p><b>Talks about</b> ${c.t}.</p><div class="links">${c.l.map(w=>`<a href="https://www.${w.toLowerCase()}.com/" target="_blank" rel="noopener">${w}</a>`).join('')}</div></div>`;
-let pick=-1,voted=false;const top=C[2];
+let pick=-1,voted=false,sent=false;const top=C[2];
 function draw(){
  const f=$('four');f.className='four'+(pick>-1?' chosen':'')+(voted?' voted':'');
  f.innerHTML=C.map((c,i)=>`<button class="who${c===top?' lead':''}" id="w${i}" aria-pressed="${pick===i}">${face(c,`<b>${c.p}%</b>`)}<span>${c.n}</span></button>`).join('');
  C.forEach((c,i)=>$('w'+i).onclick=()=>{if(!voted)pick=i;else look=i;draw();$('w'+i).focus({preventScroll:true})});
  const c=C[pick],p=$('panel');p.classList.remove('pop');void p.offsetWidth;if(c)p.classList.add('pop');
  if(voted){const d=top.p-c.p;const o=look>-1&&look!==pick?C[look]:null;
-  p.innerHTML=o?info(o):`<p><b>You saved the ${c.n}.</b> ${d?`They're ${d} points behind.`:'They\'re winning right now.'}</p><div class="gift"><h2>Your gift from them</h2><p>${c.x}</p><button class="b" id="gf">Open it</button></div><button class="b" id="sh">Get them more votes</button><form class="win" id="wf"><label>If they win, one of their voters gets a signed book too. Want in?<input id="we" type="email" placeholder="Your email" required></label><button class="b">Put me in</button></form>`;
+  p.innerHTML=o?info(o):`<p><b>You saved the ${c.n}.</b> ${d?`They're ${d} points behind.`:'They\'re winning right now.'}</p><div class="gift"><h2>Your gift from them</h2><p>${c.x}</p><button class="b" id="gf">Open it</button></div><form class="win" id="wf"><label>If they win, one voter gets a signed book. Want in?<input id="we" type="email" placeholder="Your email" autocomplete="email" required></label><button class="b">Put me in</button></form><button class="b o" id="sh" style="margin-top:12px">Get them more votes</button>`;
   if($('gf')){$('gf').onclick=e=>{e.target.textContent='On the real page their gift opens here'};$('wf').onsubmit=e=>{e.preventDefault();$('wf').innerHTML='<p><b>You\'re in.</b> Now go help them win.</p>'}}
   if($('sh'))$('sh').onclick=e=>{e.target.textContent='On the real page this opens your texts'};return}
- p.innerHTML=c?`<p>Vote for them and you get <b>${c.x[0].toLowerCase()+c.x.slice(1)}</b>.</p><button class="b" id="go">Save the ${c.n}</button>${info(c)}`:'<p>Tap a face to meet them.</p>';
+ p.innerHTML=c?`${sent?`<p><b>The ${c.n} sent you.</b></p>`:''}<p>Vote for them and you get <b>${c.x[0].toLowerCase()+c.x.slice(1)}</b>.</p><button class="b" id="go">Save the ${c.n}</button>${info(c)}`:'<p>Tap a face to meet them.</p>';
  if(c)$('go').onclick=()=>{voted=true;look=-1;burst($('w'+pick),c.g,34);draw()}
 }
 let look=-1;
@@ -116,11 +130,22 @@ U.forEach((u,i)=>$('u'+i).onclick=e=>{burst(e.target,u[0],22);if(navigator.vibra
 let t=23*3600+14*60+8;setInterval(()=>{t--;$('clk').textContent=[t/3600|0,(t%3600)/60|0,t%60].map(x=>String(x).padStart(2,'0')).join(':')},1000);
 $('wh').textContent=top.n+' wins.';$('wp').textContent='Saved by '+top.p+'% of voters. One of those voters gets a signed book too.';$('wpic').innerHTML=face(top);
 $('others').innerHTML=C.filter(c=>c!==top).map(c=>`<a href="https://www.${c.w.toLowerCase()}.com/" target="_blank" rel="noopener">${face(c)}${c.n}</a>`).join('');
-$('form').onsubmit=e=>{e.preventDefault();$('form').hidden=true;$('sent').innerHTML='<b>Got it.</b> You\'ll hear from me if you\'re in the next four.'};
+const F=[...document.querySelectorAll('#form fieldset')],FH=['Who are you?','What are you about?','Almost done.'];let st=0;
+function step(n){st=n;$('pitch').hidden=n>-1;$('form').hidden=n<0;$('sent').hidden=true;if(n<0)return;F.forEach((x,i)=>{x.hidden=i!==n;x.disabled=i>n});$('fh').textContent=FH[n];$('fs').textContent=(n+1)+' of 3';$('nx').textContent=n<2?'Next':'Send it';scrollTo(0,0);$('fh').focus()}
+$('start').onclick=()=>step(0);$('bk').onclick=()=>step(st-1);
+$('form').onsubmit=e=>{e.preventDefault();if(st<2)return step(st+1);$('form').hidden=true;$('sent').hidden=false;$('sh1').textContent='Got it, '+$('c1').value+'.';const h=document.createElement('div');h.innerHTML=face(C[1]);const nm=document.createElement('b'),ab=document.createElement('p'),fl=$('c5').files[0];nm.textContent=$('c1').value;ab.textContent=$('c3').value;ab.style.margin='2px 0 0';if(fl){const im=new Image();im.alt='Your photo';im.src=URL.createObjectURL(fl);im.style.cssText='width:100%;height:100%;object-fit:cover';h.querySelector('.pic').replaceChildren(im)}h.append(nm,ab);$('scard').replaceChildren(h);scrollTo(0,0);$('sh1').focus()};
+$('row4').innerHTML=C.map(c=>face(c)).join('');
+$('mates').innerHTML=C.filter((c,i)=>i!==1).map(c=>`<div class="mate">${face(c)}<div><b>${c.n}</b><small>${c.a}</small></div><a href="https://www.${c.w.toLowerCase()}.com/" target="_blank" rel="noopener">${c.w}</a></div>`).join('');
+$('yes').onclick=e=>{e.target.textContent='See you Thursday';e.target.disabled=true};
 const R=[...C.map((c,i)=>[c.n,c.a,['4,100','2,900','3,800','3,000'][i]]),['Romance reader','Crying about fictional men','9,400']],on=[1,1,1,0,0];
 function rows(){$('rows').innerHTML=R.map((r,i)=>`<tr><td><button id="r${i}" aria-label="Thumbs up for ${r[0]}" aria-pressed="${!!on[i]}">${on[i]?'👍':''}</button></td>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('');R.forEach((_,i)=>$('r'+i).onclick=()=>{on[i]=!on[i];rows();$('r'+i).focus()});
  const n=on.filter(Boolean).length;$('ss').textContent=n<4?`${n} of 4 picked. ${4-n} more and the next vote schedules itself.`:n===4?'That\'s four. Their vote opens Thursday at 7 PM, all on its own.':'The first four go Thursday. The next one waits for the week after.'}rows();
 $('rl').innerHTML=[['Round 1: Reality TV','Thursday, January 21','Recappers and superfans. The closest match to your book.'],['Round 2: Romance readers','Thursday, January 28','BookTok and Bookstagram people who post about love stories.'],['Round 3: Sci-fi and space','Thursday, February 4','Space, sci-fi books and weird science.'],['After that, it runs itself','Every Thursday','Creators fill out the form, you tap thumbs up, and the next four go.']].map(x=>`<div class="round"><h2>${x[0]}</h2><p><b>${x[1]}</b></p><p>${x[2]}</p></div>`).join('');
 const copy=(b,t)=>$(b).onclick=e=>{const el=e.target;try{navigator.clipboard.writeText($(t).textContent).then(()=>el.textContent='Copied',()=>el.textContent='Press and hold the words to copy')}catch(_){el.textContent='Press and hold the words to copy'}};copy('cp','cap');copy('ci','inv');
-const V=['vote','winner','cast','rounds','sheet'];function go(){const h=V.includes(location.hash.slice(1))?location.hash.slice(1):'vote';V.forEach(v=>$('v-'+v).hidden=v!==h);document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+h));scrollTo(0,0)}addEventListener('hashchange',go);go();
+const G=[[['vote','The page'],['link',"From a creator's link"],['winner','The winner']],[['cast','Joining'],['email','Getting picked']],[['rounds','First rounds'],['sheet','Your sheet']]],V=['vote','winner','cast','email','rounds','sheet'];
+function go(){let h=location.hash.slice(1),g=G.findIndex(x=>x.some(y=>y[0]===h));if(g<0){g=0;h='vote'}
+ const v=h==='link'?'vote':h;V.forEach(x=>$('v-'+x).hidden=x!==v);
+ if(v==='vote'){voted=false;look=-1;sent=h==='link';pick=sent?1:-1;draw()}if(v==='cast')step(-1);
+ document.querySelectorAll('#n1 a').forEach((a,i)=>a.toggleAttribute('aria-current',i===g));$('n2').innerHTML=G[g].map(y=>`<a href="#${y[0]}"${y[0]===h?' aria-current':''}>${y[1]}</a>`).join('');scrollTo(0,0)}
+addEventListener('hashchange',go);go();
 }</script></body></html>
