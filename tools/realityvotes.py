@@ -113,8 +113,10 @@ page = f'''<!doctype html>
 <p>Not sure which shows let you vote? <a href="how-audience-voting-works-on-reality-tv.html">Here's who really decides on each one</a>.</p>
 
 <h2>What if one vote decided whether you got to stay?</h2>
-<p>I'm Marvyn, and I wrote a novel about that. In <a href="../the-monster-on-tv/">The Monster on TV</a>, eight players live on a flying saucer in orbit, and every round America votes on who stays. Lora's eyes glow with every feeling she has, live on camera, so she can't even hide how she feels about it.</p>
-<p><a class="cta" href="../the-monster-on-tv/would-america-save-you.html">Would America save you?</a></p>
+<div class="bk1"><a class="cv" href="../the-monster-on-tv/"><img src="../images/the-monster-on-tv-cover.jpg" alt="The Monster on TV book cover" width="780" height="1245" loading="lazy"></a>
+<div><p>I'm Marvyn, and I wrote a novel about that. In <a href="../the-monster-on-tv/">The Monster on TV</a>, eight players live on a flying saucer in orbit, and every round America votes on who stays.</p>
+<p>Lora's eyes glow with every feeling she has, live on camera, so she can't even hide how she feels about it.</p>
+<p><a class="cta" href="../the-monster-on-tv/would-america-save-you.html">Would America save you?</a></p></div></div>
 
 <h2>Every final vote</h2>
 <details class="full"><summary>All {len(S)} Survivor jury votes</summary>{table(S, 'Survivor (US) final jury votes, season 1 to ' + str(S[-1]['n']))}</details>

@@ -62,3 +62,6 @@ body.bs .cd .s i,body.bs .cd .s button{height:clamp(30px,7vh,76px)}body.bs .call
 button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .fineprint{margin-top:40px}.fine{font-size:13px;line-height:1.5;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.bk1 .cv{display:block;width:min(64%,250px);margin:22px auto 26px}.bk1 .cv img{display:block;width:100%;height:auto;border-radius:6px 12px 12px 6px;box-shadow:0 0 60px -8px rgba(212,31,85,.6),0 24px 44px -18px #000}
+.bk1 p:last-child{margin-top:20px;text-align:center}
+@media (min-width:620px){.bk1{display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:center}.bk1 .cv{width:100%;margin:0}.bk1 p:last-child{text-align:left}}
