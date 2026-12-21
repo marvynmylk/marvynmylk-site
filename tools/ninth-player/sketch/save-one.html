@@ -19,10 +19,11 @@ h1{font-size:54px}h2{font-size:34px}p{margin:8px 0 0}
 .pic b{position:absolute;left:12px;bottom:8px;font:800 42px/1 "Barlow Condensed",Impact,sans-serif;color:#fff}
 .chosen .who:not([aria-pressed=true]) .pic{opacity:.45}.who[aria-pressed=true] .pic{outline-color:#fbefd8}.who:focus-visible{outline:none}.who:focus-visible .pic{outline-color:#8ec5ff}
 .voted .who .pic{opacity:1!important}
-#panel{min-height:168px;padding-top:16px}#panel p{margin:0 0 12px}
+#panel{padding-top:16px}#panel p{margin:0 0 12px}
 .b{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin:0 0 6px;padding:8px 16px;border:0;border-radius:14px;background:#fbefd8;color:#16121f;font:700 18px/1.2 Karla,sans-serif;text-decoration:none;cursor:pointer}
 .l{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;border:0;background:none;color:#fbefd8;font:400 16px/1.3 Karla,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .b:focus-visible,.l:focus-visible,nav a:focus-visible{outline:3px solid #8ec5ff;outline-offset:2px}
+.info h2{margin:26px 0 0}.info p{margin:8px 0 0!important}.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.links a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 12px;border:1px solid #6b6080;border-radius:14px;color:#fbefd8;font-weight:700;text-decoration:none}.links a:focus-visible{outline:3px solid #8ec5ff;outline-offset:2px}
 .cta{margin-top:44px;padding-top:34px;border-top:1px solid #352d47}.cta .b{margin-top:16px}
 .big .pic{aspect-ratio:1/.86}.others{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}.others a{color:inherit;font-size:15px;line-height:1.25}.others .pic{margin-bottom:6px;border-radius:12px}
 ul{margin:18px 0 26px;padding:0;list-style:none}li{padding:11px 0;border-top:1px solid #352d47}
@@ -44,16 +45,17 @@ td button{width:48px;height:44px;border:1px solid #8a9096;border-radius:8px;back
 <div class="cta"><h2>Next vote opens Thursday</h2><p>Four new creators. 7 PM Central.</p><a class="b" href="#cast">Get cast</a></div></section>
 <section id="v-cast" hidden><h1>Get cast.</h1><p>Four creators. 24 hours. Your people vote to save you.</p>
 <ul><li><b>New people see you.</b> Everybody who votes meets the other three.</li><li><b>Your post is made for you.</b> A graphic and a link, ready to share.</li><li><b>Win a signed copy</b> of The Monster on TV and the top spot on the page all week.</li></ul>
-<form id="form"><label>Your name or handle<input id="c1" maxlength="32" required></label><label>Your main page<input id="c2" placeholder="tiktok.com/@you" required></label><label>What is it about?<input id="c3" maxlength="40" placeholder="Survivor recaps" required></label><label>Why should they save you?<input id="c4" maxlength="80" required></label><label>A photo of you<input id="c5" type="file" accept="image/*"></label><label>Your email<input id="c6" type="email" required></label><button class="b">Send it</button><p class="n">It's free. Nobody pays or gets paid. You need to be 18 or older.</p></form><p id="sent" role="status"></p></section>
+<form id="form"><label>Your name or handle<input id="c1" maxlength="32" required></label><label>Your main page<input id="c2" placeholder="tiktok.com/@you" required></label><label>Another page, if you have one<input id="c8"></label><label>What do you talk about?<input id="c3" maxlength="40" placeholder="Survivor recaps" required></label><label>Tell people who you are<input id="c7" maxlength="120" placeholder="One or two sentences" required></label><label>Why should they save you?<input id="c4" maxlength="80" required></label><label>A photo of you<input id="c5" type="file" accept="image/*"></label><label>Your email<input id="c6" type="email" required></label><button class="b">Send it</button><p class="n">It's free. Nobody pays or gets paid. You need to be 18 or older.</p></form><p id="sent" role="status"></p></section>
 <section id="v-sheet" hidden><h1>You tap thumbs up.</h1><p id="ss" role="status"></p><div class="sheet"><table><thead><tr><th>OK?</th><th>Name</th><th>About</th><th>Followers</th></tr></thead><tbody id="rows"></tbody></table></div><p class="n">A sample of the Google Sheet with made-up people. Everybody who fills out the form lands here.</p></section>
 </main>
 <script>{
 const $=i=>document.getElementById(i),BODY='M82 118h36v36c22 6 42 18 48 50H34c6-32 26-44 48-50z',
-C=[{n:'Horror reader',a:'Scary books and scarier opinions',q:'If I go home, who screams at the twist?',g:'#ff8ab8',p:27,w:'TikTok',h:'M100 40c-36 0-50 24-50 56 0 26-2 44-10 58 16 6 30 2 38-4 12 6 32 6 44 0 8 6 22 10 38 4-8-14-10-32-10-58 0-32-14-56-50-56z'},
-{n:'Drag Race recapper',a:'Every episode, full commitment',q:'I brought an outfit for this.',g:'#6ee7a0',p:23,w:'YouTube',h:'M62 60c-6-18 14-30 28-20 10-10 34-10 42 2 16-2 22 14 14 26 4 40-10 76-46 76S54 108 62 60z'},
-{n:'Survivor superfan',a:'Knows every boot order by heart',q:'I have trained for this on my couch since I was nine.',g:'#f6c453',p:31,w:'Instagram',h:'M100 26c12 0 20 8 18 18 20 6 28 24 28 48 0 30-18 52-46 52s-46-22-46-52c0-24 8-42 28-48-2-10 6-18 18-18z'},
-{n:'Sci-fi podcaster',a:'Two hours on one alien',q:'I am the only one who read the ship manual.',g:'#8ec5ff',p:19,w:'Threads',h:'M100 44c-30 0-44 20-44 48 0 30 18 52 44 52s44-22 44-52c0-28-14-48-44-48z'}];
+C=[{n:'Horror reader',a:'Scary books and scarier opinions',q:'If I go home, who screams at the twist?',g:'#ff8ab8',p:27,w:'TikTok',b:"I read a scary book every week and tell you if it's safe to read alone.",t:"haunted houses, final girls, books that ruined my sleep",l:["TikTok", "Instagram"],h:'M100 40c-36 0-50 24-50 56 0 26-2 44-10 58 16 6 30 2 38-4 12 6 32 6 44 0 8 6 22 10 38 4-8-14-10-32-10-58 0-32-14-56-50-56z'},
+{n:'Drag Race recapper',a:'Every episode, full commitment',q:'I brought an outfit for this.',g:'#6ee7a0',p:23,w:'YouTube',b:"I recap every episode the night it airs, looks first and drama second.",t:"runways, lip syncs, who got robbed",l:["YouTube", "TikTok"],h:'M62 60c-6-18 14-30 28-20 10-10 34-10 42 2 16-2 22 14 14 26 4 40-10 76-46 76S54 108 62 60z'},
+{n:'Survivor superfan',a:'Knows every boot order by heart',q:'I have trained for this on my couch since I was nine.',g:'#f6c453',p:31,w:'Instagram',b:"I rewatch old seasons and explain the vote nobody saw coming.",t:"blindsides, bad alliances, island food",l:["Instagram", "Threads"],h:'M100 26c12 0 20 8 18 18 20 6 28 24 28 48 0 30-18 52-46 52s-46-22-46-52c0-24 8-42 28-48-2-10 6-18 18-18z'},
+{n:'Sci-fi podcaster',a:'Two hours on one alien',q:'I am the only one who read the ship manual.',g:'#8ec5ff',p:19,w:'Threads',b:"I pick one alien, one movie or one book and go way too deep on it.",t:"aliens, space movies, science that sounds fake",l:["Threads", "YouTube"],h:'M100 44c-30 0-44 20-44 48 0 30 18 52 44 52s44-22 44-52c0-28-14-48-44-48z'}];
 const face=(c,x='')=>`<span class="pic"><svg viewBox="22 22 156 143" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#08060c" d="${BODY}"/><path fill="#08060c" d="${c.h}"/>${[83,117].map(e=>`<circle cx="${e}" cy="92" r="11" fill="${c.g}" opacity=".25"/><circle cx="${e}" cy="92" r="5.5" fill="${c.g}"/>`).join('')}</svg>${x}</span>`;
+const info=c=>`<div class="info"><h2>Meet the ${c.n}</h2><p>${c.b}</p><p><b>Talks about</b> ${c.t}.</p><div class="links">${c.l.map(w=>`<a href="https://www.${w.toLowerCase()}.com/" target="_blank" rel="noopener">${w}</a>`).join('')}</div></div>`;
 let pick=-1,voted=false;const top=C[2];
 function draw(){
  const f=$('four');f.className='four'+(pick>-1?' chosen':'')+(voted?' voted':'');
@@ -61,9 +63,9 @@ function draw(){
  C.forEach((c,i)=>$('w'+i).onclick=()=>{if(!voted)pick=i;else look=i;draw();$('w'+i).focus({preventScroll:true})});
  const c=C[pick],p=$('panel');
  if(voted){const d=top.p-c.p;const o=look>-1&&look!==pick?C[look]:null;
-  p.innerHTML=o?`<p><b>${o.a}.</b> “${o.q}”</p><a class="b" href="https://www.${o.w.toLowerCase()}.com/" target="_blank" rel="noopener">Follow on ${o.w}</a>`:`<p><b>You saved the ${c.n}.</b> ${d?`They're ${d} points behind.`:'They\'re winning right now.'}</p><button class="b" id="sh">Get them more votes</button><a class="l" href="https://www.${c.w.toLowerCase()}.com/" target="_blank" rel="noopener">Follow on ${c.w}</a>`;
+  p.innerHTML=o?info(o):`<p><b>You saved the ${c.n}.</b> ${d?`They're ${d} points behind.`:'They\'re winning right now.'}</p><button class="b" id="sh">Get them more votes</button>${info(c)}`;
   if($('sh'))$('sh').onclick=e=>{e.target.textContent='On the real page this opens your texts'};return}
- p.innerHTML=c?`<p><b>${c.a}.</b> “${c.q}”</p><button class="b" id="go">Save the ${c.n}</button><a class="l" href="https://www.${c.w.toLowerCase()}.com/" target="_blank" rel="noopener">See their page</a>`:'<p>Tap a face to meet them.</p>';
+ p.innerHTML=c?`<p>“${c.q}”</p><button class="b" id="go">Save the ${c.n}</button>${info(c)}`:'<p>Tap a face to meet them.</p>';
  if(c)$('go').onclick=()=>{voted=true;look=-1;draw()}
 }
 let look=-1;draw();
