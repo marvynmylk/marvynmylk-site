@@ -50,11 +50,8 @@ td button{width:48px;height:44px;border:1px solid #8a9096;border-radius:8px;back
 @keyframes in{from{opacity:0;transform:translateY(14px) scale(.96)}}
 .bit{position:fixed;z-index:9;width:14px;height:14px;border-radius:50%;pointer-events:none}
 .book{display:flex;gap:16px;align-items:center}.book img{width:92px;height:auto;border-radius:6px;flex:none}
-#field{position:relative;height:300px;margin:20px -18px 0;overflow:hidden;background:radial-gradient(circle at 50% 100%,#2b2040,#0c0a12 72%)}
-.bub{position:absolute;width:88px;height:88px;padding:0;border:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 34% 26%,#ffffffb0 0 5%,#ffffff22 12%,transparent 40%),radial-gradient(circle,#14101c 52%,var(--g));box-shadow:0 0 24px color-mix(in srgb,var(--g) 45%,transparent);animation:bob 4s ease-in-out infinite alternate;animation-delay:var(--d)}
-.bub:before{content:"";position:absolute;left:24px;top:38px;width:12px;height:12px;border-radius:50%;background:var(--g);box-shadow:28px 0 0 var(--g)}
-.bub:focus-visible{outline:3px solid #fff}@keyframes bob{to{transform:translate(8px,-18px)}}
-#found{padding-top:16px}#found h2{margin-bottom:12px}
+.strip{display:flex;gap:12px;margin:24px -18px 0;padding:0 18px 6px;overflow-x:auto;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}.strip a{flex:0 0 168px;color:#fbefd8;font-size:15px;line-height:1.3;text-decoration:none}.strip img{display:block;width:100%;height:auto;margin-bottom:8px;border-radius:10px}.strip:focus-visible,.strip a:focus-visible{outline:3px solid #8ec5ff}
+.show{margin-top:34px;padding-top:24px;border-top:1px solid #352d47}
 .ex{display:block;margin-top:34px;padding:16px 18px;border-radius:16px;background:#231d30;color:#fbefd8;text-decoration:none}.ex b{display:block}
 @media(max-width:359px){h1{font-size:42px}nav a{padding:0 7px;white-space:nowrap;font-size:13.5px}.clk{font-size:26px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -64,9 +61,10 @@ td button{width:48px;height:44px;border:1px solid #8a9096;border-radius:8px;back
 <section id="v-vote"><div class="top"><h1>Save one.</h1><div class="clk"><span id="clk">23:14:08</span><small>left to vote</small></div></div>
 <div class="prize"><img src="images/cover.jpg" alt="" width="360" height="540"><p>The winner gets a <b>signed book</b>. So does <b>one of their voters</b>.</p></div>
 <div class="four" id="four"></div><div id="panel" aria-live="polite"></div>
-<div class="cta"><h2>Want to be next?</h2><p>Win or lose, three new audiences meet you.</p><a class="b" href="#cast">Get cast</a></div>
-<div class="cta"><div class="book"><img src="images/cover.jpg" alt="The Monster on TV book cover" width="360" height="540"><div><h2>The Monster on TV</h2><p>A novel about eight players on a flying saucer. America votes on who stays.</p></div></div>
-<h2 style="margin-top:30px">Pop one.</h2><p>There's something inside.</p><div id="field" role="group" aria-label="Bubbles to pop"></div><div id="found" aria-live="polite"></div></div>
+<p class="show"><b>Save One is a 24-hour show.</b> Every Thursday, four creators ask you to save them. The most votes wins.</p>
+<div class="cta" style="margin-top:24px;border:0;padding-top:0"><h2>Want to be next?</h2><p>Three other creators' fans will meet you, even if you lose.</p><a class="b" href="#cast">Get cast</a></div>
+<div class="cta"><div class="book"><img src="images/cover.jpg" alt="The Monster on TV book cover" width="360" height="540"><div><h2>The Monster on TV</h2><p>Save One comes from my novel, where eight players live on a flying saucer and America votes on who stays.</p></div></div>
+<div class="strip" id="strip" tabindex="0" role="group" aria-label="More from The Monster on TV"><a href="https://marvynmylk.com/the-monster-on-tv/would-america-save-you.html" target="_blank" rel="noopener"><img src="images/t-america-save-you.jpg" alt="" width="480" height="252">Would America save you?</a><a href="https://marvynmylk.com/the-monster-on-tv/novus.html" target="_blank" rel="noopener"><img src="images/t-novus.jpg" alt="" width="480" height="252">What your eyes would give away</a><a href="https://marvynmylk.com/the-monster-on-tv/reality-check.html" target="_blank" rel="noopener"><img src="images/t-reality-check.jpg" alt="" width="480" height="252">Tour the ship</a><a href="https://marvynmylk.com/the-monster-on-tv/characters.html" target="_blank" rel="noopener"><img src="images/t-monster-characters.jpg" alt="" width="480" height="252">Meet Lora and Jonah</a><a href="https://marvynmylk.com/articles/which-reality-contestant-are-you.html" target="_blank" rel="noopener"><img src="images/t-contestant-quiz.jpg" alt="" width="480" height="252">Which player are you?</a><a href="https://marvynmylk.com/articles/huntsville-space-quiz.html" target="_blank" rel="noopener"><img src="images/t-huntsville-space-quiz.jpg" alt="" width="480" height="252">The Rocket City quiz</a></div></div>
 <a class="ex" href="https://marvynmylk.com/articles/reality-tv-bingo.html" target="_blank" rel="noopener"><b>You made it to the bottom. Here's a free game for watch night.</b>Reality TV bingo on your phone. You don't have to sign up for anything.</a>
 <p class="n" style="margin-top:24px">Sample creators. Nothing here is live.</p></section>
 <section id="v-winner" hidden><h1 id="wh"></h1><p id="wp"></p><div class="big" id="wpic" style="margin:16px 0"></div><a class="b" href="https://www.instagram.com/" target="_blank" rel="noopener">Follow them on Instagram</a>
@@ -74,12 +72,12 @@ td button{width:48px;height:44px;border:1px solid #8a9096;border-radius:8px;back
 <div class="cta"><h2>Next vote opens Thursday</h2><p>Four new creators. 7 PM Central.</p><a class="b" href="#cast">Get cast</a></div></section>
 <section id="v-cast" hidden><div id="pitch"><h1>Win or lose, you get seen.</h1><p>Four creators share one page for 24 hours. Your fans meet them, and their fans meet you.</p>
 <div class="row4" id="row4" aria-hidden="true"></div>
-<div class="wl"><div class="w"><img src="images/cover.jpg" alt="The Monster on TV book cover" width="360" height="540"><div><h2>You win</h2><p>A signed copy for you. A signed copy for one of your voters. The top spot all week.</p></div></div>
-<div class="lo"><h2>You don't</h2><p>Three new audiences still just met you.</p></div></div>
+<div class="wl"><div class="w"><img src="images/cover.jpg" alt="The Monster on TV book cover" width="360" height="540"><div><h2>If you win</h2><p>You get a signed copy, and so does one of your voters. You also keep the top spot all week.</p></div></div>
+<div class="lo"><h2>If you don't</h2><p>Three other creators' fans still know who you are.</p></div></div>
 <button class="b" id="start">Count me in</button><p class="n" style="text-align:center">It's free and takes a minute.</p></div>
 <form id="form" hidden><h1 id="fh" tabindex="-1"></h1><p class="n" id="fs" style="margin-bottom:20px"></p>
 <fieldset><label>Your name or handle<input id="c1" maxlength="32" autocomplete="nickname" required></label><label>Your main page<input id="c2" placeholder="tiktok.com/@you" required></label></fieldset>
-<fieldset><legend>Which player are you?</legend><div class="ty"><label><input type="radio" name="ty" value="The villain" required><span>The villain</span></label><label><input type="radio" name="ty" value="The sweetheart" required><span>The sweetheart</span></label><label><input type="radio" name="ty" value="The strategist" required><span>The strategist</span></label><label><input type="radio" name="ty" value="The wild card" required><span>The wild card</span></label></div><label>I could talk for three hours about...<input id="c3" maxlength="50" placeholder="one bad vote from 2004" required></label><label>I get in trouble for saying...<input id="c4" maxlength="50" placeholder="the villain should win more" required></label><label>My voters get to know that...<input id="c8" maxlength="70" placeholder="I applied nine times" required></label></fieldset>
+<fieldset><legend>Which player are you?</legend><div class="ty"><label><input type="radio" name="ty" value="The villain" required><span>The villain</span></label><label><input type="radio" name="ty" value="The sweetheart" required><span>The sweetheart</span></label><label><input type="radio" name="ty" value="The strategist" required><span>The strategist</span></label><label><input type="radio" name="ty" value="The wild card" required><span>The wild card</span></label></div><label>I could talk for three hours about...<input id="c3" maxlength="50" placeholder="one bad vote from 2004" required></label><label>I get in trouble for saying...<input id="c4" maxlength="50" placeholder="the villain should win more" required></label><label>A secret I've never posted is...<input id="c8" maxlength="70" placeholder="I applied nine times" required></label></fieldset>
 <fieldset><label>A photo of you<input id="c5" type="file" accept="image/*"></label><label>Your email<input id="c6" type="email" autocomplete="email" required></label><label class="ck"><input id="c7" type="checkbox" required>I'm 18 or older and you can show my name, photo, page and answers</label></fieldset>
 <button class="b" id="nx">Next</button><button class="l" type="button" id="bk">Go back</button></form>
 <div id="sent" hidden><h1 id="sh1" tabindex="-1"></h1><p>This is your card. If you're picked, I'll email you your time.</p><div id="scard"></div></div></section>
@@ -87,7 +85,7 @@ td button{width:48px;height:44px;border:1px solid #8a9096;border-radius:8px;back
 <h3>Who you're sharing fans with</h3><div id="mates"></div>
 <h3>Your card to share</h3><div id="ecard"></div><h3>Your post for Thursday</h3><p class="cap" id="cap">I'm in a quick competition and I need you. Tap the link and save me. It takes ten seconds.
 
-You'll find out a secret about me, and if I win, one of you wins a signed book.</p><button class="b" id="cp">Copy it</button><p>I'll email you again when your vote opens. Can't make it? Reply and I'll move you.</p><p>Marvyn</p></div></section>
+You'll get a secret I've never posted. If I win, one of you gets a signed book.</p><button class="b" id="cp">Copy it</button><p>I'll email you again when your vote opens. Can't make it? Reply and I'll move you.</p><p>Marvyn</p></div></section>
 <section id="v-rounds" hidden><h1>Three rounds to start.</h1><p>You invite these twelve yourself. Each round is one kind of creator, so the fans like all four.</p><div id="rl" style="margin-top:20px"></div>
 <h2 style="margin-top:14px">What you send them</h2><div class="post"><p id="inv">Hey [name], I'm Marvyn. I write books, and I want you in something quick.
 
@@ -111,10 +109,10 @@ function draw(){
  C.forEach((c,i)=>$('w'+i).onclick=()=>{if(!voted)pick=i;else look=i;draw();$('w'+i).focus({preventScroll:true})});
  const c=C[pick],p=$('panel');p.classList.remove('pop');void p.offsetWidth;if(c)p.classList.add('pop');
  if(voted){const d=top.p-c.p;const o=look>-1&&look!==pick?C[look]:null;
-  p.innerHTML=o?info(o):`<p><b>You saved the ${c.n}.</b> ${d?`They're ${d} points behind.`:'They\'re winning right now.'}</p><div class="gift"><h2>Their secret</h2><p style="font-size:21px;margin-bottom:0!important">“${c.x}.”</p></div><form class="win" id="wf"><label>If they win, one voter gets a signed book. Want in?<input id="we" type="email" placeholder="Your email" autocomplete="email" required></label><button class="b">Put me in</button></form><button class="b o" id="sh" style="margin-top:12px">Get them more votes</button>`;
+  p.innerHTML=o?info(o):`<p><b>You saved the ${c.n}.</b> ${d?`They're ${d} points behind.`:'They\'re winning right now.'}</p><div class="gift"><h2>Their secret</h2><p style="font-size:21px;margin-bottom:0!important">“${c.x}.”</p></div><form class="win" id="wf"><label>If they win, one of their voters gets a signed book. Want it to be you?<input id="we" type="email" placeholder="Your email" autocomplete="email" required></label><button class="b">Put me in</button></form><button class="b o" id="sh" style="margin-top:12px">Get them more votes</button>`;
   if($('wf')){$('wf').onsubmit=e=>{e.preventDefault();$('wf').innerHTML='<p><b>You\'re in.</b> Now go help them win.</p>'}}
   if($('sh'))$('sh').onclick=e=>{e.target.textContent='On the real page this opens your texts'};return}
- p.innerHTML=c?`${sent?`<p><b>The ${c.n} sent you.</b></p>`:''}<p>Save them and they'll tell you a secret.</p><button class="b" id="go">Save the ${c.n}</button>${info(c)}`:'<p>Tap a face to meet them.</p>';
+ p.innerHTML=c?`${sent?`<p><b>The ${c.n} sent you.</b></p>`:''}<p>Save them to hear a secret they've never posted.</p><button class="b" id="go">Save the ${c.n}</button>${info(c)}`:'<p>Tap a face to meet them.</p>';
  if(c)$('go').onclick=()=>{voted=true;look=-1;burst($('w'+pick),c.g,34);draw()}
 }
 let look=-1;
@@ -123,20 +121,13 @@ function burst(el,color,n){if(calm)return;const q=el.getBoundingClientRect(),x=q
 draw();
 /* the score counts up once when the page opens */
 if(!calm){const t0=performance.now();(function up(t){const k=Math.min(1,Math.max(0,(t-t0)/900));if(pick<0){C.forEach((c,i)=>{const b=$('w'+i).querySelector('b');if(b)b.textContent=Math.round(c.p*k)+'%'});if(k<1)requestAnimationFrame(up)}})(t0)}
-const M='https://marvynmylk.com/the-monster-on-tv/',U=[['#ff8ab8',6,24,'Pink means you have a crush, and everybody can see it.','See what every eye color means',M+'novus.html'],
-['#6ee7a0',39,8,'You\'re in the pod. America has voted.','Find out if America saves you',M+'would-america-save-you.html'],
-['#8ec5ff',72,28,'Eight players. One flying saucer. Ten million dollars.','Tour the ship',M+'reality-check.html'],
-['#ff5c5c',14,60,'She has to hide her eyes. He won\'t stop looking.','Meet Lora and Jonah',M+'characters.html'],
-['#f6c453',46,48,'Villain, floater or showmance?','Find out which one you are','https://marvynmylk.com/articles/which-reality-contestant-are-you.html'],
-['#6ee7a0',74,66,'The ship is up there. The real rockets were built in Huntsville.','Try the Rocket City quiz','https://marvynmylk.com/articles/huntsville-space-quiz.html']];
-function fill(){$('found').innerHTML='';$('field').innerHTML=U.map((u,i)=>`<button class="bub" id="u${i}" aria-label="Pop bubble ${i+1}" style="--g:${u[0]};--d:-${i*.7}s;left:${u[1]}%;top:${u[2]}%"></button>`).join('');
-U.forEach((u,i)=>$('u'+i).onclick=e=>{burst(e.target,u[0],22);if(navigator.vibrate)navigator.vibrate(12);e.target.remove();const left=$('field').children.length,o=$('found');o.classList.remove('pop');void o.offsetWidth;o.classList.add('pop');o.innerHTML=`<h2>${u[3]}</h2><a class="b" href="${u[5]}" target="_blank" rel="noopener">${u[4]}</a>`;if(!left){const b=document.createElement('button');b.className='b';b.id='more';b.textContent='Blow more bubbles';b.style.cssText='position:absolute;width:auto;left:50%;top:50%;transform:translate(-50%,-50%)';b.onclick=fill;$('field').append(b)}})}fill();
+{const e=$('strip');let on=!calm,x=0,d=1;['pointerdown','touchstart','wheel','focusin','mouseenter'].forEach(k=>e.addEventListener(k,()=>on=false,{passive:true}));(function m(){if(!on)return;if(e.clientWidth){x+=.3*d;if(x>=e.scrollWidth-e.clientWidth)d=-1;if(x<=0)d=1;e.scrollLeft=x}requestAnimationFrame(m)})()}
 let t=23*3600+14*60+8;setInterval(()=>{t--;$('clk').textContent=[t/3600|0,(t%3600)/60|0,t%60].map(x=>String(x).padStart(2,'0')).join(':')},1000);
 $('wh').textContent=top.n+' wins.';$('wp').textContent='Saved by '+top.p+'% of voters. One of those voters gets a signed book too.';$('wpic').innerHTML=face(top);
 $('others').innerHTML=C.filter(c=>c!==top).map(c=>`<a href="https://www.${c.w.toLowerCase()}.com/" target="_blank" rel="noopener">${face(c)}${c.n}</a>`).join('');
 function card(c,d,file){const e=document.createElement('div');e.className='card';e.innerHTML=face(c)+'<div class="in"><h2></h2><p class="t"></p><p class="q"></p><p class="h"></p></div>';const o=(q,x)=>e.querySelector(q).textContent=x;o('h2',d.n);o('.t',d.y);o('.q','\u201c'+d.b[0].toUpperCase()+d.b.slice(1)+'.\u201d');o('.h','Could talk for three hours about '+d.t+'.');if(file){const im=new Image();im.alt='Your photo';im.src=URL.createObjectURL(file);im.style.cssText='width:100%;height:100%;object-fit:cover';e.querySelector('.pic').replaceChildren(im)}return e}
 $('ecard').replaceChildren(card(C[1],C[1]));
-const F=[...document.querySelectorAll('#form fieldset')],FH=['Who are you?','Finish these.','Almost done.'];let st=0;
+const F=[...document.querySelectorAll('#form fieldset')],FH=['Who are you?','Finish these sentences.','Almost done.'];let st=0;
 function step(n){st=n;$('pitch').hidden=n>-1;$('form').hidden=n<0;$('sent').hidden=true;if(n<0)return;F.forEach((x,i)=>{x.hidden=i!==n;x.disabled=i>n});$('fh').textContent=FH[n];$('fs').textContent=(n+1)+' of 3';$('nx').textContent=n<2?'Next':'Send it';scrollTo(0,0);$('fh').focus()}
 $('start').onclick=()=>step(0);$('bk').onclick=()=>step(st-1);
 $('form').onsubmit=e=>{e.preventDefault();if(st<2)return step(st+1);$('form').hidden=true;$('sent').hidden=false;$('sh1').textContent='Got it, '+$('c1').value+'.';$('scard').replaceChildren(card(C[1],{n:$('c1').value,y:document.querySelector('[name=ty]:checked').value,t:$('c3').value,b:$('c4').value},$('c5').files[0]));scrollTo(0,0);$('sh1').focus()};
