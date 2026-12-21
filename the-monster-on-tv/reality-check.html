@@ -239,6 +239,11 @@ blockquote cite{display:block;margin-top:6px;font:700 13.5px Karla,sans-serif;fo
 .sitefoot .smap a:hover{color:#e8a3c3}
 @media (min-width:700px){.sitefoot .smap{grid-template-columns:repeat(4,1fr)}}
 /*/foot*/
+/*trl*/.trl{position:relative;display:block;max-width:560px;margin:22px auto 8px;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#05030a;box-shadow:0 22px 50px -18px #000,0 0 60px -18px rgba(212,31,85,.55);border:1px solid rgba(251,239,216,.12)}
+.trl img,.trl iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;display:block}
+.trl .pl{position:absolute;left:14px;bottom:14px;width:56px;height:56px;border-radius:50%;background:rgba(224,36,94,.92);box-shadow:0 0 0 8px rgba(224,36,94,.22),0 10px 30px rgba(0,0,0,.6);transition:transform .2s}
+.trl .pl::after{content:"";position:absolute;left:22px;top:16px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent #fbefd8}
+.trl:hover .pl{transform:scale(1.08)}/*/trl*/
 </style>
 </head>
 <body>
@@ -255,6 +260,7 @@ b.addEventListener('click',function(){set(true)});n.querySelector('.x').addEvent
 <p class="lede">Reality Check is the reality show inside my novel, The Monster on TV. It's filmed in orbit, it's broadcast live, and one rule never changes.</p>
 <blockquote>Reality Check has many twists, but one rule will never change: every round, America votes to save a player.<cite>The Monster on TV, Chapter 1</cite></blockquote>
 <div class="stats"><div><b>8</b><span>players</span></div><div><b>1</b><span>flying saucer</span></div><div><b>$10M</b><span>prize</span></div><div><b>24h</b><span>of voting</span></div></div>
+<a class="trl" href="https://www.youtube.com/watch?v=DdQD5gXxRo8" data-yt="DdQD5gXxRo8" aria-label="Play The Monster on TV book trailer"><img src="../images/monster-trailer.jpg" alt="The Monster on TV book trailer" width="1280" height="720" loading="lazy"><span class="pl"></span></a>
 <h2>Take the tour</h2>
 <p>Tap the glowing dots to look around the ship.</p>
 <div class="ship" id="ship">
@@ -316,7 +322,7 @@ b.addEventListener('click',function(){set(true)});n.querySelector('.x').addEvent
   <p>I&#x27;m Marvyn. Get a heads-up the day The Monster on TV is out, plus first word on signed-copy giveaways.</p>
   <!--bks--><a class="bks" href="../about/"><span class="cv2"><img src="../images/the-monster-on-tv-cover.jpg" alt="The Monster on TV" width="38" height="57" loading="lazy"></span><span><b>The Monster on TV</b><small>A sci-fi thriller. Coming soon.</small></span></a><!--/bks-->
 <form class="signup" name="book-news" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-    <input type="hidden" name="form-name" value="book-news"><input type="hidden" name="signup-spot" value="reality-check">
+    <input type="hidden" name="form-name" value="book-news"><input type="hidden" name="came-from" value=""><input type="hidden" name="signup-spot" value="reality-check">
     <p hidden><label>Leave this empty <input name="bot-field"></label></p>
     <label for="jemail" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label>
     <input id="jemail" name="email" type="email" placeholder="Your email" autocomplete="email" required>
@@ -365,6 +371,8 @@ for(var q=0;q<(rm?6:4);q++)setTimeout(spawn,q*600);
 if(!rm)setInterval(function(){if(!document.hidden&&free().length>1)spawn()},2300);
 })();
 </script>
+<script>/*cametag*/(function(){try{var k='mm-from',v=sessionStorage.getItem(k);if(!v){var q=new URLSearchParams(location.search).get('from');if(q)v=q.slice(0,40);else if(document.referrer){var h=new URL(document.referrer).hostname.replace(/^www\./,'');if(h&&h!==location.hostname)v=h;}if(v)sessionStorage.setItem(k,v);}if(v)document.querySelectorAll('input[name="came-from"]').forEach(function(i){i.value=v});}catch(e){}})();</script>
+<script>/*trl*/document.querySelectorAll('a.trl').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0&playsinline=1';f.title='The Monster on TV book trailer';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;var d=document.createElement('div');d.className='trl';d.appendChild(f);a.replaceWith(d);});});</script>
 <script data-goatcounter="https://marvynmylk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

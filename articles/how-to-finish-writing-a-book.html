@@ -254,7 +254,7 @@ b.addEventListener('click',function(){set(true)});n.querySelector('.x').addEvent
 
 <!--bks--><a class="bks" href="../about/"><span class="cv2"><img src="../images/the-monster-on-tv-cover.jpg" alt="The Monster on TV" width="38" height="57" loading="lazy"></span><span><b>The Monster on TV</b><small>A sci-fi thriller. Coming soon.</small></span></a><!--/bks-->
 <form class="signup" name="book-news" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-    <input type="hidden" name="form-name" value="book-news"><input type="hidden" name="signup-spot" value="how-to-finish-writing-a-book">
+    <input type="hidden" name="form-name" value="book-news"><input type="hidden" name="came-from" value=""><input type="hidden" name="signup-spot" value="how-to-finish-writing-a-book">
     <p hidden><label>Leave this empty <input name="bot-field"></label></p>
     <label for="jemail" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label>
     <input id="jemail" name="email" type="email" placeholder="Your email" autocomplete="email" required>
@@ -303,6 +303,7 @@ for(var q=0;q<(rm?6:4);q++)setTimeout(spawn,q*600);
 if(!rm)setInterval(function(){if(!document.hidden&&free().length>1)spawn()},2300);
 })();
 </script>
+<script>/*cametag*/(function(){try{var k='mm-from',v=sessionStorage.getItem(k);if(!v){var q=new URLSearchParams(location.search).get('from');if(q)v=q.slice(0,40);else if(document.referrer){var h=new URL(document.referrer).hostname.replace(/^www\./,'');if(h&&h!==location.hostname)v=h;}if(v)sessionStorage.setItem(k,v);}if(v)document.querySelectorAll('input[name="came-from"]').forEach(function(i){i.value=v});}catch(e){}})();</script>
 <script data-goatcounter="https://marvynmylk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
