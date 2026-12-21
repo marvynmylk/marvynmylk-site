@@ -36,15 +36,29 @@ label{display:block;margin:0 0 16px;font-weight:700}input:not([type=checkbox]){d
 .sheet{overflow-x:auto;margin:18px 0;background:#fff;border-radius:8px}table{border-collapse:collapse;width:100%;color:#1f1f1f;font:15px/1.3 Arial,sans-serif}td,th{border:1px solid #d5d8dc;padding:8px;text-align:left}th{background:#eef1f4}
 td button{width:48px;height:44px;border:1px solid #8a9096;border-radius:8px;background:#fff;font-size:21px;cursor:pointer}td button[aria-pressed=true]{background:#d7f0dc;border-color:#2c7a43}
 .n{font-size:15px;color:#cfc6d8}
+.pic b{text-shadow:0 1px 8px #000}.lead .pic b{color:#f6c453}
+.pop>*{animation:in .38s cubic-bezier(.2,1.5,.4,1) both}.pop>:nth-child(2){animation-delay:.05s}.pop>:nth-child(3){animation-delay:.1s}.pop>:nth-child(4){animation-delay:.15s}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.96)}}
+.bit{position:fixed;z-index:9;width:14px;height:14px;border-radius:50%;pointer-events:none}
+.book{display:flex;gap:16px;align-items:center}.book img{width:92px;height:auto;border-radius:6px;flex:none}
+#field{position:relative;height:300px;margin:20px -18px 0;overflow:hidden;background:radial-gradient(circle at 50% 100%,#2b2040,#0c0a12 72%)}
+.bub{position:absolute;width:88px;height:88px;padding:0;border:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 34% 26%,#ffffffb0 0 5%,#ffffff22 12%,transparent 40%),radial-gradient(circle,#14101c 52%,var(--g));box-shadow:0 0 24px color-mix(in srgb,var(--g) 45%,transparent);animation:bob 4s ease-in-out infinite alternate;animation-delay:var(--d)}
+.bub:before{content:"";position:absolute;left:24px;top:38px;width:12px;height:12px;border-radius:50%;background:var(--g);box-shadow:28px 0 0 var(--g)}
+.bub:focus-visible{outline:3px solid #fff}@keyframes bob{to{transform:translate(8px,-18px)}}
+#found{padding-top:16px}#found h2{margin-bottom:12px}
+.ex{display:block;margin-top:34px;padding:16px 18px;border-radius:16px;background:#231d30;color:#fbefd8;text-decoration:none}.ex b{display:block}
 @media(max-width:359px){h1{font-size:42px}nav a{padding:0 9px;white-space:nowrap;font-size:14px}.clk{font-size:26px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <nav aria-label="Parts of the preview"><a href="#vote">Vote</a><a href="#winner">Winner</a><a href="#cast">Creators</a><a href="#rounds">Rounds</a><a href="#sheet">Sheet</a></nav>
 <main>
 <section id="v-vote"><div class="top"><h1>Save one.</h1><div class="clk"><span id="clk">23:14:08</span><small>left to vote</small></div></div>
 <div class="four" id="four"></div><div id="panel" aria-live="polite"></div>
 <div class="cta"><h2>Want to be next?</h2><p>Three other creators send their people to you. You send yours to them.</p><a class="b" href="#cast">Get cast</a></div>
-<p class="n">Sample creators. Nothing here is live.</p></section>
+<div class="cta"><div class="book"><img src="images/cover.jpg" alt="The Monster on TV book cover" width="360" height="540"><div><h2>The Monster on TV</h2><p>A novel about eight players on a flying saucer. America votes on who stays.</p></div></div>
+<h2 style="margin-top:30px">Pop one.</h2><p>There's something inside.</p><div id="field" role="group" aria-label="Bubbles to pop"></div><div id="found" aria-live="polite"></div></div>
+<a class="ex" href="https://marvynmylk.com/articles/reality-tv-bingo.html" target="_blank" rel="noopener"><b>You made it to the bottom. Here's a free game for watch night.</b>Reality TV bingo on your phone. You don't have to sign up for anything.</a>
+<p class="n" style="margin-top:24px">Sample creators. Nothing here is live.</p></section>
 <section id="v-winner" hidden><h1 id="wh"></h1><p id="wp"></p><div class="big" id="wpic" style="margin:16px 0"></div><a class="b" href="https://www.instagram.com/" target="_blank" rel="noopener">Follow them on Instagram</a>
 <h2 style="margin-top:34px">Meet the other three</h2><div class="others" id="others"></div>
 <div class="cta"><h2>Next vote opens Thursday</h2><p>Four new creators. 7 PM Central.</p><a class="b" href="#cast">Get cast</a></div></section>
@@ -75,17 +89,30 @@ const info=c=>`<div class="info"><h2>Meet the ${c.n}</h2><p>${c.b}</p><p><b>Talk
 let pick=-1,voted=false;const top=C[2];
 function draw(){
  const f=$('four');f.className='four'+(pick>-1?' chosen':'')+(voted?' voted':'');
- f.innerHTML=C.map((c,i)=>`<button class="who" id="w${i}" aria-pressed="${pick===i}">${face(c,voted?`<b>${c.p}%</b>`:'')}<span>${c.n}</span></button>`).join('');
+ f.innerHTML=C.map((c,i)=>`<button class="who${c===top?' lead':''}" id="w${i}" aria-pressed="${pick===i}">${face(c,`<b>${c.p}%</b>`)}<span>${c.n}</span></button>`).join('');
  C.forEach((c,i)=>$('w'+i).onclick=()=>{if(!voted)pick=i;else look=i;draw();$('w'+i).focus({preventScroll:true})});
- const c=C[pick],p=$('panel');
+ const c=C[pick],p=$('panel');p.classList.remove('pop');void p.offsetWidth;if(c)p.classList.add('pop');
  if(voted){const d=top.p-c.p;const o=look>-1&&look!==pick?C[look]:null;
   p.innerHTML=o?info(o):`<p><b>You saved the ${c.n}.</b> ${d?`They're ${d} points behind.`:'They\'re winning right now.'}</p><div class="gift"><h2>Your gift from them</h2><p>${c.x}</p><button class="b" id="gf">Open it</button></div><button class="b" id="sh">Get them more votes</button><form class="win" id="wf"><label>If they win, one of their voters gets a signed book too. Want in?<input id="we" type="email" placeholder="Your email" required></label><button class="b">Put me in</button></form>`;
   if($('gf')){$('gf').onclick=e=>{e.target.textContent='On the real page their gift opens here'};$('wf').onsubmit=e=>{e.preventDefault();$('wf').innerHTML='<p><b>You\'re in.</b> Now go help them win.</p>'}}
   if($('sh'))$('sh').onclick=e=>{e.target.textContent='On the real page this opens your texts'};return}
  p.innerHTML=c?`<p>Vote for them and you get <b>${c.x[0].toLowerCase()+c.x.slice(1)}</b>.</p><button class="b" id="go">Save the ${c.n}</button>${info(c)}`:'<p>Tap a face to meet them.</p>';
- if(c)$('go').onclick=()=>{voted=true;look=-1;draw()}
+ if(c)$('go').onclick=()=>{voted=true;look=-1;burst($('w'+pick),c.g,34);draw()}
 }
-let look=-1;draw();
+let look=-1;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function burst(el,color,n){if(calm)return;const q=el.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2;for(let i=0;i<n;i++){const b=document.createElement('i'),a=Math.random()*6.28,d=50+Math.random()*130;b.className='bit';b.style.cssText=`left:${x}px;top:${y}px;background:${i%3?color:'#fff'}`;document.body.append(b);b.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+40}px) scale(.2)`,opacity:0}],{duration:600+Math.random()*400,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=()=>b.remove()}}
+draw();
+/* the score counts up once when the page opens */
+if(!calm){const t0=performance.now();(function up(t){const k=Math.min(1,Math.max(0,(t-t0)/900));if(pick<0){C.forEach((c,i)=>{const b=$('w'+i).querySelector('b');if(b)b.textContent=Math.round(c.p*k)+'%'});if(k<1)requestAnimationFrame(up)}})(t0)}
+const M='https://marvynmylk.com/the-monster-on-tv/',U=[['#ff8ab8',6,24,'Pink means you have a crush, and everybody can see it.','See what every eye color means',M+'novus.html'],
+['#6ee7a0',39,8,'You\'re in the pod. America has voted.','Find out if America saves you',M+'would-america-save-you.html'],
+['#8ec5ff',72,28,'Eight players. One flying saucer. Ten million dollars.','Tour the ship',M+'reality-check.html'],
+['#ff5c5c',14,60,'She has to hide her eyes. He won\'t stop looking.','Meet Lora and Jonah',M+'characters.html'],
+['#f6c453',46,48,'Villain, floater or showmance?','Find out which one you are','https://marvynmylk.com/articles/which-reality-contestant-are-you.html'],
+['#6ee7a0',74,66,'The ship is up there. The real rockets were built in Huntsville.','Try the Rocket City quiz','https://marvynmylk.com/articles/huntsville-space-quiz.html']];
+function fill(){$('found').innerHTML='';$('field').innerHTML=U.map((u,i)=>`<button class="bub" id="u${i}" aria-label="Pop bubble ${i+1}" style="--g:${u[0]};--d:-${i*.7}s;left:${u[1]}%;top:${u[2]}%"></button>`).join('');
+U.forEach((u,i)=>$('u'+i).onclick=e=>{burst(e.target,u[0],22);if(navigator.vibrate)navigator.vibrate(12);e.target.remove();const left=$('field').children.length,o=$('found');o.classList.remove('pop');void o.offsetWidth;o.classList.add('pop');o.innerHTML=`<h2>${u[3]}</h2><a class="b" href="${u[5]}" target="_blank" rel="noopener">${u[4]}</a>`;if(!left){const b=document.createElement('button');b.className='b';b.id='more';b.textContent='Blow more bubbles';b.style.cssText='position:absolute;width:auto;left:50%;top:50%;transform:translate(-50%,-50%)';b.onclick=fill;$('field').append(b)}})}fill();
 let t=23*3600+14*60+8;setInterval(()=>{t--;$('clk').textContent=[t/3600|0,(t%3600)/60|0,t%60].map(x=>String(x).padStart(2,'0')).join(':')},1000);
 $('wh').textContent=top.n+' wins.';$('wp').textContent='Saved by '+top.p+'% of voters. One of those voters gets a signed book too.';$('wpic').innerHTML=face(top);
 $('others').innerHTML=C.filter(c=>c!==top).map(c=>`<a href="https://www.${c.w.toLowerCase()}.com/" target="_blank" rel="noopener">${face(c)}${c.n}</a>`).join('');
