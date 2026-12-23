@@ -2,11 +2,12 @@
 (function(){
 var A='#5b9dff',P='#4fd08a',EYE={green:'#6dff9a',soft:'#ff8d86',pink:'#ff8fcf',blue:'#6db4ff',yellow:'#ffd84a',red:'#ff3b4e'};
 var BODY={
- slim:'M22 262C24 214 50 196 84 187L86 150H114L116 187C150 196 176 214 178 262Z',
- mid:'M12 262C15 211 44 194 82 185L83 148H117L118 185C156 194 185 211 188 262Z',
- wide:'M-2 262C2 205 36 190 78 181L79 146H121L122 181C164 190 198 205 202 262Z'
+ slim:'M22 262C24 214 50 196 84 187C85 176 85 160 83 134H117C115 160 115 176 116 187C150 196 176 214 178 262Z',
+ mid:'M12 262C15 211 44 194 82 185C84 174 83 158 81 134H119C117 158 116 174 118 185C156 194 185 211 188 262Z',
+ wide:'M-2 262C2 205 36 190 78 181C80 170 79 156 77 134H123C121 156 120 170 122 181C164 190 198 205 202 262Z'
 };
 var HEAD='<path d="M64 88C62 54 78 38 100 38S138 54 136 88C136 122 120 146 100 146S64 122 64 88Z"/>';
+var DROP='<g transform="translate(0 24)">';
 var HAIR={
  bun:'<path d="M61 92C54 50 74 28 102 28S146 52 139 96L132 74C112 66 86 66 68 74Z"/><circle cx="146" cy="112" r="17"/><path d="M136 88L150 100 142 122 130 110Z"/><path d="M150 124C164 134 162 150 157 158 157 146 152 136 142 128Z"/>',
  long:'<path d="M60 96C50 50 74 27 101 27S152 50 141 96C142 126 156 146 154 180 140 190 126 188 124 184L128 100 122 72C108 66 88 66 76 74L72 100 77 184C66 190 54 188 47 180 46 148 60 128 60 96Z"/>',
@@ -34,13 +35,13 @@ var OVER={
 };
 var defs='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rcv" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#8fe3ff"/><stop offset=".5" stop-color="#3a7bd5"/><stop offset="1" stop-color="#e8a3c3"/></linearGradient><linearGradient id="rcb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0c0914"/><stop offset="1" stop-color="#181226"/></linearGradient></defs></svg>';
 function person(id,o){o=o||{};var L=id==='you'?{b:o.b||'mid',h:o.hair||'curls'}:LOOK[id],team=o.team,c=team==='A'?A:team==='P'?P:'#f6c453',e=o.eye&&EYE[o.eye];
- return '<svg class="pp" viewBox="-6 0 212 262" aria-hidden="true" style="--rim:'+c+'"><g fill="url(#rcb)"><path d="'+BODY[L.b]+'"/>'+HEAD+(HAIR[L.h]||'')+(EXTRA[L.x]||'')+'</g>'
+ return '<svg class="pp" viewBox="-6 14 212 248" aria-hidden="true" style="--rim:'+c+'"><g fill="url(#rcb)"><path d="'+BODY[L.b]+'"/>'+DROP+HEAD+(HAIR[L.h]||'')+(EXTRA[L.x]||'')+'</g></g>'
  +'<g fill="none" stroke="'+c+'" stroke-width="4" stroke-linecap="round"><path d="M80 188C90 200 110 200 120 188"/><path d="M50 262C50 238 47 224 40 210M150 262C150 238 153 224 160 210" opacity=".55"/></g>'
  +(team==='A'?'<path d="M100 214l11 19H89z" fill="'+c+'"/>':team==='P'?'<path d="M100 212l11 5v8c0 6-5 10-11 13-6-3-11-7-11-13v-8z" fill="'+c+'"/>':'<circle cx="100" cy="225" r="8" fill="'+c+'"/>')
- +(L.x&&OVER[L.x]||'')
+ +DROP+(L.x&&OVER[L.x]||'')
  +(e?'<g class="eyes" style="filter:drop-shadow(0 0 5px '+e+') drop-shadow(0 0 14px '+e+')"><circle cx="82" cy="92" r="6.4" fill="'+e+'"/><circle cx="118" cy="92" r="6.4" fill="'+e+'"/><circle cx="82" cy="92" r="2.4" fill="#fff"/><circle cx="118" cy="92" r="2.4" fill="#fff"/></g>':'')
- +'</svg>'}
-function nete(){return '<svg class="pp holo" viewBox="-6 0 212 262" aria-hidden="true"><defs><pattern id="rcs" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="3" fill="#7fe4ff"/></pattern></defs><g fill="url(#rcs)" opacity=".8"><path d="'+BODY.mid+'"/>'+HEAD+HAIR.buzz+EXTRA.beard+'</g><path d="M92 188h16l-4 14 8 44-12 16-12-16 8-44z" fill="#2f6fd6"/><path d="M82 186L100 214 118 186" fill="none" stroke="#dff8ff" stroke-width="3"/></svg>'}
+ +'</g></svg>'}
+function nete(){return '<svg class="pp holo" viewBox="-6 14 212 248" aria-hidden="true"><defs><pattern id="rcs" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="3" fill="#7fe4ff"/></pattern></defs><g fill="url(#rcs)" opacity=".8"><path d="'+BODY.mid+'"/>'+DROP+HEAD+HAIR.buzz+EXTRA.beard+'</g></g><path d="M92 188h16l-4 14 8 44-12 16-12-16 8-44z" fill="#2f6fd6"/><path d="M82 186L100 214 118 186" fill="none" stroke="#dff8ff" stroke-width="3"/></svg>'}
 
 /* the light behind everything: gold on the left, blue on the right, like the cover */
 var n=0;
