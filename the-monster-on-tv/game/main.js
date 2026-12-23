@@ -13,6 +13,13 @@ function store(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catc
 function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
 function found(){var f=store().found;return Array.isArray(f)?f.filter(function(k){return D.endings[k]}):[]}
 
+/* what this phone has already been asked, so a new season starts with questions it hasn't seen */
+function seenOf(k){var o=SEEN||(SEEN=store().seen||{});return+o[k]||0}
+var SEEN=null;
+function saw(k){SEEN=SEEN||store().seen||{};SEEN[k]=seenOf(k)+1;if(TEST&&TEST.fast)return;var o=store();o.seen=SEEN;save(o)}
+function least(pre,arr){return shuf(arr.map(function(q,i){return{q:q,k:pre+i}})).sort(function(a,b){return seenOf(b.k)-seenOf(a.k)})}
+function open3(q){return q.c.filter(function(c){var x=c[4]||c[3];return!(x&&x.need)||P(x.need)&&P(x.need).in})}
+
 /* sound: a few soft beeps, no files */
 function sfx(k){if(mute||TEST)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
  var T={tap:[[520,.05]],tick:[[440,.08]],go:[[880,.18]],up:[[620,.08],[930,.12]],down:[[300,.1],[210,.16]],lights:[[1400,.05],[1900,.3]],red:[[92,.9],[88,.9]],launch:[[260,.2],[180,.3],[90,.7]],win:[[523,.12],[659,.12],[784,.12],[1046,.4]],bug:[[1200,.07],[1600,.07],[2100,.16]]}[k]||[],t=ac.currentTime;
@@ -71,7 +78,7 @@ function cast(){var spots={A:['spencer','alan'],P:['kelly','howie']},gone=pick(s
  var mine=Object.keys(S.p).filter(function(i){return i!=='you'&&S.p[i].team===S.team}),opp=Object.keys(S.p).filter(function(i){return i!=='you'&&S.p[i].team!==S.team});
  S.order=S.team==='A'?['you'].concat(mine,opp):['you'].concat(mine,opp);
  var k=Object.keys(S.p).filter(function(i){return i!=='you'});k.forEach(function(a,i){k.slice(i+1).forEach(function(b){var q=key(a,b);S.rel[q]=(D.rel[a+'-'+b]||D.rel[b+'-'+a]||0)+gs()*1.8+(S.p[a].team===S.p[b].team?1:0)})});
- S.games=shuf(['labyrinth','beam','signal','net','dock']);S.twists=shuf(['open','chain','long']).slice(0,2);S.diary=shuf(D.diary);S.podq=shuf(D.pod.slice(1))}
+ S.games=shuf(['labyrinth','beam','signal','net','dock']);S.twists=shuf(['open','chain','long']).slice(0,2);S.diary=least('diary',D.diary);S.podq=least('pod',D.pod);S.calls=0;S.right=0}
 
 /* ---------- who would they send? ---------- */
 function heat(a,b){var s=-rel(a,b)+(loveOf(b)-50)*.045+gs()*1.5;if(b==='you'&&P(a).ally)s-=3;return s}
@@ -81,9 +88,9 @@ function count(votes,id){return votes.filter(function(v){return v[1]===id}).leng
 
 /* ---------- ship time ---------- */
 var ROOMS=['kitchen','deck','living'],WHERE={kitchen:'In the kitchen',deck:'On the Observation Deck',living:'In the living room'};
-function sceneFor(id){var u=S.used[id]||(S.used[id]=[]),o=D.scenes[id].map(function(s,i){return[s,i]}).filter(function(x){return u.indexOf(x[1])<0&&(!x[0].only||(P(x[0].only)&&P(x[0].only).in))});if(!o.length)return null;return pick(o)}
-async function visit(id,room,nx){var s=nx&&nx[0];scene(room,[id],s&&s.e);bug();if(nx)S.used[id].push(nx[1]);
- if(s){var i=await ask(null,s.t,s.c.map(function(c){return{t:c[0],h:c[2]+c[1]*.5}})),c=s.c[i];trust(id,c[1]);extra(c[4],id);if(id==='lora'&&c[4]&&c[4].eye)ppl([id],c[4].eye);love(c[2]);await tell(null,c[3])}
+function sceneFor(id){var u=S.used[id]||(S.used[id]=[]),o=D.scenes[id].map(function(s,i){return[s,i]}).filter(function(x){return u.indexOf(x[1])<0&&(!x[0].only||(P(x[0].only)&&P(x[0].only).in))});if(!o.length)return null;var m=Math.min.apply(0,o.map(function(x){return seenOf(id+x[1])}));return pick(o.filter(function(x){return seenOf(id+x[1])===m}))}
+async function visit(id,room,nx){var s=nx&&nx[0];scene(room,[id],s&&s.e);bug();if(nx){S.used[id].push(nx[1]);saw(id+nx[1])}
+ if(s){var cs=open3(s),i=await ask(null,s.t,cs.map(function(c){return{t:c[0],h:c[2]+c[1]*.5}})),c=cs[i];trust(id,c[1]);extra(c[4],id);if(id==='lora'&&c[4]&&c[4].eye)ppl([id],c[4].eye);love(c[2]);await tell(null,c[3])}
  else await tell(null,'You and '+N(id)+' have run out of things to say on camera. You sit together anyway.');
  var ops=[{t:'\u201cWho are you voting for?\u201d',s:'They might tell you the truth.',v:'ask'}];
  if(!P(id).ally)ops.push({t:'\u201cLet\u2019s make a deal. I won\u2019t vote for you.\u201d',s:'They\u2019ll remember if you break it.',v:'deal'});ops.push({t:'Leave it there.',v:'no'});
@@ -93,7 +100,7 @@ async function visit(id,room,nx){var s=nx&&nx[0];scene(room,[id],s&&s.e);bug();i
   if(w==='you'){if(h>2.2)await tell(id,['\u201cHonestly?\u201d '+N(id)+' won\u2019t look at you. \u201cIt might be you.\u201d','That\u2019s worth knowing.']);else if(id==='lora'){ppl([id],'yellow');await tell(id,['\u201cI haven\u2019t decided,\u201d says Lora.','Her eyes go yellow. Yellow is fear. She\u2019s hiding something, and it\u2019s about you.'])}else await tell(id,['\u201cI haven\u2019t even thought about it,\u201d says '+N(id)+'.',S.read?'You\u2019re good at reading people. That was a lie.':'That was fast. Was it too fast?'])}
   else if(h>.6)await tell(id,'\u201cYou didn\u2019t hear it from me,\u201d says '+N(id)+'. \u201c'+N(w)+'.\u201d');
   else await tell(id,'\u201cNice try,\u201d says '+N(id)+', and that\u2019s all you get.')}}
-async function diary(){scene('diary',[]);bug();var q=S.diary.length?S.diary.pop():pick(D.diary),i=await ask('prod',q.t,q.c.map(function(c){return{t:c[0],h:c[1]}})),c=q.c[i];love(c[1]);
+async function diary(){scene('diary',[]);bug();var dq=S.diary.length?S.diary.pop():{q:pick(D.diary)},q=dq.q;if(dq.k)saw(dq.k);var i=await ask('prod',q.t,q.c.map(function(c){return{t:c[0],h:c[1]}})),c=q.c[i];love(c[1]);extra(c[3]);
  var fav=others().sort(function(a,b){return P(b).love-P(a).love}),t=[c[2]];if(fav.length>1)t.push('On your way out, the producer lets something slip. America is loving <b>'+N(fav[0])+'</b> right now. <b>'+N(fav[fav.length-1])+'</b>, not so much.');await tell(null,t)}
 async function shipTime(){var left=2,seen={};while(left>0){var here=shuf(others(function(x){return!seen[x]})).slice(0,3);if(S.round===1&&left===2&&P('lora').in&&here.indexOf('lora')<0)here[2]='lora';
   scene('living',here);var ops=here.map(function(id,i){var nx=sceneFor(id),rm=nx&&nx[0].at||ROOMS[i];return{t:N(id),s:WHERE[rm],f:id,v:[id,rm,nx]}});if(!seen.diary)ops.push({t:'The diary room',s:'Talk straight to America',v:['diary']});
@@ -159,12 +166,12 @@ function podScene(ids){if(TEST&&TEST.fast)return;stage.innerHTML=ART.bg('space')
 function pods(){return stage.querySelector('.rc-pods')||document.createElement('i')}
 function flash(){if(TEST&&TEST.fast)return;var f=document.createElement('div');f.className='rc-flash';root.appendChild(f);setTimeout(function(){f.remove()},900);sfx('lights')}
 function tally(ids){var raw=ids.map(function(i){return Math.max(8,loveOf(i)+gs()*9)}),m=raw.reduce(function(a,b){return a+b})/ids.length;raw=raw.map(function(r){return Math.max(6,100/ids.length+(r-m)*(ids.length>2?.55:.8))});var sum=raw.reduce(function(a,b){return a+b}),o=ids.map(function(i,k){return[i,Math.round(raw[k]/sum*1000)/10]});var d=100-o.reduce(function(a,b){return a+b[1]},0);o[0][1]=Math.round((o[0][1]+d)*10)/10;o.sort(function(a,b){return b[1]-a[1]});if(o[0][1]===o[1][1]&&ids.length===2){o[0][1]=50.1;o[1][1]=49.9}if(ids.length>2&&o[ids.length-1][1]===o[ids.length-2][1]){o[ids.length-2][1]=Math.round((o[ids.length-2][1]+.1)*10)/10;o[ids.length-1][1]=Math.round((o[ids.length-1][1]-.1)*10)/10}return o}
-async function inPod(ids){var foe=nm(ids.filter(function(i){return i!=='you'})[0]);podScene(ids);pods().classList.add('lit');flash();var qs=[D.pod[0]].concat(S.podq.length>1?S.podq.splice(0,1):[pick(D.pod.slice(1))]);
- for(var q of qs){var i=await ask(null,q.t.replace('{foe}',foe),q.c.map(function(c){return{t:c[0].replace('{foe}',foe),h:c[1]}})),c=q.c[i];love(c[1]);extra(c[3]);await tell(null,c[2])}}
+async function inPod(ids){var foe=nm(ids.filter(function(i){return i!=='you'})[0]);podScene(ids);pods().classList.add('lit');flash();for(var z=0;z<2;z++){var pq=S.podq.length?S.podq.pop():{q:pick(D.pod)},q=pq.q;if(pq.k)saw(pq.k);var i=await ask(null,q.t.replace('{foe}',foe),q.c.map(function(c){return{t:c[0].replace('{foe}',foe),h:c[1]}})),c=q.c[i];love(c[1]);extra(c[3]);await tell(null,c[2].replace('{foe}',foe))}}
 async function onCouch(ids){podScene(ids);pods().classList.add('lit');flash();var f=ids.map(function(i){return{t:'Stand by '+N(i)+'\u2019s pod',f:i,v:i}});f.push({t:'Stay on the couch',s:'Play it safe',v:null});
  var g=await ask(null,'You\u2019re safe. The live broadcast has started, and the whole country can see where you\u2019re standing.',f);
  if(g){trust(g,2);nudge(g,4);ids.forEach(function(i){if(i!==g){trust(i,-1.2)}});love(2);await tell(null,'You put your hand on the glass. '+N(g)+' sees you. So does America.'+(ids.length===2?' So does '+N(ids[0]===g?ids[1]:ids[0])+'.':''))}else await tell(null,'You sit on your hands. Nobody at home will remember where you were.')}
 async function reveal(ids,o){var r=tally(ids),out=r[r.length-1],gap=Math.round((r[r.length-2][1]-out[1])*10)/10;podScene(ids);pods().classList.add('lit');
+ var three=ids.length>2,call=null;root.querySelectorAll('.rc-toast').forEach(function(t){t.remove()});if(!o){call=await ask(null,'The phones are closed. Millions of votes are in. <b>'+(three?'Who do you think America is sending home?':'Which way did America go? Who did they save?')+'</b>',ids.map(function(i){return{t:i==='you'?(three?'Me':'They saved me'):nm(i),f:i,v:i}}))}
  await tell('nete','\u201cPlayers, I can go ahead and reveal some interesting news. '+(gap<4?'The vote was painfully close. Only '+gap+' percentage point'+(gap===1?'':'s')+' made the difference.':gap<16?'The vote was close. The difference was '+gap+' percentage points.':'It wasn\u2019t close.')+' Please prepare yourself for evacuation.\u201d');
  pods().classList.remove('lit');pods().classList.add('red');root.classList.add('redl');sfx('red');mid.innerHTML='<div class="rc-panel"><div class="rc-say"><p class="big">\u201cThe player with the least amount of votes is\u2026\u201d</p></div></div>';panelH();
  var me=run;await wait(2700);if(me!==run)return new Promise(function(){});root.classList.remove('redl');pods().classList.remove('red');
@@ -173,19 +180,21 @@ async function reveal(ids,o){var r=tally(ids),out=r[r.length-1],gap=Math.round((
  if(out[0]==='you')await tell('nete',['<span class="big">\u201c'+esc(S.name)+'.\u201d</span>','Your pod shakes. Small streams of gas push you away from the saucer. The faces in the glass get smaller and smaller.']);
  else if(ids.indexOf('you')>-1)await tell('nete',['<span class="big">\u201c'+N(out[0])+'.\u201d</span>','Your pod rides back inside, and your feet find the floor. America saved you.']);
  else await tell('nete',['<span class="big">\u201c'+N(out[0])+'.\u201d</span>',(!o?'The pod drifts off toward Earth. The ten million dollars is out of reach for good. ':'The pod drifts off toward Earth. ')+cap(WORD[alive().length])+' player'+(alive().length===1?' is':'s are')+' left.']);
+ var hit=o?null:call===(three?out[0]:r[0][0]),wy=gap<5?'close':loveOf(r[0][0])>=60?'love':'cold',line=pick(D.why[wy]).replace('{n}',esc(nm(r[0][0]))).replace('{o}',esc(nm(out[0])));if(hit!==null){S.calls++;if(hit){S.right++;if(out[0]!=='you')love(2,1)}}
+ await tell(null,['<span class="big">'+(o?(o!==out[0]?'You voted with America.':'America went the other way.'):hit?'You called it.':'You read America wrong.')+'</span>',line+(hit&&out[0]!=='you'?' You know these people, and it shows. America likes that.':'')]);
  return out[0]}
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
 
 /* ---------- finale ---------- */
 async function finale(){var ids=alive();scene('living',['nete']);await tell('nete',['\u201cThree of you are left. Tonight, all three go to the pods, and they leave one at a time.\u201d','\u201cThe last player standing wins ten million dollars.\u201d']);
- podScene(ids);pods().classList.add('lit');flash();var i=await ask('nete','\u201c'+esc(S.name)+', this is your last chance to talk to America. What do you want them to know?\u201d',D.speeches.map(function(s){return{t:s[0]}})),s=D.speeches[i],v=s[1];
+ podScene(ids);pods().classList.add('lit');flash();var talk=shuf(['heart','scheme','trust','fun'].map(function(k){return pick(D.speeches.filter(function(s){return s[2]===k}))}));var i=await ask('nete','\u201c'+esc(S.name)+', this is your last chance to talk to America. What do you want them to know?\u201d',talk.map(function(s){return{t:s[0]}})),s=talk[i],v=s[1];
  if(s[2]==='scheme')v=S.scheme>=4?11:-4;if(s[2]==='trust')v=others(function(x){return P(x).ally||P(x).trust>3}).length?9:-2;if(s[2]==='heart')v=S.scheme>=5?0:8;if(s[2]==='fun')v=6;love(v);
  await tell(null,v>5?'For a second the whole ship is silent. Then, very faintly, you can hear the control room cheering.':v>0?'It lands. Not like a bomb. Like a feather. Maybe that\u2019s enough.':'You hear yourself say it. You can tell they don\u2019t quite believe you.');
  var o=await reveal(ids);if(o==='you')return;ids=alive();await tell(null,'One pod left next to yours. <b>'+N(ids.filter(function(x){return x!=='you'})[0])+'</b> looks over and holds up two fingers. Final two.');return await reveal(ids)}
 
 /* after you're launched, you become America */
 async function fromHome(){scene('deck',['you']);var a=await ask(null,['You splash down in the ocean. Somebody hands you a towel and a phone.','The season isn\u2019t over, and now you\u2019re one of the people at home. <b>Want to vote on the rest of it?</b>'],[{t:'Give me that phone',s:'You decide who gets saved',v:1},{t:'Just show me my ending',v:0}]);
- while(alive().length>1){var al=shuf(alive()),ids=al.length<=3?al:al.slice(0,2);S.round++;if(a){podScene(ids);var g=await ask(null,'<b>'+(al.length===2?'The final vote. Who wins the ten million?':'Who do you save?')+'</b>',ids.map(function(i){return{t:N(i),f:i,v:i}}));nudge(g,16);await reveal(ids,1)}else{var r=tally(ids),o=r[r.length-1][0];P(o).in=false;P(o).place=alive().length+1;S.log.push({r:S.round,ids:ids,res:r,out:o})}}}
+ while(alive().length>1){var al=shuf(alive()),ids=al.length<=3?al:al.slice(0,2);S.round++;if(a){podScene(ids);var g=await ask(null,'<b>'+(al.length===2?'The final vote. Who wins the ten million?':'Who do you save?')+'</b>',ids.map(function(i){return{t:N(i),f:i,v:i}}));nudge(g,16);await reveal(ids,g)}else{var r=tally(ids),o=r[r.length-1][0];P(o).in=false;P(o).place=alive().length+1;S.log.push({r:S.round,ids:ids,res:r,out:o})}}}
 
 /* ---------- endings ---------- */
 function ending(){var win=P('you').in,pl=win?1:P('you').place,lj=P('lora')&&P('jonah')&&P('lora').in&&P('jonah').in,myExit=S.log.filter(function(l){return l.out==='you'})[0],flirt=Object.keys(S.flirt).some(function(k){return S.flirt[k]>=1&&P(k)&&P(k).trust>2.5});
@@ -196,7 +205,7 @@ async function finish(){var e=ending(),win=P('you').in,pl=win?1:P('you').place,c
  stage.innerHTML=ART.bg('space');strip.hidden=true;sfx(win?'win':'down');var E=D.endings[e],nth=['','first','second','third','fourth','fifth','sixth','seventh','eighth'][pl];
  var who=S.lastOutVotes&&S.lastOutVotes.length?'<p>The players who sent you to that pod: <b>'+esc(list(S.lastOutVotes))+'</b>.</p>':'';
  mid.innerHTML='<div class="rc-card" tabindex="-1"><div class="rc-me">'+pic('you')+(e==='match'?pic('lora','pink')+pic('jonah'):'')+'</div><h2 class="huge"><span class="grad">'+E[0]+'</span></h2><p class="lead">'+E[1]+'</p>'
- +'<p class="lead"><b>You finished '+nth+' of eight.</b> '+(win?'America gave you ten million dollars.':(champ==='you'?'':esc(nm(champ))+' won the season.'))+'</p>'+who
+ +'<p class="lead"><b>You finished '+nth+' of eight.</b> '+(win?'America gave you ten million dollars.':(champ==='you'?'':esc(nm(champ))+' won the season.'))+'</p>'+who+(S.calls?'<p>You called America\u2019s vote right <b>'+S.right+' out of '+S.calls+'</b> time'+(S.calls===1?'':'s')+'.</p>':'')
  +'<div class="rc-two"><button type="button" class="rc-go" data-a="again">Play a new season</button><button type="button" class="rc-btn" data-a="share">Share my ending</button></div>'
  +'<div class="rc-book"><img src="../images/the-monster-on-tv-cover.jpg" alt="The Monster on TV" width="70" height="112"><div><p><b>This was your season. Lora\u2019s is in the book.</b></p><p style="margin-top:4px">Her first vote was 57% to 43%. Find out which side she lands on.</p><button type="button" class="rc-lnk" data-a="join" style="padding:0">Tell me when it\u2019s out</button></div></div>'
  +'<h3>'+(isNew?'New ending. ':'')+f.length+' of '+Object.keys(D.endings).length+' found</h3><div class="rc-ends">'+endGrid(f)+'</div>'
@@ -224,7 +233,7 @@ async function season(){fresh();await setup();bars();scene('ext',[]);
   if(ids.indexOf('you')>-1){await inPod(ids)}else await onCouch(ids);
   if(ids.indexOf('you')>-1&&sent.some(function(i){return allies.indexOf(i)>-1}))S.blindNow=true;else S.blindNow=false;
   var o=await reveal(ids);if(o==='you'){S.lastOutVotes=sent;S.blind=S.blindNow}
-  others().forEach(function(i){P(i).love=clamp(P(i).love+2.6+gs()*5,20,88)});if(o==='jonah'&&P('lora')&&P('lora').in)P('lora').eye='blue'}
+  others().forEach(function(i){P(i).love=clamp(P(i).love+3.3+gs()*5,20,92)});if(o==='jonah'&&P('lora')&&P('lora').in)P('lora').eye='blue'}
  if(P('you').in)await finale();if(!P('you').in&&alive().length>1)await fromHome();return finish()}
 
 /* ---------- open, close, menus ---------- */
