@@ -415,7 +415,7 @@ why: {
 
 endings: {
  sweet:  ['America\u2019s Sweetheart','They didn\u2019t vote for your game. They voted for you, like somebody they\u2019d known for years. Your pod comes home to a crowd.','Win with America wrapped around your finger.'],
- master: ['The Mastermind','You made promises. You broke them in high definition. They loved every second and handed you ten million dollars for it.','Win dirty.'],
+ master: ['The Mastermind','You made promises. You broke them in high definition. They loved every second and crowned you the winner for it.','Win dirty.'],
  float:  ['The One Who Floats','Pod after pod after pod, they kept trying to launch you. America kept saying no.','Win after America saves you three times.'],
  gravity:['Your Own Gravity','No deals. No orbiting anybody else. You won this as exactly who you are.','Win without making a single deal.'],
  quiet:  ['Nobody Saw You Coming','Everybody was watching somebody else. Then there was only one player left standing, and it was you.','Win by the skin of your teeth.'],
@@ -424,7 +424,7 @@ endings: {
  first:  ['First One Out','Somebody has to be first. Now your name is the answer to a trivia question forever.','Oh, you\u2019ll find this one.'],
  blind:  ['Blindsided','It wasn\u2019t the other side. You had a deal. You watched them sit on that couch and look at their shoes.','Get put in the pod by somebody you had a deal with.'],
  karma:  ['Karma Has an Orbit','You broke a deal. It went all the way around the Earth and came back for you.','Break a promise and pay for it.'],
- show:   ['The Showmance','You didn\u2019t win the ten million. There\u2019s somebody waiting at the landing site, though, and they brought flowers.','Fall for somebody on live TV.'],
+ show:   ['The Showmance','You didn\u2019t win the season. There\u2019s somebody waiting at the landing site, though, and they brought flowers.','Fall for somebody on live TV.'],
  match:  ['The Matchmaker','Lora and Jonah are holding hands on national television and it is your fault. America will never forget you for it.','Get two people to stop being weird about each other.'],
  gone:   ['Gone Too Soon','You were just getting good at this. Down on Earth, your fans are already demanding a second chance.','Leave somewhere in the middle.'],
  bug:    ['The Lightning Bug','You caught every little light on the ship. Your light is never too bright.','Tap the little golden lights. All three in one season.']
