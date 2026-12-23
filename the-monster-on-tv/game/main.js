@@ -72,7 +72,7 @@ function bug(){if(TEST||S.bugs>=3||S.bugShown>=5||Math.random()<.35)return;S.bug
 
 /* ---------- a new season ---------- */
 function fresh(){var f=S||{};run++;S={name:f.name||'You',hair:f.hair||'curls',team:'A',love:50,warm:1,steady:0,read:0,scheme:0,match:0,flirt:{},deals:0,broken:0,bugs:0,bugShown:0,podSaves:0,used:{},log:[],p:{},order:[],rel:{},merged:false,round:0};
- root.classList.remove('redl');root.querySelectorAll('.rc-toast,.rc-bug,.rc-flash,.rc-coach').forEach(function(x){x.remove()})}
+ root.classList.remove('redl');root.querySelectorAll('.rc-toast,.rc-bug,.rc-flash').forEach(function(x){x.remove()})}
 function cast(){var spots={A:['spencer','alan'],P:['kelly','howie']},gone=pick(spots[S.team]);S.gone=gone;S.p.you={n:S.name,team:S.team,in:true};
  Object.keys(D.cast).forEach(function(id){if(id===gone)return;var c=D.cast[id];S.p[id]={n:c.n,team:c.team,in:true,love:c.love+gs()*13,trust:(c.team===S.team?1.2:0)+gs()*.8,ally:false}});
  var mine=Object.keys(S.p).filter(function(i){return i!=='you'&&S.p[i].team===S.team}),opp=Object.keys(S.p).filter(function(i){return i!=='you'&&S.p[i].team!==S.team});
@@ -103,7 +103,7 @@ async function visit(id,room,nx){var s=nx&&nx[0];scene(room,[id],s&&s.e);bug();i
 async function diary(){scene('diary',[]);bug();var dq=S.diary.length?S.diary.pop():{q:pick(D.diary)},q=dq.q;if(dq.k)saw(dq.k);var i=await ask('prod',q.t,q.c.map(function(c){return{t:c[0],h:c[1]}})),c=q.c[i];love(c[1]);extra(c[3]);
  var fav=others().sort(function(a,b){return P(b).love-P(a).love}),t=[c[2]];if(fav.length>1)t.push('On your way out, the producer lets something slip. America is loving <b>'+N(fav[0])+'</b> right now. <b>'+N(fav[fav.length-1])+'</b>, not so much.');await tell(null,t)}
 async function shipTime(){var left=2,seen={};while(left>0){var here=shuf(others(function(x){return!seen[x]})).slice(0,3);if(S.round===1&&left===2&&P('lora').in&&here.indexOf('lora')<0)here[2]='lora';
-  scene('living',here);if(S.round===1&&left===2)await coach();var ops=here.map(function(id,i){var nx=sceneFor(id),rm=nx&&nx[0].at||ROOMS[i];return{t:N(id),s:WHERE[rm],f:id,v:[id,rm,nx]}});if(!seen.diary)ops.push({t:'The diary room',s:'Talk straight to America',v:['diary']});
+  scene('living',here);var ops=here.map(function(id,i){var nx=sceneFor(id),rm=nx&&nx[0].at||ROOMS[i];return{t:N(id),s:WHERE[rm],f:id,v:[id,rm,nx]}});if(!seen.diary)ops.push({t:'The diary room',s:'Talk straight to America',v:['diary']});
   var g=await ask(null,left===2?'It\u2019s quiet on the ship. You have time to see <b>two people</b> before the challenge. Where do you go?':'Time for one more.',ops);left--;seen[g[0]]=1;if(g[0]==='diary')await diary();else await visit(g[0],g[1],g[2])}}
 
 /* ---------- challenge ---------- */
@@ -237,13 +237,6 @@ async function season(){fresh();await setup();bars();scene('ext',[]);
  if(P('you').in)await finale();if(!P('you').in&&alive().length>1)await fromHome();return finish()}
 
 /* ---------- open, close, menus ---------- */
-/* once per phone: dim the room and point at the Who's who button */
-function coach(){var b=hud.querySelector('.who');if(TEST&&TEST.fast||store().tip||b.hidden)return Promise.resolve();return new Promise(function(r){r=live(r);
- var q=b.getBoundingClientRect(),o=document.createElement('div');o.className='rc-coach';
- o.innerHTML='<button type="button" class="hole" aria-label="Open Who\u2019s who" style="left:'+(q.left-7)+'px;top:'+(q.top-7)+'px;width:'+(q.width+14)+'px;height:'+(q.height+14)+'px"></button><div class="tip" role="dialog" aria-label="Who\u2019s who" style="top:'+(q.bottom+24)+'px;--x:'+(q.left+q.width/2)+'px"><h3>Not sure who to trust?</h3><p>Tap <b>Who\u2019s who</b> any time to see who likes you, who doesn\u2019t, and how the game works.</p><button type="button" class="ok">Got it</button></div>';
- root.appendChild(o);o.querySelector('.ok').focus({preventScroll:true});
- function done(e){var st=store();st.tip=1;save(st);o.remove();if(e.target.className==='hole')help();r()}
- o.querySelectorAll('button').forEach(function(x){x.addEventListener('click',done)})})}
 function help(){var old=root.querySelector('.rc-over');if(old){old.remove();window.RC_PAUSED=false;return}window.RC_PAUSED=true;var o=document.createElement('div');o.className='rc-over';o.style.cssText='position:absolute;inset:0;z-index:20;background:rgba(9,6,17,.97);display:flex';
  o.innerHTML='<div class="rc-card" tabindex="-1" style="margin-top:0"><h2>Who\u2019s on the ship</h2><div class="rc-ppl">'+S.order.filter(function(i){return i!=='you'}).map(function(i){var t=P(i).trust,w=!P(i).in?'Back on Earth':P(i).ally?'You have a deal':t>3?'Trusts you':t>1?'Likes you':t>-1?'Not sure about you':'Does not like you';return'<div class="r'+(P(i).in?'':' out')+'">'+face(i)+'<div><b>'+D.cast[i].full+'</b><br>'+D.cast[i].bio+'<br><em>'+w+'</em></div></div>'}).join('')+'</div><h2>The rules</h2><p class="lead">Two teams of four. Every round starts with a challenge. The winning team votes in private for one player from the other team and one of their own. Those two go into the evacuation pods, and America has 24 hours to vote. The player with the fewest saves goes home. The last player standing wins $10 million.</p><p>The rules don\u2019t stay the same for long. The twists here were made up for this game. The ones in the book are their own surprise.</p><button type="button" class="rc-go">Back to the game</button></div>';
  root.appendChild(o);o.querySelector('.rc-card').focus({preventScroll:true});o.querySelector('.rc-go').addEventListener('click',help)}
@@ -252,8 +245,8 @@ function build(){if(root)return;document.body.insertAdjacentHTML('beforeend',ART
  root=document.getElementById('rcg');stage=root.querySelector('.rc-stage');hud=root.querySelector('.rc-hud');strip=root.querySelector('.rc-strip');mid=root.querySelector('.rc-mid');
  hud.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.h==='x')close();else if(b.dataset.h==='snd'){mute=!mute;b.setAttribute('aria-pressed',!mute);b.style.opacity=mute?.45:1}else if(S&&S.order.length&&!S.end)help()});
  strip.addEventListener('click',function(){if(S&&S.order.length&&!S.end)help()});
- document.addEventListener('keydown',function(e){if(root.hidden)return;if(e.key==='Escape'){var tip=root.querySelector('.rc-coach .ok');if(tip)tip.click();else if(root.querySelector('.rc-over'))help();else close()}
-  if(e.key==='Tab'){var a=[].slice.call((root.querySelector('.rc-over,.rc-coach')||root).querySelectorAll('button,input,canvas')).filter(function(x){return x.offsetParent});if(!a.length)return;var f=a[0],l=a[a.length-1];if(e.shiftKey&&document.activeElement===f){e.preventDefault();l.focus()}else if(!e.shiftKey&&document.activeElement===l){e.preventDefault();f.focus()}}})}
+ document.addEventListener('keydown',function(e){if(root.hidden)return;if(e.key==='Escape'){if(root.querySelector('.rc-over'))help();else close()}
+  if(e.key==='Tab'){var a=[].slice.call((root.querySelector('.rc-over')||root).querySelectorAll('button,input,canvas')).filter(function(x){return x.offsetParent});if(!a.length)return;var f=a[0],l=a[a.length-1];if(e.shiftKey&&document.activeElement===f){e.preventDefault();l.focus()}else if(!e.shiftKey&&document.activeElement===l){e.preventDefault();f.focus()}}})}
 function start(){going=true;season().catch(function(e){console.error(e)})}
 function open(){build();lastFocus=document.activeElement;root.hidden=false;document.documentElement.style.overflow='hidden';window.RC_PAUSED=!!root.querySelector('.rc-over');if(!going)start();else panelH()}
 function close(){root.hidden=true;window.RC_PAUSED=true;document.documentElement.style.overflow='';if(S&&S.end)going=false;document.querySelectorAll('[data-rc-open]').forEach(function(b){if(going)b.textContent='Back to my season'});if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}

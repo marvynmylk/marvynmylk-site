@@ -42,6 +42,9 @@ def channel(x):
     if '-county/' in x['path']: return 'towns'
     return 'numbers'
 
+def label(x):
+    return 'The Monster on TV' if x['path'].startswith('the-monster-on-tv/') else CHN[channel(x)]
+
 def items():
     A = added(); now = int(time.time()) + 1
     BOOKS = {'books/index.html', 'the-monster-on-tv/index.html', 'books/the-monster-on-tv.html', 'books/the-purple-south.html'}   # book landing pages aren't articles
@@ -60,7 +63,7 @@ def row(title, xs, root):
 def block(root='../'):
     xs = items()
     hero = ''.join(f'<a href="{root}{x["path"]}"><img src="{root}images/{x["img"]}" alt="" width="1200" height="630"{"" if i == 0 else " loading=lazy"}>'
-                   f'<span class="cap"><em>{CHN[channel(x)]}</em><b>{html.escape(x["t"])}</b><small>{html.escape(blurb(x))}</small><span>Read it →</span></span></a>'
+                   f'<span class="cap"><em>{label(x)}</em><b>{html.escape(x["t"])}</b><small>{html.escape(blurb(x))}</small><span>{"Play it" if x["path"].endswith("-game.html") else "Read it"} →</span></span></a>'
                    for i, x in enumerate(xs[:HERO_N]))
     out = (f'<div class="hero2"><div class="sl" id="hs">{hero}</div><div class="dots" id="hd">{"<i></i>" * min(HERO_N, len(xs))}</div></div>'
            + row('Newest', xs[:NEW_N], root))
