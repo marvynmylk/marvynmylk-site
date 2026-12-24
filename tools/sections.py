@@ -18,19 +18,20 @@ SHELVES = {
         ('Family', None)],
     'reality': [
         ('Who gets to decide', [A+'closest-reality-tv-votes.html', A+'how-audience-voting-works-on-reality-tv.html', M+'reality-check.html']),
-        ('Play along', [A+'reality-show-simulator.html', A+'which-reality-contestant-are-you.html', A+'reality-tv-bingo.html', A+'how-to-play-big-brother-at-home.html', A+'reality-game-planner.html']),
+        ('Play along', [A+'reality-show-simulator.html', A+'which-reality-contestant-are-you.html', A+'reality-shows-you-have-watched.html', A+'reality-tv-bingo.html', A+'how-to-play-big-brother-at-home.html', A+'reality-game-planner.html']),
         ('A reality show in orbit', [M+'index.html', M+'reality-check-game.html', M+'would-america-save-you.html', M+'characters.html', M+'novus.html']),
         ('Read it instead', [A+'books-for-reality-tv-fans.html', A+'book-club-books-for-reality-tv-fans.html']),
         ('More', None)],
     'books': [
         ("What I'm writing", [M+'index.html', 'books/index.html', M+'characters.html', M+'novus.html', M+'book-club.html', A+'signed-copy-giveaway.html']),
         ('Find your next one', [A+'what-book-should-i-give-a-friend.html', A+'books-like-the-hunger-games-for-adults.html', A+'space-books-for-people-who-dont-read-sci-fi.html', A+'books-for-reality-tv-fans.html', A+'books-for-anyone-who-grew-up-different.html', A+'novels-set-in-huntsville-alabama.html', 'books/a-promised-land.html']),
-        ('Read it with people', [A+'how-to-host-a-book-swap-party.html', A+'book-club-books-for-reality-tv-fans.html', M+'book-club.html']),
+        ('Read it with people', [A+'how-to-host-a-book-swap-party.html', A+'book-club-books-for-reality-tv-fans.html', M+'book-club.html', A+'school-books-you-really-read.html']),
         ('Write your own', ['no-takebacks/index.html', A+'how-to-finish-writing-a-book.html', A+'have-your-own-gravity.html']),
         ('More', None)],
     'play': [
         ('Survive the vote', [M+'reality-check-game.html', M+'would-america-save-you.html', M+'pop.html']),
         ('Quizzes', [A+'which-reality-contestant-are-you.html', A+'huntsville-space-quiz.html', A+'what-book-should-i-give-a-friend.html']),
+        ('Check your list', [A+'alabama-counties-you-have-been-to.html', A+'alabama-places-you-have-been-to.html', A+'school-books-you-really-read.html', A+'reality-shows-you-have-watched.html']),
         ('With friends', [A+'reality-show-simulator.html', A+'reality-tv-bingo.html', A+'how-to-play-big-brother-at-home.html', A+'reality-game-planner.html', 'no-takebacks/index.html']),
         ('More', None)],
 }

@@ -19,6 +19,7 @@ SLIDES = {
         SW('limestone-county/athens.html'), SW('articles/auburn-voted-against-tuberville.html'), SW('colbert-county/muscle-shoals.html'),
         SW('mobile-county/mobile-county-2026.html'), SW('etowah-county/gadsden.html'), SW('shelby-county/shelby-county-2026.html'),
         SW('lauderdale-county/florence.html'),
+        BIG('articles/alabama-counties-you-have-been-to.html', '67 counties. How many have you been to?'),
         BIG('articles/did-your-county-move-left-alabama-2026.html', 'Now look up your county.'),
     ],
     'know': [
@@ -36,6 +37,7 @@ SLIDES = {
         ASK('articles/closest-reality-tv-votes.html', 'Ruben beat Clay on American Idol in 2003 by about…', ['Half a point', '5 points', '15 points'], 0, '50.28% to 49.72%, from over 24 million votes.'),
         BIG('articles/which-reality-contestant-are-you.html', 'Villain or fan favorite? Eight questions.'),
         BIG('articles/how-to-play-big-brother-at-home.html', 'You can run a whole season in your living room.'),
+        BIG('articles/reality-shows-you-have-watched.html', '48 reality shows. How many have you watched?'),
         BIG('articles/reality-tv-bingo.html', 'Bingo for tonight’s episode.'),
     ],
     'books': [
@@ -43,6 +45,7 @@ SLIDES = {
         BIG('articles/what-book-should-i-give-a-friend.html', 'Tell me about your friend. I’ll pick the book.'),
         BIG('articles/space-books-for-people-who-dont-read-sci-fi.html', 'You don’t need to know what a warp drive is.'),
         BIG('articles/books-for-anyone-who-grew-up-different.html', 'For the quiet one. Or the one who was too much.'),
+        BIG('articles/school-books-you-really-read.html', 'Be honest. Which ones did you fake?'),
         BIG('articles/how-to-host-a-book-swap-party.html', 'Everybody brings one. Everybody leaves with one.'),
         BIG('no-takebacks/index.html', 'Could you write without a delete key?'),
     ],
@@ -52,6 +55,7 @@ SLIDES = {
         BIG('articles/huntsville-space-quiz.html', 'Twelve questions about the Rocket City.'),
         BIG('articles/which-reality-contestant-are-you.html', 'Find out what kind of player you’d be.'),
         BIG('articles/reality-show-simulator.html', 'Cast your group chat in a reality show.'),
+        BIG('articles/alabama-places-you-have-been-to.html', '40 places in Alabama. How many have you seen?'),
         BIG(M + 'pop.html', 'Pop a bubble. See what’s inside.'),
     ],
     'monster': [
