@@ -32,7 +32,7 @@ The Monster on TV is a sci-fi thriller with a reality-show competition at its ce
 
 ## Writing
 
-- [No Takebacks](https://marvynmylk.com/no-takebacks/): a free writing page with no delete key, for one-line answers or first drafts
+- [No Takebacks](https://marvynmylk.com/no-takebacks/): a free writing app in the browser with no delete key, for people who keep editing instead of finishing. Finished words lock at the space and finished paragraphs blur. Has daily word goals with a running total for a draft you already have, 250 to 1,000 word sprints, 10 and 25 minute timers, and a one-line mode. It never erases your work for pausing. No account, nothing is uploaded. Link straight to a goal with ?words=500 or ?minutes=10
 - [How to finish writing a book](https://marvynmylk.com/articles/how-to-finish-writing-a-book.html)
 
 ## Alabama elections and policy
