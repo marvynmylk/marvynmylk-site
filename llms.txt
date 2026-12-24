@@ -19,6 +19,11 @@ The Monster on TV is a sci-fi thriller with a reality-show competition at its ce
 - [Books for reality TV fans](https://marvynmylk.com/articles/books-for-reality-tv-fans.html): novels like The Traitors, Big Brother, Survivor and Love Island
 - [Book club books for reality TV fans](https://marvynmylk.com/articles/book-club-books-for-reality-tv-fans.html): picks with a discussion question each
 - [Novels set in Huntsville, Alabama](https://marvynmylk.com/articles/novels-set-in-huntsville-alabama.html)
+- [Books like The Hunger Games, for grown-ups](https://marvynmylk.com/articles/books-like-the-hunger-games-for-adults.html): 13 picks sorted by the arena, the cameras, the uprising or the love story
+- [Space books for people who don't read sci-fi](https://marvynmylk.com/articles/space-books-for-people-who-dont-read-sci-fi.html): 12 picks sorted by what you usually read
+- [Books for anyone who grew up different](https://marvynmylk.com/articles/books-for-anyone-who-grew-up-different.html): small-town and Southern stories, with heads-up notes
+- [What book should I give my friend?](https://marvynmylk.com/articles/what-book-should-i-give-a-friend.html): pick the friend, get three books, and make a note to send
+- [How to throw a book swap](https://marvynmylk.com/articles/how-to-host-a-book-swap-party.html): steps, schedule planner, invite and printable slips
 - [Book reviews](https://marvynmylk.com/books/): Marvyn's reviews and his books
 
 ## Reality TV
@@ -27,14 +32,23 @@ The Monster on TV is a sci-fi thriller with a reality-show competition at its ce
 - [The closest votes in reality TV](https://marvynmylk.com/articles/closest-reality-tv-votes.html): every Survivor and Big Brother US final jury vote, with the 16 seasons decided by one vote
 - [Which reality contestant are you?](https://marvynmylk.com/articles/which-reality-contestant-are-you.html)
 - [Reality TV bingo](https://marvynmylk.com/articles/reality-tv-bingo.html)
+- [Reality show simulator](https://marvynmylk.com/articles/reality-show-simulator.html): type in 6 to 20 names and watch a full season with votes, alliances and a jury
 - [How to play Big Brother at home](https://marvynmylk.com/articles/how-to-play-big-brother-at-home.html)
 - [Reality game planner](https://marvynmylk.com/articles/reality-game-planner.html): free schedule, tribe draw and printable ballots for a homemade Survivor or Big Brother style game
+
+## Writing
+
+- [No Takebacks](https://marvynmylk.com/no-takebacks/): a free writing app in the browser with no delete key, for people who keep editing instead of finishing. Finished words lock at the space and finished paragraphs blur. Has daily word goals with a running total for a draft you already have, 250 to 1,000 word sprints, 10 and 25 minute timers, and a one-line mode. It never erases your work for pausing. No account, nothing is uploaded. Link straight to a goal with ?words=500 or ?minutes=10
+- [How to finish writing a book](https://marvynmylk.com/articles/how-to-finish-writing-a-book.html)
 
 ## Alabama elections and policy
 
 - [Explore Alabama](https://marvynmylk.com/explore/): maps, results and news for North Alabama
+- [The Alabama voter report: the 2026 midterms](https://marvynmylk.com/articles/alabama-voter-report-2026.html): turnout, voters, maps and results for all 67 counties, with sources and a free CSV
 - [Is Alabama turning blue?](https://marvynmylk.com/articles/is-alabama-turning-blue.html)
 - [Did your county move left in 2026?](https://marvynmylk.com/articles/did-your-county-move-left-alabama-2026.html)
+- [Alabama 2026 governor results by county](https://marvynmylk.com/articles/alabama-2026-governor-results-by-county-data.html): all 67 counties, free CSV
+- [Who represents your Alabama county](https://marvynmylk.com/articles/who-represents-your-alabama-county.html): all 140 members of the 2027 Alabama Legislature by county, free CSV
 - [How to vote in Alabama](https://marvynmylk.com/guides/how-to-vote-in-alabama.html)
 - [Alabama election dates 2027 and 2028](https://marvynmylk.com/guides/alabama-election-dates-2027-2028.html)
 - [How to run for office in Alabama](https://marvynmylk.com/articles/how-to-run-for-office-in-alabama.html)
