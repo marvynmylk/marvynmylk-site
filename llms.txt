@@ -35,10 +35,11 @@ The Monster on TV is a sci-fi thriller with a reality-show competition at its ce
 - [Reality show simulator](https://marvynmylk.com/articles/reality-show-simulator.html): type in 6 to 20 names and watch a full season with votes, alliances and a jury
 - [How to play Big Brother at home](https://marvynmylk.com/articles/how-to-play-big-brother-at-home.html)
 - [How many of these reality shows have you watched?](https://marvynmylk.com/articles/reality-shows-you-have-watched.html): a tap-to-check list of 48 shows
+- [Reality game planner](https://marvynmylk.com/articles/reality-game-planner.html): free schedule, tribe draw and printable ballots for a homemade Survivor or Big Brother style game
 
 ## Writing
 
-- [No Takebacks](https://marvynmylk.com/no-takebacks/): a free writing page with no delete key, for one-line answers or first drafts
+- [No Takebacks](https://marvynmylk.com/no-takebacks/): a free writing app in the browser with no delete key, for people who keep editing instead of finishing. Finished words lock at the space and finished paragraphs blur. Has daily word goals with a running total for a draft you already have, 250 to 1,000 word sprints, 10 and 25 minute timers, and a one-line mode. It never erases your work for pausing. No account, nothing is uploaded. Link straight to a goal with ?words=500 or ?minutes=10
 - [How to finish writing a book](https://marvynmylk.com/articles/how-to-finish-writing-a-book.html)
 
 ## Checklists and maps
