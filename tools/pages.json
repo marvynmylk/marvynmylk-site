@@ -785,5 +785,18 @@
    31.25,
    18.5
   ]
+ },
+ {
+  "path": "articles/alabama-2026-governor-results-by-county-data.html",
+  "kind": "point",
+  "title": "Every Alabama county's vote, free to use",
+  "blurb": "2024 and 2026 side by side. CSV, map and table.",
+  "img": "share-al-data.jpg",
+  "free": true,
+  "label": "County data",
+  "pin": [
+   31.5,
+   30.75
+  ]
  }
 ]
