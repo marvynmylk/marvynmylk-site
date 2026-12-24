@@ -1,6 +1,6 @@
 import sys
 import os
-SP=os.path.dirname(os.path.abspath(__file__))
+SP=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,SP)
 W,H,D=open(SP+'/wordmark_path.txt').read().split(None,2)
 def mark(cls='wm'):
     return f'<svg class="{cls}" viewBox="0 0 {W} {H}" role="img" aria-label="Marvyn Mylk"><defs><linearGradient id="wmg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#c9a7e8"/><stop offset=".55" stop-color="#e8a3c3"/><stop offset="1" stop-color="#f3b37a"/></linearGradient></defs><path fill="url(#wmg)" fill-rule="evenodd" d="{D.strip()}"/></svg>'
@@ -31,9 +31,27 @@ MAP=[("County results",[("Jefferson County","jefferson-county/jefferson-county-2
  ("Books",[("My books","books/"),("Books for reality TV fans","articles/books-for-reality-tv-fans.html"),("Book club picks for reality TV fans","articles/book-club-books-for-reality-tv-fans.html"),("Novels set in Huntsville","articles/novels-set-in-huntsville-alabama.html"),("Books like The Hunger Games, for grown-ups","articles/books-like-the-hunger-games-for-adults.html"),("Space books if you don't read sci-fi","articles/space-books-for-people-who-dont-read-sci-fi.html"),("Books if you grew up different","articles/books-for-anyone-who-grew-up-different.html"),("What book should I give a friend?","articles/what-book-should-i-give-a-friend.html"),("How to throw a book swap","articles/how-to-host-a-book-swap-party.html"),("How reality TV voting works","articles/how-audience-voting-works-on-reality-tv.html"),("Which reality contestant are you?","articles/which-reality-contestant-are-you.html"),("A Promised Land review","books/a-promised-land.html"),("How to finish your book","articles/how-to-finish-writing-a-book.html"),("No Takebacks writing page","no-takebacks/"),("Reality show simulator","articles/reality-show-simulator.html"),("Play Big Brother at home","articles/how-to-play-big-brother-at-home.html"),("Plan your own reality game","articles/reality-game-planner.html"),("Reality TV bingo","articles/reality-tv-bingo.html"),("Closest reality TV votes","articles/closest-reality-tv-votes.html"),("Reality shows you've watched","articles/reality-shows-you-have-watched.html"),("School books you really read","articles/school-books-you-really-read.html"),("Rocket City quiz","articles/huntsville-space-quiz.html"),("Signed-copy giveaway","articles/signed-copy-giveaway.html"),("Have your own gravity","articles/have-your-own-gravity.html"),("About Marvyn","about/"),("For media","about/#media")]),
  ("The Monster on TV",[("The Monster on TV","the-monster-on-tv/"),("Play a season of Reality Check","the-monster-on-tv/reality-check-game.html"),("How Reality Check works","the-monster-on-tv/reality-check.html"),("What is a Novus?","the-monster-on-tv/novus.html"),("Who's on the ship","the-monster-on-tv/characters.html"),("Would America save you?","the-monster-on-tv/would-america-save-you.html"),("Book club guide","the-monster-on-tv/book-club.html")]),
  ("Follow",[("TikTok","https://www.tiktok.com/@betterargument"),("Instagram","https://www.instagram.com/authormarvynmylk"),("Threads","https://www.threads.net/@marvynmylk"),("YouTube","https://www.youtube.com/@marvynmylk")])]
+def columns():
+    """MAP's links regrouped under the site's sections, so the site map matches the tabs and the menu."""
+    import more
+    names={k:n for k,n,*_ in more.SECTIONS}; cols={n:[] for n in names.values()}; about=[]; follow=[]
+    for _,links in MAP:
+        for t,u in links:
+            if u.startswith('http'): follow.append((t,u)); continue
+            f=u.split('#')[0]; f+='index.html' if f.endswith('/') else ''
+            if f in dict(more.MONSTER): continue
+            k=more.main(f)
+            (cols[names[k]] if k else about).append((t,u))
+    for k,n,u,*_ in more.SECTIONS:
+        if u!='explore/': cols[n].insert(0,('All of '+n,u))
+    out=[]
+    for n,links in cols.items():
+        out.append((n,links))
+        if n==names['books']: out.append(('The Monster on TV',[(t,p[:-10] if p.endswith('/index.html') else p) for p,t in more.MONSTER]))
+    return out+[('Marvyn',about),('Follow',follow)]
 def smap(root):
     out='<nav class="smap" aria-label="Site map">'
-    for h,links in MAP:
+    for h,links in columns():
         out+=f'<div><h3>{h}</h3><ul>'
         for t,u in links:
             href=u if u.startswith('http') else (root+u if not u.startswith('#') else (root or '')+u)

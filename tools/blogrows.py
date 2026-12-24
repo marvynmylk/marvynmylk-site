@@ -7,15 +7,6 @@ import os, re, html, subprocess, time
 import stories as S
 
 HERO_N, NEW_N = 3, 10
-# Hand-picked channels. Anything not listed still shows in "Newest" and the town and district rows.
-CH = [('numbers', 'The numbers'), ('ideas', 'Big ideas'), ('howto', 'How-to')]
-PICK = {
-    'ideas': ['articles/have-your-own-gravity.html', 'articles/books-for-reality-tv-fans.html', 'articles/books-like-the-hunger-games-for-adults.html', 'articles/space-books-for-people-who-dont-read-sci-fi.html', 'articles/books-for-anyone-who-grew-up-different.html', 'articles/universal-healthcare-small-business.html', 'articles/alabama-universal-healthcare-small-business.html'],
-    'howto': ['no-takebacks/index.html', 'articles/what-book-should-i-give-a-friend.html', 'articles/how-to-host-a-book-swap-party.html', 'articles/reality-show-simulator.html', 'articles/who-represents-your-alabama-county.html', 'articles/how-to-finish-writing-a-book.html', 'articles/how-to-play-big-brother-at-home.html', 'articles/reality-game-planner.html', 'articles/alabama-small-business-health-insurance-options.html', 'articles/holidays-family-votes-differently.html', 'articles/how-to-run-for-office-in-alabama.html',
-              'guides/early-voting-in-alabama.html', 'guides/how-to-vote-in-alabama.html', 'guides/alabama-election-dates-2027-2028.html', 'play/how-close-alabama-2026.html'],
-}
-CHN = {'numbers': 'The numbers', 'ideas': 'Big ideas', 'howto': 'How-to', 'towns': 'Your town', 'districts': 'Districts'}
-
 def added():
     try:
         out = subprocess.run(['git', '-C', S.R, 'log', '--diff-filter=A', '--name-only', '--format=@%at'],
@@ -35,15 +26,12 @@ def blurb(x):
     return (m.group(1) if m else k)[:120]
 
 def channel(x):
-    for k, ps in PICK.items():
-        if x['path'] in ps: return k
-    if x['path'].startswith('books/'): return 'ideas'   # book reviews
-    if x['path'].startswith('districts/'): return 'districts'
-    if '-county/' in x['path']: return 'towns'
-    return 'numbers'
+    import more
+    return more.main(x['path'])
 
 def label(x):
-    return 'The Monster on TV' if x['path'].startswith('the-monster-on-tv/') else CHN[channel(x)]
+    import more
+    return 'The Monster on TV' if x['path'].startswith('the-monster-on-tv/') else {k: n for k, n, *_ in more.SECTIONS}[channel(x)]
 
 def items():
     A = added(); now = int(time.time()) + 1
@@ -67,10 +55,8 @@ def block(root='../'):
                    for i, x in enumerate(xs[:HERO_N]))
     out = (f'<div class="hero2"><div class="sl" id="hs">{hero}</div><div class="dots" id="hd">{"<i></i>" * min(HERO_N, len(xs))}</div></div>'
            + row('Newest', xs[:NEW_N], root))
-    for k, n in CH:
-        ys = [x for x in xs if channel(x) == k]
-        if ys: out += row(n, ys, root)
-    for k, n in (('towns', 'Towns and counties'), ('districts', 'Districts')):
+    import more
+    for k, n, *_ in more.SECTIONS:
         ys = [x for x in xs if channel(x) == k]
         if ys: out += row(n, ys, root)
     return '<!--blogrows-->' + out + '<!--/blogrows-->'

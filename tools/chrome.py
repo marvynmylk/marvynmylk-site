@@ -1,24 +1,14 @@
 """Site-wide menu and FAQ styling, injected by page_end.py."""
-MENU=[("Explore Alabama politics","explore/","The hub: maps, stories and news"),
-      ("Books & author","about/","Meet Marvyn and his books"),
-      ("A Better Argument","articles/","The blog: every article, one channel at a time"),
-      ("How to vote in Alabama","guides/how-to-vote-in-alabama.html","ID, absentee and polling hours"),
-      ("How close was your race?","play/how-close-alabama-2026.html","Every 2026 legislative race"),
-      ("For media","about/#media","Interviews, data and photos")]
+LINKS=[("Newest first","articles/"),("About Marvyn","about/"),("For media","about/#media")]
 CSS='''
 /*chrome*/.mnb{position:fixed;top:max(12px,env(safe-area-inset-top));right:14px;z-index:60;display:flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border-radius:50%;transition:transform .3s ease,opacity .3s;border:1px solid rgba(251,239,216,.2);background:rgba(22,18,31,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fbefd8;font:700 15px Karla,sans-serif;cursor:pointer}
 .mnb.hide{transform:translateY(-70px);opacity:0}
 .mnb i{display:block;width:16px;height:2px;background:currentColor;border-radius:2px;box-shadow:0 -5px 0 currentColor,0 5px 0 currentColor}
-.mnv{position:fixed;inset:0;z-index:70;background:rgba(16,12,24,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;flex-direction:column;padding:max(70px,env(safe-area-inset-top)) 22px 30px;opacity:0;pointer-events:none;transition:opacity .25s ease}
-.mnv.open{opacity:1;pointer-events:auto}
+.mnv{position:fixed;inset:0;z-index:70;background:rgba(16,12,24,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:max(70px,env(safe-area-inset-top)) 22px 30px;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.mnv[hidden]{display:none}.mnv.open{opacity:1;pointer-events:auto}
 .mnv .x{position:absolute;top:max(14px,env(safe-area-inset-top));right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(251,239,216,.2);background:transparent;color:#fbefd8;font-size:24px;cursor:pointer}
 .mnv .home{display:flex;align-items:center;gap:10px;margin:0 0 26px;color:#fbefd8;text-decoration:none;font:600 20px "Fraunces",Georgia,serif}
 .mnv .home img{width:40px;height:40px;border-radius:50%}
-.mnv a.it{display:block;padding:16px 4px;border-bottom:1px solid rgba(251,239,216,.1);color:#fbefd8;text-decoration:none;opacity:0;transform:translateY(10px);transition:opacity .35s ease,transform .35s ease}
-.mnv.open a.it{opacity:1;transform:none}
-.mnv a.it b{display:block;font:600 24px/1.2 "Fraunces",Georgia,serif}
-.mnv a.it:nth-of-type(2) b{background:linear-gradient(90deg,#c9a7e8,#e8a3c3 55%,#f3b37a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.mnv a.it small{display:block;margin-top:3px;color:#bdb4c7;font:15px Karla,sans-serif}
 .faq{display:grid;gap:10px;counter-reset:fq}
 .faq details{border:1px solid rgba(251,239,216,.12)!important;border-radius:16px;padding:0!important;background:#1f1a2b;overflow:hidden;transition:border-color .2s}
 .faq details:nth-child(3n+1){--fc:#c9a7e8}.faq details:nth-child(3n+2){--fc:#e8a3c3}.faq details:nth-child(3n){--fc:#f3b37a}
@@ -40,10 +30,11 @@ CSS='''
 /*/chrome*/
 '''
 def menu(root, cur=''):
-    import stories
-    items=''.join(f'<a class="it" href="{root}{u}" style="transition-delay:{60+i*50}ms"><b>{t}</b><small>{d}</small></a>' for i,(t,u,d) in enumerate(MENU))
-    return f'''<!--menu--><button class="mnb" type="button" aria-label="Open menu" aria-expanded="false"><i></i></button>
-<nav class="mnv" aria-label="Main menu" hidden><button class="x" type="button" aria-label="Close menu">×</button><a class="home" href="{root or './'}"><img src="{root}images/profile.webp" alt="">Marvyn Mylk</a>{items}{stories.menu_list(root,cur)}</nav>{stories.MENU_JS}
-<script>(function(){{var b=document.querySelector('.mnb'),n=document.querySelector('.mnv');function set(o){{if(o)n.hidden=false;requestAnimationFrame(function(){{n.classList.toggle('open',o)}});b.setAttribute('aria-expanded',o);document.documentElement.style.overflow=o?'hidden':'';if(!o)setTimeout(function(){{if(!n.classList.contains('open'))n.hidden=true}},260)}}
-b.addEventListener('click',function(){{set(true)}});n.querySelector('.x').addEventListener('click',function(){{set(false)}});n.addEventListener('click',function(e){{if(e.target.closest('a'))set(false)}});document.addEventListener('keydown',function(e){{if(e.key==='Escape')set(false)}});var ly=scrollY;addEventListener('scroll',function(){{var y=scrollY;b.classList.toggle('hide',y>ly&&y>120);ly=y}},{{passive:true}})}})();</script><!--/menu-->
+    """Menu button, full-screen menu (section tiles, search, a few links) and the section tabs. Sections come from tools/more.py."""
+    import more
+    tiles=''.join(f'<a href="{root}{u}" data-art="{k}" style="--c:{c};--k:{i}">{n}</a>' for k,n,u,_,c,i in more.SECTIONS)
+    links=''.join(f'<a href="{root}{u}">{t}</a>' for t,u in LINKS)
+    return f'''<!--menu-->{more.files(root)}<button class="mnb" type="button" aria-label="Open menu" aria-expanded="false"><i></i></button>
+<nav class="mnv" aria-label="Main menu" hidden><button class="x" type="button" aria-label="Close menu">×</button><a class="home" href="{root or './'}"><img src="{root}images/profile.webp" alt="">Marvyn Mylk</a><div class="mm-menu"><input type="search" id="mm-find" placeholder="Search a town, a show, a name" aria-label="Search the site" autocomplete="off"><div class="mm-found" hidden></div><div class="mm-rest"><div class="mm-tiles">{tiles}</div><div class="mm-bks"><a href="{root}the-monster-on-tv/"><img src="{root}images/the-monster-on-tv-cover.jpg" alt="" width="58" height="93" loading="lazy">The Monster on TV</a><a href="{root}books/#purple"><img src="{root}images/purple-south-cover.jpg" alt="" width="58" height="93" loading="lazy">The Purple South</a></div><div class="mm-links">{links}</div></div></div></nav>
+{more.tabs(root,cur)}{more.subtabs(root,cur)}<!--/menu-->
 '''

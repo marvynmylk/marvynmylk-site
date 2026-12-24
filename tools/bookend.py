@@ -2,7 +2,7 @@
 A page opts in with <meta name="mm:ending" content="book"> in its <head>.
 page_end.py builds the standard ending first; this then swaps the political parts:
 no story map or election stories, an email-only sign-up about The Monster on TV,
-Monster-only chips and book strip, other book reads, and a book line in the footer."""
+Monster-only chips and book strip, a 'Keep going' feed with no politics in it, and a book line in the footer."""
 import os, re, json, html
 T = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(T)
 MARK = '<meta name="mm:ending" content="book">'
@@ -11,40 +11,17 @@ ORB_YOU = ["Big Brother in orbit", "Her eyes glow with every feeling", "Eight pl
            "She's done hiding", "For reality-TV obsessives", "Written by human hands"]
 ORB_BOOKS = [("mo", "Big Brother in orbit."), ("mo", "Her eyes glow with every feeling."), ("mo", "Who decides who the monster is?")]
 SLOGAN = '<p class="sl">They want her to hide. <b>She\'s done hiding.</b></p>'
-CSS = '''/*bkend*/.bkr{margin:30px 0 0}.bkr h3{margin:0 0 10px;font:600 20px/1.2 "Fraunces",Georgia,serif}
-.bkr a{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);color:var(--cream);text-decoration:none}
-.bkr a img{flex:0 0 auto;width:96px;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:9px}
-.bkr a b{display:block;font:600 15.5px/1.25 "Fraunces",Georgia,serif}/*/bkend*/
-'''
-
 def is_book(s): return MARK in s
-
-def _book_pages():
-    out = []
-    for sub in ('the-monster-on-tv', 'no-takebacks', 'articles'):   # the Monster rabbit hole first, then book articles
-      d = os.path.join(R, sub)
-      for f in sorted(os.listdir(d)):
-        if not f.endswith('.html'): continue
-        s = open(os.path.join(d, f)).read()
-        if MARK not in s and sub != 'no-takebacks': continue
-        t = re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S)
-        img = re.search(r'og:image" content="[^"]*/images/([^"]+)"', s)
-        out.append(dict(path=sub + '/' + f, t=html.unescape(re.sub(r'<[^>]+>', '', t.group(1))).strip().rstrip('.') if t else f,
-                        img=img.group(1) if img else 'share.jpg'))
-    return out
 
 def apply(s, root, cur):
     if not is_book(s): return s
     # 1. no story map / election stories
     s = re.sub(r'<!--storymap-->.*?<!--/storymap-->\n?', '', s, flags=re.S)
     s = re.sub(r'<!--bkr-->.*?<!--/bkr-->\n?', '', s, flags=re.S)
-    others = [p for p in _book_pages() if p['path'] != cur]
-    if others:
-        rows = ''.join(f'<a href="{root}{p["path"]}"><img src="{root}images/{p["img"]}" alt="" loading="lazy" width="1200" height="630"><b>{html.escape(p["t"])}</b></a>' for p in others)
-        blk = f'<!--bkr--><div class="bkr"><h3>More to read</h3>{rows}</div><!--/bkr-->\n'
-        i = s.index('<section class="join"'); s = s[:i] + blk + s[i:]
+    if 'name="mm:feed" content="none"' not in s:
+        import more
+        i = s.index('<section class="join"'); s = s[:i] + more.block(cur, root, book=True) + s[i:]
     s = re.sub(r'\n?/\*bkend\*/.*?/\*/bkend\*/\n?', '', s, flags=re.S)
-    s = s.replace('</style>', CSS + '</style>', 1)
     # 2. email-only sign-up about the book; drop the town field, nudge and second-page slide-up
     s = re.sub(r'<label for="jtown"[^>]*>.*?</label><input id="jtown"[^>]*>', '', s)
     s = re.sub(r'<datalist id="towns">.*?</datalist>', '', s, flags=re.S)
