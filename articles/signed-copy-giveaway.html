@@ -291,7 +291,7 @@ b.addEventListener('click',function(){set(true)});n.querySelector('.x').addEvent
 <li><b>Prizes.</b> At least five winners. The Sponsor may add more winners before the drawing. Each winner gets one signed paperback copy of The Monster on TV, shipped free to a U.S. address. The approximate retail value of each prize is the paperback's list price on Amazon on March 9, 2027. No cash or substitutes, except that the Sponsor may substitute a prize of equal or greater value if needed.</li>
 <li><b>Drawing.</b> Winners will be picked at random from all eligible entries on or about March 10, 2027. Odds of winning depend on how many eligible entries are received.</li>
 <li><b>Winners.</b> Winners will be notified by email. A winner has 7 days to reply with a U.S. mailing address and the name to sign the book to. If a winner doesn't reply in time, or a prize email bounces, an alternate winner will be drawn.</li>
-<li><b>Your information.</b> Your email is used to run this giveaway and to send Marvyn Mylk's email newsletter. It is never sold. A winner's mailing address is used only to ship the prize.</li>
+<li><b>Your information.</b> Your email is used to run this giveaway and to send Marvyn Mylk's email newsletter. It is never sold. The entry form also notes which pages of this site you visited before entering, so I can see what brings people here. A winner's mailing address is used only to ship the prize.</li>
 <li><b>General.</b> By entering you agree to these rules. The Sponsor may disqualify anyone who tampers with entries, and may cancel or change the giveaway if fraud or technical problems affect it. This giveaway is not sponsored, endorsed or run by Amazon, Meta, TikTok or any other platform.</li>
 </ol></details>
 
@@ -308,7 +308,7 @@ b.addEventListener('click',function(){set(true)});n.querySelector('.x').addEvent
 
 <!--bks--><a class="bks" href="../about/"><span class="cv2"><img src="../images/the-monster-on-tv-cover.jpg" alt="The Monster on TV" width="38" height="57" loading="lazy"></span><span><b>The Monster on TV</b><small>A sci-fi thriller. Coming soon.</small></span></a><!--/bks-->
 <form class="signup" name="book-news" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-    <input type="hidden" name="form-name" value="book-news"><input type="hidden" name="came-from" value=""><input type="hidden" name="signup-spot" value="signed-copy-giveaway">
+    <input type="hidden" name="form-name" value="book-news"><input type="hidden" name="came-from" value=""><input type="hidden" name="pages-read" value=""><input type="hidden" name="signup-spot" value="signed-copy-giveaway">
     <p hidden><label>Leave this empty <input name="bot-field"></label></p>
     <label for="jemail" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label>
     <input id="jemail" name="email" type="email" placeholder="Your email" autocomplete="email" required>
@@ -361,30 +361,7 @@ for(var q=0;q<(rm?6:4);q++)setTimeout(spawn,q*600);
 if(!rm)setInterval(function(){if(!document.hidden&&free().length>1)spawn()},2300);
 })();
 </script>
-<script>
-document.querySelectorAll('form.signup').forEach(function(f){var st=f.parentNode.querySelector('.st'),b=f.querySelector('button');
-f.addEventListener('submit',async function(e){e.preventDefault();b.disabled=true;st.textContent='Adding you…';
-try{var r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});if(!r.ok)throw 0;st.textContent="You're in. Talk soon.";f.reset();}
-catch(err){st.textContent='Something went wrong. Please try again.';}b.disabled=false;});});
-</script>
-<script>
-(function(){var o=document.getElementById('orb');if(!o)return;
-var R="../",Y=["Grew up on a Tennessee gravel road", "Editor, data nerd, therapy veteran", "From a nervous first post to 4 million views", "No doom-scrolling required", "Your new favorite Southern nerd", "Hope, with receipts", "Maps that make you gasp", "Small towns moving left", "Neighbors who ran, and won", "The history they skipped in school", "The math they don't show you", "Races decided by a few hundred votes", "Charts you'll screenshot", "Good news from the South", "Proof you're not the only one", "The South, up close", "Purple, not red", "Logic and empathy, same sentence", "Not giving up on the South", "Author of two books, written by human hands", "Southern, born and stubborn"],B=[["ps", "The South is purple. Let me prove it."], ["ps", "Hope is the only thing stronger than fear."], ["ps", "Why 21 million Southern voters stayed home."], ["mo", "Big Brother in orbit."], ["mo", "Her eyes glow with every feeling."], ["mo", "Who decides who the monster is?"]],slots=[0,0,0,0,0,0],rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
-var YQ=sh(Y.slice()),BQ=sh(B.slice()),yi=0,bi=0,n=0;
-function free(){var f=[];slots.forEach(function(v,i){if(!v)f.push(i)});return f}
-function make(cls,html,occ){var c=document.createElement('div');c.className='chip '+cls;c.innerHTML=html;c.style.animationDelay='0s,'+(Math.random()*1.5).toFixed(2)+'s';occ.forEach(function(i){slots[i]=1});o.appendChild(c);
-var life=setTimeout(function(){kill(c,occ,'out')},rm?999999:7500+Math.random()*2500);
-c.addEventListener('click',function(){clearTimeout(life);kill(c,occ,'pop');setTimeout(spawn,250)})}
-function spawn(){n++;var rows=[[0,1,'top'],[4,5,'bot']].filter(function(r){return!slots[r[0]]&&!slots[r[1]]});
-if(n%3===0&&rows.length){var r=rows[Math.floor(Math.random()*rows.length)],b=BQ[bi%BQ.length];bi++;
-make('bk wide '+r[2]+' '+b[0],'<img src="'+R+'images/'+(b[0]==='ps'?'purple-south-cover.jpg':'the-monster-on-tv-cover.jpg')+'" alt=""><span>'+b[1]+'<small>'+(b[0]==='ps'?'The Purple South':'The Monster on TV')+'</small></span>',[r[0],r[1]]);return}
-var f=free();if(!f.length)return;var s=f[Math.floor(Math.random()*f.length)];make('s'+s,YQ[yi%YQ.length],[s]);yi++}
-function kill(c,occ,cls){if(c.dataset.d)return;c.dataset.d=1;c.classList.add(cls);setTimeout(function(){c.remove();occ.forEach(function(i){slots[i]=0})},cls==='out'?920:460)}
-for(var q=0;q<(rm?6:4);q++)setTimeout(spawn,q*600);
-if(!rm)setInterval(function(){if(!document.hidden&&free().length>1)spawn()},2300);
-})();
-</script>
+<script>/*pagesread*/(function(){try{var k='mm-trail',a=JSON.parse(localStorage.getItem(k)||'[]'),h=location.pathname.replace(/index\.html$/,'');if(a[a.length-1]!==h)a.push(h);a=a.slice(-12);localStorage.setItem(k,JSON.stringify(a));document.querySelectorAll('input[name="pages-read"]').forEach(function(i){i.value=a.join(' > ').slice(0,600)});}catch(e){}})();</script>
 <script>/*cametag*/(function(){try{var k='mm-from',v=sessionStorage.getItem(k);if(!v){var q=new URLSearchParams(location.search).get('from');if(q)v=q.slice(0,40);else if(document.referrer){var h=new URL(document.referrer).hostname.replace(/^www\./,'');if(h&&h!==location.hostname)v=h;}if(v)sessionStorage.setItem(k,v);}if(v)document.querySelectorAll('input[name="came-from"]').forEach(function(i){i.value=v});}catch(e){}})();</script>
 <script data-goatcounter="https://marvynmylk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
