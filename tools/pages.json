@@ -785,5 +785,18 @@
    31.25,
    18.5
   ]
+ },
+ {
+  "path": "articles/alabama-voter-report-2026.html",
+  "kind": "point",
+  "title": "The Alabama voter report: 2026",
+  "blurb": "1.69 million voted. 2.16 million didn't. Find your county.",
+  "img": "share-voter-report.jpg",
+  "free": true,
+  "label": "Voter report",
+  "pin": [
+   31.5,
+   30.75
+  ]
  }
 ]

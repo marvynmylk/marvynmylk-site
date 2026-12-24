@@ -32,6 +32,7 @@ The Monster on TV is a sci-fi thriller with a reality-show competition at its ce
 ## Alabama elections and policy
 
 - [Explore Alabama](https://marvynmylk.com/explore/): maps, results and news for North Alabama
+- [The Alabama voter report: the 2026 midterms](https://marvynmylk.com/articles/alabama-voter-report-2026.html): turnout, voters, maps and results for all 67 counties, with sources and a free CSV
 - [Is Alabama turning blue?](https://marvynmylk.com/articles/is-alabama-turning-blue.html)
 - [Did your county move left in 2026?](https://marvynmylk.com/articles/did-your-county-move-left-alabama-2026.html)
 - [How to vote in Alabama](https://marvynmylk.com/guides/how-to-vote-in-alabama.html)
