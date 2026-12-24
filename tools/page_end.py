@@ -4,7 +4,7 @@ Pages in subfolders (articles/, play/, madison-county/) link back with ../; the 
 import sys, os, re, json, subprocess
 T=os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0,T)
-import orbit, footer, storymap, storystrip, blogrows, chrome, candcolor, bookstrip, lockmap, shift, townsign, cametag
+import orbit, footer, more, blogrows, chrome, candcolor, bookstrip, lockmap, shift, townsign, cametag
 ns={}; exec(open(T+'/signup.py').read(),ns)
 p=sys.argv[1]; landing=os.path.basename(p)=='index.html' and os.path.dirname(os.path.abspath(p))==os.path.dirname(T)
 root='' if landing else '../'
@@ -25,25 +25,23 @@ if 'id="orb"' not in s:
     s=s[:m.start()]+orbit.stage(root)+s[m.end():]
     s=s.replace('</style>',orbit.CSS+'</style>',1)
     if "getElementById('orb')" not in s: s=s.replace('<script data-goatcounter',orbit.JS%(json.dumps(root),json.dumps(orbit.YOU),json.dumps(orbit.BOOKS))+'<script data-goatcounter',1)
-# 3. story map above the sign-up (rebuilt every run so new pages appear)
+# 3. 'Keep going' feed above the sign-up (tools/more.py)
 s=re.sub(r'<!--storymap-->.*?<!--/storymap-->\n?','',s,flags=re.S)
 if 'data-hub="1"' not in s: s=re.sub(r'\n?(/\*smx\*/)?\.smx\{.*?(\.smx \.here\{animation:none\}\}(/\*/smx\*/)?)','',s,count=1,flags=re.S)
 s=re.sub(r'\n?/\*sst\*/.*?/\*/sst\*/\n?','',s,flags=re.S)
-s=s.replace('</style>',storystrip.CSS+'</style>',1)
 cur=os.path.relpath(os.path.abspath(p),os.path.dirname(T)).replace(os.sep,'/')
 s=lockmap.apply(s,cur)
 s=shift.apply(s)
 s=townsign.apply(s,landing)
 s=cametag.apply(s)   # tag sign-ups with where the visitor came from (tools/cametag.py)
 s=blogrows.apply(s,cur,root)   # blog page rows, newest first (tools/blogrows.py)
-blk=storystrip.block(cur,root)   # 'Keep reading' strip; the full story map lives on the Explore hub
+blk=more.block(cur,root)   # the full story map lives on the Explore hub
 if landing: blk='<!--storymap--><div class="wrap narrow">'+blk.replace('<!--storymap-->','',1).replace('<!--/storymap-->','',1)+'</div><!--/storymap-->\n'
-if 'data-hub="1"' not in s and 'name="mm:ending" content="review"' not in s and 'name="mm:ending" content="reader"' not in s:   # review pages (tools/reviewend.py) skip the strip
+if 'data-hub="1"' not in s and 'name="mm:ending" content="review"' not in s and 'name="mm:ending" content="reader"' not in s and 'name="mm:feed" content="none"' not in s:   # section pages (tools/sections.py) list everything already; review pages (tools/reviewend.py) skip the strip
     i=s.index('<section class="join"'); s=s[:i]+blk+s[i:]
 # 4. menu + FAQ styles
 s=re.sub(r'\n?/\*chrome\*/.*?/\*/chrome\*/','',s,flags=re.S)
-import stories
-s=s.replace('</style>',chrome.CSS.replace('/*/chrome*/',stories.MENU_CSS+stories.CSS+'/*/chrome*/')+'</style>',1)
+s=s.replace('</style>',chrome.CSS+'</style>',1)
 s=re.sub(r'<!--menu-->.*?<!--/menu-->\n?','',s,flags=re.S)
 s=s.replace('<body>','<body>\n'+chrome.menu(root,cur),1)
 open(p,'w').write(s)
