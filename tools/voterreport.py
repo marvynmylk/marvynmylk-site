@@ -22,7 +22,7 @@ assert (BAL,REG,B22,S('registered_2022'),B24)==(1694318,3854588,1423409,3687753,
 assert (TUB,JON,WI,TR,HA,IV,FL,I8,MX)==(872910,806868,5924,1462616,772412,946932,412961,1022457,694495)
 assert (S('senate_2026_moore_r'),S('senate_2026_wess_d'))==(918207,759018) and len(rows)==67
 for r in rows:
-    r['home']=r['registered_2026']-r['ballots_2026']; r['blk']=100*r['ballots_2024_black_voters']/r['ballots_2024']
+    r['home']=r['registered_2026']-r['ballots_2026']
     r['s22']=r['margin_2022']-r['margin_2026']; r['s24']=r['margin_2024']-r['margin_2026']; r['add']=r['ballots_2026']-r['ballots_2022']
     r['jk']=100*r['gov_2026_jones_d']/r['pres_2024_harris_d']; r['tk']=100*r['gov_2026_tuberville_r']/r['pres_2024_trump_r']
 by={r['county']:r for r in rows}
@@ -47,8 +47,6 @@ SRC=[
 ('poll-method','SSRS. The Voter Poll methodology statement, 2026 (PDF).','https://s.abcnews.com/assets/dtci/elections/2026VoterPollMethodologyStatement.pdf','Alabama: 1,000 interviews, margin of error plus or minus 4.2 points.'),
 ('straight','Alabama Political Reporter. Straight-ticket voting numbers from the general election, November 6, 2026.','https://www.alreporter.com/2026/11/06/wes-allen-releases-unofficial-straight-ticket-voting-numbers-from-general-election','Unofficial straight-party ballots, statewide and by county.'),
 ('straight22','Alabama Political Reporter. Alabama Republicans held power. Their margin for error shrank, November 9, 2026.','https://www.alreporter.com/2026/11/09/alabama-republicans-held-power-their-margin-for-error-shran','2022 straight-party totals and the count of one-candidate legislative races.'),
-('nyt','The New York Times, republished by The Philadelphia Inquirer. How Black voters drove astonishing wins in the South, December 20, 2026.','https://www.inquirer.com/politics/black-voters-south-midterms-surge-democrats-reaction-redistricting-supreme-court-20261220.html','Black turnout in Alabama, estimated from voter data.'),
-('yhn','Yellowhammer News. Black voter turnout jumped 49% in Alabama\'s 2026 cycle, December 24, 2026.','https://yellowhammernews.com/black-voter-turnout-jumped-49-in-alabamas-2026-cycle-590000-trump-votes-stayed-home','State-level figures from the Times analysis, and a county breakdown.'),
 ('w22','Wikipedia. 2022 Alabama gubernatorial election, results by county.','https://en.wikipedia.org/wiki/2022_Alabama_gubernatorial_election','County table of the official 2022 returns. Its rows add up to the statewide totals.'),
 ('w18','Wikipedia. 2018 Alabama gubernatorial election, results by county.','https://en.wikipedia.org/wiki/2018_Alabama_gubernatorial_election','County table of the official 2018 returns. Its rows add up to the statewide totals.'),
 ('edu','USDA Economic Research Service. County-level data sets: education, 2019 to 2023.','https://www.ers.usda.gov/data-products/county-level-data-sets','Share of adults with a bachelor\'s degree, from Census surveys.'),
@@ -61,6 +59,7 @@ SRC=[
 ('fox10','FOX10 and WBRC. Alabama governor\'s race by the numbers, November 5, 2026.','https://www.fox10tv.com/2026/11/05/alabama-governors-race-by-numbers-how-tuberville-jones-votes-broke-down/','Past margins in governor\'s races.'),
 ]
 SN={k:i+1 for i,(k,*_) in enumerate(SRC)}
+SU={k:u for k,_,u,_ in SRC}
 def c(*ks): return '<sup class="ref">'+' '.join(f'<a href="#src-{k}" aria-label="Source {SN[k]}">{SN[k]}</a>' for k in ks)+'</sup>'
 
 # ---------- small chart helpers (plain HTML, so the numbers are readable without scripts) ----------
@@ -90,20 +89,6 @@ def line():
         if big: o+=f'<text x="{x:.1f}" y="{y+(22 if yr==2022 else -13):.1f}" text-anchor="{"end" if yr==2026 else "middle"}" class="vl"{" dx=\"8\"" if yr==2026 else ""}>{p:.1f}%</text>'
         if yr%8==2 : o+=f'<text x="{x:.1f}" y="{H-8}" text-anchor="{"end" if yr==2026 else "middle"}" class="ax">{yr}</text>'
     return o+'</svg>'
-
-# county groups by Black share of 2024 voters
-GB=[('Under 5%',0,5),('5% to 15%',5,15),('15% to 30%',15,30),('30% to 50%',30,50),('Over 50%',50,101)]
-GR=[]
-for l,a,b in GB:
-    q=[r for r in rows if a<=r['blk']<b]; s=lambda k:S(k,q)
-    GR.append(dict(l=l,n=len(q),t26=100*s('ballots_2026')/s('registered_2026'),t22=100*s('ballots_2022')/s('registered_2022'),grow=100*(s('ballots_2026')/s('ballots_2022')-1),v24=100*s('ballots_2026')/s('ballots_2024'),m=mg(s('gov_2026_tuberville_r'),s('gov_2026_jones_d'))))
-assert sum(g['n'] for g in GR)==67
-def dumb():
-    o='<div class="db" role="img" aria-label="Turnout in 2022 and 2026 by Black share of each county\'s 2024 voters. '+' '.join(f"{g['l']}: {g['t22']:.1f}% to {g['t26']:.1f}%." for g in GR)+'">'
-    pos=lambda v:100*(v-34)/20
-    for g in GR:
-        o+=f'<div class="dr"><div class="hl"><b>{g["l"]}</b><small>{g["n"]} counties</small></div><div class="dt"><u style="left:{pos(g["t22"]):.1f}%;width:{pos(g["t26"])-pos(g["t22"]):.1f}%"></u><i class="a" style="left:{pos(g["t22"]):.1f}%"></i><i class="b" style="left:{pos(g["t26"]):.1f}%"></i></div><p>{g["t22"]:.1f}% <span>to</span> <b>{g["t26"]:.1f}%</b></p></div>'
-    return o+'</div>'
 
 # scatter: college share and movement since 2022
 def scat():
@@ -143,7 +128,7 @@ POLL=[
 ('Party',[('Democrats',96,4,28),('Independents',58,41,27),('Republicans',6,94,45)]),
 ('2024 vote',[('Harris voters',96,3,40),('Trump voters',8,92,56)]),
 ]
-def pollgrid(): return '<div class="pg">'+''.join(f'<section><h3>{h}</h3>'+''.join(split(l,d,r,f'{s}% of voters') for l,d,r,s in q)+'</section>' for h,q in POLL)+'</div>'
+def pollgrid(): return '<div class="pg">'+''.join(f'<section><h3>{h} <small>survey estimate</small></h3>'+''.join(split(l,d,r,f'{s}% of those surveyed') for l,d,r,s in q)+'</section>' for h,q in POLL)+'</div>'
 
 STATE=[('Governor','Tommy Tuberville',872910,'Doug Jones',806868),('Lt. governor','John Wahl',911656,'Phillip Ensler',765811),('U.S. Senate','Barry Moore',918207,'Everett Wess',759018),('Agriculture','Corey Hill',902106,'Ron Sparks',765111),('Secretary of state','Caroleene Dobson',909796,'Wayne Rogers',757116),('Supreme Court, Place 8','Greg Shaw',909902,'Ashleigh Meyer Dunham',754567),('Public Service, Place 2','Jim Zig Zeigler',910235,'Sheila D. McNeil',751934),('Attorney general','Katherine Robertson',920773,'Jeff McLaughlin',754062),('Treasurer','Young Boozer',917512,'Rosilyn Houston',750398),('Public Service, Place 1','Matt Gentry',915188,'James O. Gordon',745561),('Auditor','Andrew Sorrell',918970,'Violet Edwards',745268)]
 STATE.sort(key=lambda x:mg(x[2],x[4]))
@@ -166,7 +151,7 @@ def big():
         o+=f'<tr data-n="{k.lower()}">'+''.join((f'<th scope="row" data-v="{v}">{t}</th>' if i==0 else f'<td data-v="{v}">{t}</td>') for i,(t,v) in enumerate(vals))+'</tr>'
     return o+'</tbody></table></div>'
 
-G1,G5=GR[0],GR[-1]
+NEXT=min((abs(mg(rv,dv)),a) for a,r,rv,d,dv in STATE if a!='Governor')
 FIND=[
 ('more-stayed-home','More registered voters stayed home than voted.',f'{n(BAL)} Alabamians voted in November 2026. {n(HOME)} registered voters did not. That\'s 56% of the voter rolls.',('sos-ballots',)),
 ('thirty-three','For every vote in the winning margin, 33 registered voters didn\'t vote.',f'Tuberville won by {n(MAR)} votes. {n(HOME)} registered voters sat it out.',('sos-ballots','apr')),
@@ -176,7 +161,7 @@ FIND=[
 ('jones-beat-harris','Jones got more votes in a midterm than Harris got in a presidential year.',f'{n(JON)} for Jones and {n(HA)} for Harris, a difference of {n(JON-HA)}. He topped her total in {sum(r["gov_2026_jones_d"]>r["pres_2024_harris_d"] for r in rows)} of 67 counties.',('apr',)),
 ('trump-dropoff',f'Tuberville finished {n(TR-TUB)} votes behind Trump\'s 2024 total.',f'His vote equals {100*TUB/TR:.0f}% of Trump\'s. Jones\'s equals {100*JON/HA:.0f}% of Harris\'s.',('apr',)),
 ('all-67','All 67 counties moved toward Democrats, compared with both 2022 and 2024.',f'Seven went from Trump in 2024 to Jones in 2026: {", ".join(flip24[:-1])} and {flip24[-1]}.',('apr','w22')),
-('black-belt-turnout','Turnout jumped 13 points where Black voters are the majority, and 1 point in the whitest counties.',f'In the {G5["n"]} counties where Black voters cast most 2024 ballots, turnout went from {G5["t22"]:.1f}% to {G5["t26"]:.1f}%. In the {G1["n"]} counties where they cast under 5%, it went from {G1["t22"]:.1f}% to {G1["t26"]:.1f}%.',('sos-ballots','sos-22','sos-race')),
+('governor-stood-out','The governor\'s race was twice as close as any other statewide race.',f'Tuberville won by {mg(TUB,JON):.1f} points. The next closest contest, for agriculture commissioner, was decided by {NEXT[0]:.1f}.',('apr',)),
 ('straight-ticket','Straight-ticket Democratic ballots rose 84%. Republican ones fell slightly.','Democrats went from 298,434 to 549,433. Republicans went from 648,953 to 645,002. About 7 in 10 voters marked one party for everything.',('straight','straight22')),
 ('ran-ahead',f'Jones ran ahead of the Democrat for Senate in every county.',f'He got {n(JON-S("senate_2026_wess_d"))} more votes than Everett Wess. Tuberville got {n(S("senate_2026_moore_r")-TUB)} fewer than Barry Moore.',('apr',)),
 ('no-choice','88 of 140 legislative races had one candidate.','In 63% of Alabama House and Senate districts, there was only one name to pick.',('straight22',)),
@@ -193,7 +178,6 @@ FAQ=[
 ('How did 2026 turnout compare with 2022?',f'It was higher. Turnout rose from 38.6% to 44.0%, and {n(BAL-B22)} more people voted. It was still lower than in 2018, when about 50% of registered voters took part.'),
 ('Which Alabama county had the highest turnout in 2026?','Wilcox County, at 62.1% of registered voters. Greene County was second at 57.0%. Russell County was lowest at 33.5%.'),
 ('Which counties flipped from Trump to Doug Jones?',f'Seven: {", ".join(flip24[:-1])} and {flip24[-1]}. Jones won 19 of 67 counties in all.'),
-('How did Black voter turnout change in Alabama in 2026?','A New York Times analysis found the number of Black Alabamians voting rose almost 50% from 2022. The state hasn\'t posted its own 2026 breakdown by race yet.'),
 ('Does this mean Alabama is a swing state?','One election can\'t show that. Republicans won every statewide office in 2026, most of the others by 8 to 10 points, and kept large majorities in the legislature. The governor\'s race was much closer than the rest of the ballot.'),
 ('Can I use these numbers?','Yes, for anything. The county file is free to download. A link back to this page helps other people check the sources.'),
 ]
@@ -202,7 +186,7 @@ desc=f'{n(BAL)} Alabamians voted in the 2026 midterms and {n(HOME)} registered v
 ld=[{"@context":"https://schema.org","@type":"Report","headline":"The Alabama voter report: the 2026 midterms","description":desc,"datePublished":"2026-12-24","dateModified":"2026-12-24","image":"https://marvynmylk.com/images/share-voter-report.jpg","author":{"@type":"Person","name":"Marvyn Mylk","url":"https://marvynmylk.com/about/"},"publisher":{"@type":"Person","name":"Marvyn Mylk","url":"https://marvynmylk.com/"},"spatialCoverage":"Alabama, United States","temporalCoverage":"2026-11-03","mainEntityOfPage":URL,"citation":[u for _,_,u,_ in SRC]},
 {"@context":"https://schema.org","@type":"Dataset","name":"Alabama 2026 midterm voters by county","description":"Registration, ballots, turnout and votes for governor (2018, 2022, 2026), U.S. Senate (2026) and president (2024) in all 67 Alabama counties.","url":URL,"isAccessibleForFree":True,"license":"https://creativecommons.org/publicdomain/zero/1.0/","creator":{"@type":"Person","name":"Marvyn Mylk"},"spatialCoverage":"Alabama, United States","temporalCoverage":"2018-11/2026-11","distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://marvynmylk.com/data/alabama-voter-report-2026.csv"}]},
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]}]
-TOC=[('county','Your county'),('findings','12 findings'),('turnout','Turnout'),('moved','How votes moved'),('map','County map'),('who','Who voted'),('black-voters','Black voters'),('college','College counties'),('tickets','Straight tickets'),('issues','What they cared about'),('races','Every race'),('polls','Polls vs. results'),('unknown','What we don\'t know'),('table','All 67 counties'),('method','Method'),('sources','Sources')]
+TOC=[('county','Your county'),('findings','12 findings'),('turnout','Turnout'),('moved','How votes moved'),('map','County map'),('who','Who voted (survey)'),('college','College counties'),('tickets','Straight tickets'),('issues','What they cared about'),('races','Every race'),('polls','Polls vs. results'),('unknown','What we don\'t know'),('table','All 67 counties'),('method','Method'),('sources','Sources')]
 opts=''.join(f'<option>{r["county"]}</option>' for r in rows)
 hi=sorted(rows,key=lambda r:-r['turnout_2026_pct'])[:6]; lo=sorted(rows,key=lambda r:r['turnout_2026_pct'])[:6]
 PAGE=f'''<!doctype html>
@@ -257,7 +241,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,.pt:focus-visible{{out
 .hb{{margin:0 0 16px}}.hb>small{{color:var(--muted);font-size:14.5px}}.ht{{height:16px}}.ht i{{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--gold)}}.ht .r{{background:var(--R)}}.ht .d{{background:var(--D)}}.ht .q{{background:#8f86a0}}
 .sp{{margin:0 0 14px}}.dv{{display:grid;grid-template-columns:38px 1fr 38px;gap:10px;align-items:center;font-size:16px;line-height:1.2}}.dv b:last-child{{text-align:right}}.dv div{{display:flex;gap:2px;height:20px}}.dv i{{display:block;min-width:0}}.dv .d{{background:var(--D);border-radius:4px 0 0 4px}}.dv .r{{background:var(--R);border-radius:0 4px 4px 0}}
 .key{{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15.5px;margin:0 0 16px}}.key span{{display:inline-flex;align-items:center;gap:8px}}.key i{{width:13px;height:13px;border-radius:3px}}
-.pg{{display:grid;gap:10px 52px}}@media(min-width:760px){{.pg{{grid-template-columns:1fr 1fr}}}}.pg h3{{margin:24px 0 12px}}
+.pg{{display:grid;gap:10px 52px}}@media(min-width:760px){{.pg{{grid-template-columns:1fr 1fr}}}}.pg h3{{margin:24px 0 12px}}.pg h3 small{{font:500 14.5px Karla,sans-serif;color:var(--muted);margin-left:6px;white-space:nowrap}}.sv{{margin:22px 0;padding:20px 22px;border-radius:18px;background:var(--ink-2);border:1px solid var(--gold)}}.sv p{{margin:0 0 10px}}.sv p:last-child{{margin:0}}.sv b{{font-size:20px;line-height:1.35}}
 .lc{{display:block;width:100%;height:auto;overflow:visible}}.lc .gr{{stroke:rgba(251,239,216,.1)}}.lc .ax{{fill:var(--muted);font:500 14px Karla,sans-serif}}.lc .vl{{fill:var(--cream);font:700 16px Karla,sans-serif}}.lc .vl.s{{font-size:14.5px;paint-order:stroke;stroke:#16121f;stroke-width:4px}}.lc .ln{{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linejoin:round}}.lc .dot{{fill:var(--gold);stroke:var(--ink);stroke-width:2}}.lc .now{{fill:#fff;stroke:var(--gold);stroke-width:3}}.lc .sc{{fill:rgba(243,179,122,.55);stroke:#16121f;stroke-width:1.5}}.pt{{cursor:pointer;outline-offset:0}}.pt:hover .sc,.pt:focus .sc{{fill:#fff}}
 @media(max-width:560px){{.lc .ax{{font-size:20px}}.lc .vl{{font-size:23px}}.lc .vl.s{{font-size:20px}}}}
 .tip{{position:fixed;z-index:50;pointer-events:none;max-width:240px;padding:9px 13px;border-radius:10px;background:var(--cream);color:#16121f;font:700 15px/1.35 Karla,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)}}
@@ -326,7 +310,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,.pt:focus-visible{{out
 <h3>Democratic votes</h3>
 {hbar('Harris, 2024',HA,TR,n(HA),'d')}{hbar('Flowers, 2022',FL,TR,n(FL),'d')}{hbar('Jones, 2026',JON,TR,n(JON),'d')}
 <p>Midterms always draw fewer voters than presidential years, so a drop from Trump's total was expected. What's unusual is the other side. Jones got {n(JON-HA)} more votes than Harris did, in an election with {n(B24-BAL)} fewer voters.</p>
-<p>These totals can't tell you what any one person did. Some 2024 Trump voters stayed home and some voted for Jones. In the voter poll, 8% of people who said they backed Trump in 2024 voted for the Democrat for Senate.{c('poll')}</p>
+<p>These totals can't tell you what any one person did. Some 2024 Trump voters stayed home and some voted for Jones. In a survey of 1,000 Alabama voters, 8% of people who said they backed Trump in 2024 voted for the Democrat for Senate.{c('poll')}</p>
 <h3>Compared with other races for governor</h3>
 {rtab('Races for governor since 2018',['Year','Republican','Democrat','Margin'],[('2018',f'Kay Ivey<br>{n(I8)}',f'Walt Maddox<br>{n(MX)}',pl(mg(I8,MX))),('2022',f'Kay Ivey<br>{n(IV)}',f'Yolanda Flowers<br>{n(FL)}',pl(mg(IV,FL))),('2026',f'Tommy Tuberville<br>{n(TUB)}',f'Doug Jones<br>{n(JON)}',pl(mg(TUB,JON)))],'nm')}
 <p>2022 was unusually lopsided. Kay Ivey won two-thirds of the vote, and Democratic turnout was very low. 2018 is a closer comparison, and since then the state moved about 15 points. Not every county went along. Fayette, Marion, Hale, Clay and Washington were each more Republican in 2026 than in 2018.{c('w18','w22')}</p>
@@ -338,24 +322,17 @@ a:focus-visible,button:focus-visible,select:focus-visible,.pt:focus-visible{{out
 
 {cta("Want your town's numbers?","I break results down by town, precinct by precinct. Tell me yours and I'll send it when it's ready.","Send me my town","map")}
 
-<h2 id="who">Who voted</h2>
-<p>The best picture of Alabama's 2026 voters comes from the Voter Poll, a survey SSRS ran for ABC, AP, CBS, CNN, Fox News, MSNOW and NBC. It interviewed 1,000 people here. These bars show how each group voted for U.S. Senate, where Republican Barry Moore beat Democrat Everett Wess by 9.5 points.{c('poll','poll-method')}</p>
-<p>Read them as estimates. The margin of error for the whole Alabama sample is plus or minus 4.2 points, and it's bigger for every group below.</p>
+<h2 id="who">Who voted, according to a survey</h2>
+<div class="sv"><p><b>These numbers come from a survey, not an official count.</b></p>
+<p>The survey is the <a href="{SU['poll']}" target="_blank" rel="noopener">2026 Voter Poll</a>, run by the research company SSRS for ABC, AP, CBS, CNN, Fox News, MSNOW and NBC. It asked 1,000 Alabama voters about their age, race, gender and vote.{c('poll','poll-method')}</p>
+<p>Treat every number as an estimate. The margin of error is plus or minus 4.2 points for all 1,000 people, and bigger for each group below.</p></div>
+<p>The bars show how each group said they voted for U.S. Senate. In the official results, Republican Barry Moore beat Democrat Everett Wess by 9.5 points.{c('apr')}</p>
 <div class="wide">{KEYDR.format('Wess (Democrat)','Moore (Republican)')}{pollgrid()}</div>
-<h3>Three things stand out</h3>
-<ul class="plain"><li><b>Religion was one of the widest gaps.</b> White evangelicals were 37% of voters and backed Moore by 79 points. Everyone else backed Wess by 31.</li><li><b>Age mattered.</b> Voters in their 30s backed Wess by 32 points. Voters 65 and older backed Moore by 24, and they were 40% of the electorate.</li><li><b>Independents leaned Democratic.</b> They picked Wess by 17 points and still weren't enough, because 45% of voters called themselves Republicans.</li></ul>
-<h3>The last official count by race and age</h3>
-<p>Alabama posts its own tally of who voted, but the 2026 version isn't out yet. Here's 2024, when {n(B24)} people were counted.{c('sos-race','sos-age')}</p>
+<h3>Three things stand out in the survey</h3>
+<ul class="plain"><li><b>Religion was one of the widest gaps.</b> White evangelicals were 37% of voters surveyed and backed Moore by 79 points. Everyone else backed Wess by 31.</li><li><b>Age mattered.</b> Voters in their 30s backed Wess by 32 points. Voters 65 and older backed Moore by 24, and they were 40% of voters surveyed.</li><li><b>Independents leaned Democratic.</b> They picked Wess by 17 points and still weren't enough, because 45% of voters surveyed called themselves Republicans.</li></ul>
+<h3>The official count, from 2024</h3>
+<p>This part isn't a survey. The Alabama Secretary of State counts voters by <a href="{SU['sos-race']}" target="_blank" rel="noopener">race</a> and <a href="{SU['sos-age']}" target="_blank" rel="noopener">age</a> after each election. The 2026 count isn't out yet, so this is 2024, when {n(B24)} people were counted.{c('sos-race','sos-age')}</p>
 <div class="lohi"><div>{hbar('White voters',74.5,75,'74.5%')}{hbar('Black voters',22.5,75,'22.5%')}{hbar('Hispanic voters',1.0,75,'1.0%')}{hbar('Everyone else',1.9,75,'1.9%')}</div><div>{hbar('18 to 29',12.6,75,'12.6%')}{hbar('30 to 39',13.4,75,'13.4%')}{hbar('40 to 49',15.0,75,'15.0%')}{hbar('50 to 59',17.1,75,'17.1%')}{hbar('60 and older',41.9,75,'41.9%')}</div></div>
-
-<h2 id="black-voters">Black voters changed the turnout map</h2>
-<p>In 2022, it didn't much matter which kind of county you lived in. Turnout was about the same in the whitest counties and in the counties where most voters are Black. In 2026, those two groups were 11 points apart.{c('sos-ballots','sos-22','sos-race')}</p>
-<p class="hl" style="margin:26px 0 14px"><b>Turnout by Black share of a county's 2024 voters</b></p>
-<p class="key"><span><i style="border-radius:50%;border:3px solid #a79db4"></i>2022</span><span><i style="border-radius:50%;background:var(--gold)"></i>2026</span></p>
-{dumb()}
-<p>Ballots rose {G5['grow']:.0f}% in the {G5['n']} counties where Black voters cast more than half of 2024's ballots, compared with {G1['grow']:.0f}% in the {G1['n']} counties where they cast under 5%. Those {G5['n']} counties also came closest to matching a presidential year, with {G5['v24']:.0f}% as many ballots as in 2024. The whitest group reached {G1['v24']:.0f}%.</p>
-<p>County totals can't prove who cast each ballot. But a New York Times analysis of voter data points the same way. It found that Black turnout in Alabama rose almost 50% from 2022, and that Black voters made up their largest share of a general election here since 2012.{c('nyt')} Yellowhammer News, citing the same analysis, reported a 10% rise in ballots from white voters.{c('yhn')}</p>
-<p>The clearest effect was in the 2nd Congressional District. Its lines were redrawn in a way that made it whiter and more Republican, and Rep. Shomari Figures won it anyway, by 17,613 votes.{c('nyt','yhn','apr')}</p>
 
 <h2 id="college">Counties with more college graduates moved furthest</h2>
 <p>Each dot is a county. Farther right means more adults with a bachelor's degree. Higher means it moved more toward Democrats for governor since 2022. Bigger dots cast more ballots.{c('edu','w22')}</p>
@@ -373,7 +350,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,.pt:focus-visible{{out
 <p>Put another way, if everyone had voted for governor the way they voted for Senate, Tuberville would have won by {n(S('senate_2026_moore_r')-S('senate_2026_wess_d'))} instead of {n(MAR)}.</p>
 
 <h2 id="issues">What voters cared about</h2>
-<p>The Voter Poll asked Alabama voters for the one issue that mattered most.{c('poll')}</p>
+<p>These answers come from the same survey of 1,000 voters, the <a href="{SU['poll']}" target="_blank" rel="noopener">Voter Poll</a>. It asked for the one issue that mattered most.{c('poll')}</p>
 {hbar('The economy',42,45,'42%')}{hbar('The state of democracy',28,45,'28%')}{hbar('Immigration',14,45,'14%')}{hbar('Health care',7,45,'7%')}{hbar('Crime',5,45,'5%')}{hbar('Foreign policy',4,45,'4%')}
 <p>Economy voters backed Moore 55% to 44%. Democracy voters backed Wess 69% to 31%. Immigration voters backed Moore 96% to 4%.</p>
 <h3>What else they said</h3>
@@ -408,7 +385,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,.pt:focus-visible{{out
 <div class="get"><a class="btn" href="../data/alabama-voter-report-2026.csv" download>Download the spreadsheet</a><button class="cbtn" type="button" id="gs">Copy for Google Sheets</button></div>
 <p class="say" id="gsay" role="status">Free, no sign-up. The file has 27 columns, including 2018 and U.S. Senate votes.</p></div>
 
-{cta("New numbers are coming.","The state's count of who voted, by race and age, isn't out yet. I'll email you when it is and I've gone through it.","Tell me when it's out","table")}
+{cta("New numbers are coming.","The state's official count of who voted isn't out yet. I'll email you when it is and I've gone through it.","Tell me when it's out","table")}
 
 <h2 id="method">How I put this together</h2>
 <ul class="plain"><li>County registration, ballots and turnout come straight from the Secretary of State's files. Votes come from the final posted state totals.{c('sos-ballots','apr')}</li><li>I added up all 67 counties in every column and checked the sum against the official statewide total. Every column matched exactly.</li><li>Margins use the two main candidates only, so they can differ by a few tenths from numbers that count write-ins. In 2022 a Libertarian also ran, so that year's gap is bigger: {lead(mg(IV,FL))} here, and about R+38 counting everyone.</li><li>Earlier pages on this site used election-night totals, which put Tuberville's margin at 66,308. The final margin is {n(MAR)}.</li><li>The state has published two totals for 2024 ballots. I use {n(B24)}, from the report on race, because that's the one with county detail. The turnout history lists 2,272,911.</li><li>County groups by race use the state's count of who voted in 2024, not census population.</li></ul>
@@ -454,7 +431,7 @@ $('#cc2').addEventListener('click',function(){{var b=this;copy($('#ct').textCont
 /* map */
 var P=$$('.mp path'),mode=0,sel=-1,ro=$('.ro'),mk=$('.mk');
 var M=[{{f:function(d){{return d.m[3]}},b:[-30,-10,0,10,30],k:['#2f66f5','#6f93f0','#aebff0','#f0b4b8','#ea7480','#d8344a'],l:['D+30','D+10','D','R','R+10','R+30'],t:'Red counties voted for Tuberville and blue ones for Jones. Darker means a bigger win.'}},
-{{f:function(d){{return d.t}},b:[38,42,46,50],k:['#4a3b2f','#7d5f44','#b0855c','#e0a873','#ffdcae'],l:['under 38%','38 to 42','42 to 46','46 to 50','over 50%'],t:'Lighter means more registered voters showed up. The Black Belt led the state.'}},
+{{f:function(d){{return d.t}},b:[38,42,46,50],k:['#4a3b2f','#7d5f44','#b0855c','#e0a873','#ffdcae'],l:['under 38%','38 to 42','42 to 46','46 to 50','over 50%'],t:'Lighter means more registered voters showed up. Wilcox and Greene counties led the state.'}},
 {{f:function(d){{return d.x}},b:[20,25,30,37],k:['#2b3350','#34509a','#4a7dff','#8fb0ff','#d5e1ff'],l:['under 20','20 to 25','25 to 30','30 to 37','over 37'],t:'Lighter means a bigger move toward Democrats since the 2022 race for governor. Every county moved that way.'}},
 {{f:function(d){{return d.y}},b:[15,18,21,26],k:['#2b3350','#34509a','#4a7dff','#8fb0ff','#d5e1ff'],l:['under 15','15 to 18','18 to 21','21 to 26','over 26'],t:'Lighter means a bigger move toward Democrats from president in 2024 to governor in 2026.'}}];
 function bin(v,b){{var i=0;while(i<b.length&&v>=b[i])i++;return i}}
@@ -476,4 +453,4 @@ $('#gs').addEventListener('click',function(){{var s=$('#gsay');copy([$$('#ctab t
 </html>
 '''
 open(OUT,'w').write(PAGE)
-print('built',len(PAGE)); print('groups',[(g['l'],g['n'],round(g['t22'],1),round(g['t26'],1),round(g['grow']),round(g['v24'])) for g in GR]); print('top8',[r['county'] for r in top8],T8,COR,CG,OG,len(col))
+print('built',len(PAGE))
