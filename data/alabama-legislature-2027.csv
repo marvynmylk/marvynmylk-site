@@ -1,0 +1,141 @@
+chamber,district,name,party,opponent_in_2026,margin_votes_2026,new_member,counties
+Senate,1,Tim Melson,R,no,,no,Lauderdale; Limestone
+Senate,2,Rudolph Drake,D,yes,7556,yes,Limestone; Madison
+Senate,3,Arthur Orr,R,yes,11232,no,Limestone; Madison; Morgan
+Senate,4,Garlan Gudger,R,no,,no,Cullman; Marion; Winston
+Senate,5,Matt Woods,R,no,,no,Fayette; Jefferson; Lamar; Tuscaloosa; Walker
+Senate,6,Larry Stutts,R,yes,11261,no,Colbert; Franklin; Lawrence; Limestone
+Senate,7,Jared Sluss,D,yes,646,yes,Madison
+Senate,8,Steve Livingston,R,yes,15634,no,DeKalb; Jackson; Madison
+Senate,9,Wes Kitchens,R,no,,no,Blount; Madison; Marshall
+Senate,10,Jesse Battles,I,yes,69,yes,Cherokee; DeKalb; Etowah
+Senate,11,Lance Bell,R,yes,14309,no,Shelby; St. Clair; Talladega
+Senate,12,Keith Kelley,R,no,,no,Calhoun; Talladega
+Senate,13,Randy Price,R,yes,14366,no,Chambers; Clay; Cleburne; Lee; Randolph
+Senate,14,April Weaver,R,yes,9815,no,Bibb; Chilton; Shelby
+Senate,15,Scott Ortis,R,no,,yes,Jefferson; Shelby
+Senate,16,"J.T. ""Jabo"" Waggoner",R,yes,4046,no,Jefferson; Shelby
+Senate,17,Shay Shelnutt,R,no,,no,Blount; Jefferson; St. Clair
+Senate,18,Rodger Smitherman,D,no,,no,Jefferson
+Senate,19,Merika Coleman,D,no,,no,Jefferson
+Senate,20,Linda Coleman-Madison,D,no,,no,Jefferson
+Senate,21,Gerald Allen,R,yes,6141,no,Pickens; Tuscaloosa
+Senate,22,Terry Waters,R,yes,18906,yes,Baldwin; Escambia; Mobile; Washington
+Senate,23,Robert Stewart,D,yes,13609,no,Butler; Clarke; Conecuh; Dallas; Lowndes; Monroe; Perry; Wilcox
+Senate,24,Bobby Singleton,D,no,,no,Choctaw; Greene; Hale; Marengo; Sumter; Tuscaloosa
+Senate,25,Will Barfoot,R,yes,7262,no,Crenshaw; Elmore; Montgomery
+Senate,26,Kirk Hatcher,D,no,,no,Montgomery
+Senate,27,Jay Hovey,R,no,,no,Lee; Russell; Tallapoosa
+Senate,28,Billy Beasley,D,yes,8488,no,Barbour; Bullock; Henry; Houston; Macon; Russell
+Senate,29,Donnie Chesteen,R,no,,no,Dale; Geneva; Houston
+Senate,30,Clyde Chambliss Jr.,R,no,,no,Autauga; Chilton; Coosa; Elmore; Tallapoosa
+Senate,31,Josh Carnley,R,no,,no,Coffee; Covington; Dale; Pike
+Senate,32,Chris Elliott,R,yes,24889,no,Baldwin
+Senate,33,Vivian Davis Figures,D,no,,no,Baldwin; Mobile
+Senate,34,Rusty Glover,R,no,,yes,Mobile
+Senate,35,David Sessions,R,no,,no,Mobile
+House,1,Maurice McCaney,R,no,,yes,Lauderdale
+House,2,Ben Harrison,R,yes,8060,no,Lauderdale; Limestone
+House,3,"Kerry ""Bubba"" Underwood",R,no,,no,Colbert; Lauderdale
+House,4,Parker Duncan Moore,R,yes,3470,no,Limestone; Madison; Morgan
+House,5,Danny Crawford,R,yes,5234,no,Limestone
+House,6,Andy Whitt,R,no,,no,Limestone; Madison
+House,7,Ernie Yarbrough,R,yes,6122,no,Colbert; Lawrence; Morgan
+House,8,Patrick Johnson,R,yes,602,yes,Morgan
+House,9,Scott Stadthagen,R,no,,no,Morgan
+House,10,Marilyn Lands,D,yes,4207,no,Madison
+House,11,Heath Allbright,R,no,,no,Blount; Cullman
+House,12,Cindy Myrex,R,no,,no,Cullman
+House,13,Mike Elliott,R,no,,yes,Walker
+House,14,Tim Wadsworth,R,no,,no,Cullman; Jefferson; Walker; Winston
+House,15,Nell Brown,D,yes,544,yes,Jefferson; Shelby
+House,16,Bryan Brinyark,R,yes,9989,no,Fayette; Jefferson; Tuscaloosa
+House,17,Phil Segraves,R,no,,yes,Lamar; Marion; Winston
+House,18,Jamie Kiel,R,no,,no,Colbert; Franklin
+House,19,Laura Hall,D,yes,10404,no,Madison
+House,20,James Lomax,R,yes,3232,no,Madison
+House,21,Rex Reynolds,R,yes,654,no,Madison
+House,22,Ritchie Whorton,R,no,,no,Jackson; Madison
+House,23,Mike Kirkland,R,no,,no,Jackson
+House,24,Nathaniel Ledbetter,R,no,,no,DeKalb
+House,25,Allison Montgomery,D,yes,1556,yes,Limestone; Madison
+House,26,Brock Colvin,R,no,,no,Marshall
+House,27,Jeana Ross,R,no,,no,Marshall
+House,28,Mack Butler,R,yes,287,no,Etowah
+House,29,Mark Gidley,R,no,,no,Calhoun; Etowah
+House,30,Craig Lipscomb,R,no,,no,Etowah; St. Clair
+House,31,Troy Stubbs,R,no,,no,Elmore
+House,32,Debra Foster,D,yes,4268,yes,Calhoun; Talladega
+House,33,Ben Robbins,R,no,,no,Coosa; Talladega
+House,34,David Standridge,R,no,,no,Blount
+House,35,Steve Hurst,R,yes,7574,no,Calhoun; Clay; Talladega
+House,36,Randy Wood,R,no,,no,Calhoun; St. Clair; Talladega
+House,37,Jeff Monroe,R,yes,5980,yes,Chambers; Lee; Randolph
+House,38,Kristin Nelson,R,yes,4081,no,Chambers; Lee
+House,39,Ginny Shaver,R,no,,no,Cherokee; DeKalb
+House,40,Chad Robertson,R,yes,5858,no,Calhoun; Cleburne
+House,41,Corley Ellis,R,yes,4566,no,Shelby
+House,42,Van Smith,R,no,,no,Autauga; Chilton
+House,43,Arnold Mooney,R,yes,5077,no,Shelby
+House,44,Danny Garrett,R,no,,no,Jefferson
+House,45,Susan DuBose,R,yes,5010,no,Jefferson; Shelby; St. Clair
+House,46,David Faulkner,R,no,,no,Jefferson
+House,47,Mike Shaw,R,yes,373,no,Jefferson
+House,48,Lloyd Peeples,R,no,,yes,Jefferson; Shelby
+House,49,Russell Bedsole,R,no,,no,Bibb; Chilton; Shelby
+House,50,Bill Morris,R,yes,6574,yes,St. Clair
+House,51,Allen Treadaway,R,no,,no,Jefferson
+House,52,Gigi Hayes,D,no,,yes,Jefferson
+House,53,Anthony Daniels,D,no,,no,Madison
+House,54,Neil Rafferty,D,no,,no,Jefferson
+House,55,Travis Hendrix,D,no,,no,Jefferson
+House,56,Ontario Tillman,D,no,,no,Jefferson
+House,57,Patrick Sellers,D,no,,no,Jefferson
+House,58,Rolanda Hollis,D,no,,no,Jefferson
+House,59,Mary Moore,D,no,,no,Jefferson
+House,60,Alicia Escott Lumpkin,D,no,,yes,Jefferson
+House,61,Ron Bolton,R,no,,no,Pickens; Tuscaloosa
+House,62,Bill Lamb,R,no,,no,Tuscaloosa
+House,63,Norman Crow,R,yes,812,no,Tuscaloosa
+House,64,Donna Givens,R,no,,no,Baldwin
+House,65,John Knapp,R,yes,2804,yes,Baldwin; Choctaw; Clarke; Washington
+House,66,Alan Baker,R,no,,no,Baldwin; Escambia
+House,67,Prince Chestnut,D,no,,no,Dallas; Perry
+House,68,"Thomas ""Action"" Jackson",D,yes,1906,no,Clarke; Conecuh; Marengo; Monroe; Perry; Wilcox
+House,69,Kelvin Lawrence,D,yes,5196,no,Autauga; Lowndes; Montgomery; Wilcox
+House,70,Christopher England,D,yes,7713,no,Tuscaloosa
+House,71,A.J. McCampbell,D,no,,no,Marengo; Pickens; Sumter; Tuscaloosa
+House,72,Curtis Travis,D,no,,no,Bibb; Greene; Hale; Tuscaloosa
+House,73,Kenneth Paschal,R,no,,no,Shelby
+House,74,Jasmyne Crimiel,D,yes,7952,yes,Montgomery
+House,75,Reed Ingram,R,yes,2844,no,Elmore; Montgomery
+House,76,"Patrice ""Penni"" McClammy",D,no,,no,Montgomery
+House,77,Tashina Morris,D,no,,no,Montgomery
+House,78,Kenyatte Hassell,D,no,,no,Montgomery
+House,79,Joe Lovvorn,R,no,,no,Lee
+House,80,Chris Blackshear,R,yes,2647,no,Lee; Russell
+House,81,Ed Oliver,R,no,,no,Lee; Tallapoosa
+House,82,Pebblin Warren,D,yes,2017,no,Lee; Macon
+House,83,Jeremy Gray,D,no,,no,Lee; Russell
+House,84,Berry Forte,D,no,,no,Barbour; Bullock; Russell
+House,85,Rick Rehm,R,yes,1380,no,Henry; Houston
+House,86,Paul Lee,R,no,,no,Houston
+House,87,Jeff Sorrells,R,no,,no,Geneva; Houston
+House,88,Jerry Starnes,R,no,,no,Autauga; Elmore
+House,89,Marcus Paramore,R,no,,no,Dale; Pike
+House,90,Chris Sells,R,no,,no,Butler; Coffee; Conecuh; Crenshaw; Montgomery
+House,91,Jody Linton,R,no,,yes,Coffee
+House,92,Matthew Hammett,R,no,,no,Coffee; Covington; Escambia
+House,93,Steve Clouse,R,no,,no,Dale; Houston
+House,94,Jennifer Fidler,R,no,,no,Baldwin
+House,95,Frances Holk-Jones,R,no,,no,Baldwin
+House,96,Danielle Duggar,R,yes,5074,yes,Baldwin
+House,97,Adline Clarke,D,no,,no,Mobile
+House,98,Napoleon Bracy Jr.,D,no,,no,Mobile
+House,99,Sam Jones,D,yes,7865,no,Mobile
+House,100,Mark Shirey,R,no,,no,Mobile
+House,101,Chris Pringle,R,yes,2445,no,Mobile
+House,102,Shane Stringer,R,no,,no,Baldwin; Mobile
+House,103,Barbara Drummond,D,no,,no,Mobile
+House,104,Margie Wilcox,R,no,,no,Mobile
+House,105,Chip Brown,R,no,,no,Mobile

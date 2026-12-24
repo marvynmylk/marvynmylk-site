@@ -21,12 +21,12 @@ def is_book(s): return MARK in s
 
 def _book_pages():
     out = []
-    for sub in ('the-monster-on-tv', 'articles'):   # the Monster rabbit hole first, then book articles
+    for sub in ('the-monster-on-tv', 'no-takebacks', 'articles'):   # the Monster rabbit hole first, then book articles
       d = os.path.join(R, sub)
       for f in sorted(os.listdir(d)):
         if not f.endswith('.html'): continue
         s = open(os.path.join(d, f)).read()
-        if MARK not in s: continue
+        if MARK not in s and sub != 'no-takebacks': continue
         t = re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S)
         img = re.search(r'og:image" content="[^"]*/images/([^"]+)"', s)
         out.append(dict(path=sub + '/' + f, t=html.unescape(re.sub(r'<[^>]+>', '', t.group(1))).strip().rstrip('.') if t else f,

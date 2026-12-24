@@ -9,19 +9,22 @@ ns={}; exec(open(T+'/signup.py').read(),ns)
 p=sys.argv[1]; landing=os.path.basename(p)=='index.html' and os.path.dirname(os.path.abspath(p))==os.path.dirname(T)
 root='' if landing else '../'
 s=open(p).read()
+if 'name="mm:ending" content="own"' in s:   # branded pages with their own look and ending (No Takebacks): only tag the sign-up
+    open(p,'w').write(cametag.apply(s)); print('own ending ok',p); sys.exit()
 # 1. sign-up form (one per page)
 if 'class="join"' not in s:
     spot=os.path.splitext(os.path.basename(p))[0]
     s=s.replace('</style>',ns['CSS']+'</style>',1)
     i=s.index('<div class="fineprint">') if '<div class="fineprint">' in s else s.index('</article>')
     s=s[:i]+ns['block'](spot)+s[i:]
-    s=s.replace('<script data-goatcounter',ns['JS']+'<script data-goatcounter',1)
+    if "querySelectorAll('form.signup').forEach(function(f){var st=" not in s:   # never add the submit script twice (doubled entries)
+        s=s.replace('<script data-goatcounter',ns['JS']+'<script data-goatcounter',1)
 # 2. floating chips around the profile photo
 if 'id="orb"' not in s:
     m=re.search(r'<img (?:class="jpic" )?src="'+re.escape(root)+r'images/profile\.webp" alt="Marvyn Mylk" width="76" height="76" loading="lazy">',s)
     s=s[:m.start()]+orbit.stage(root)+s[m.end():]
     s=s.replace('</style>',orbit.CSS+'</style>',1)
-    s=s.replace('<script data-goatcounter',orbit.JS%(json.dumps(root),json.dumps(orbit.YOU),json.dumps(orbit.BOOKS))+'<script data-goatcounter',1)
+    if "getElementById('orb')" not in s: s=s.replace('<script data-goatcounter',orbit.JS%(json.dumps(root),json.dumps(orbit.YOU),json.dumps(orbit.BOOKS))+'<script data-goatcounter',1)
 # 3. story map above the sign-up (rebuilt every run so new pages appear)
 s=re.sub(r'<!--storymap-->.*?<!--/storymap-->\n?','',s,flags=re.S)
 if 'data-hub="1"' not in s: s=re.sub(r'\n?(/\*smx\*/)?\.smx\{.*?(\.smx \.here\{animation:none\}\}(/\*/smx\*/)?)','',s,count=1,flags=re.S)
