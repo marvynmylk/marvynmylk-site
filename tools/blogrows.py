@@ -11,7 +11,7 @@ HERO_N, NEW_N = 3, 10
 CH = [('numbers', 'The numbers'), ('ideas', 'Big ideas'), ('howto', 'How-to')]
 PICK = {
     'ideas': ['articles/have-your-own-gravity.html', 'articles/books-for-reality-tv-fans.html', 'articles/books-like-the-hunger-games-for-adults.html', 'articles/space-books-for-people-who-dont-read-sci-fi.html', 'articles/books-for-anyone-who-grew-up-different.html', 'articles/universal-healthcare-small-business.html', 'articles/alabama-universal-healthcare-small-business.html'],
-    'howto': ['articles/what-book-should-i-give-a-friend.html', 'articles/how-to-host-a-book-swap-party.html', 'articles/how-to-finish-writing-a-book.html', 'articles/how-to-play-big-brother-at-home.html', 'articles/alabama-small-business-health-insurance-options.html', 'articles/holidays-family-votes-differently.html', 'articles/how-to-run-for-office-in-alabama.html',
+    'howto': ['no-takebacks/index.html', 'articles/what-book-should-i-give-a-friend.html', 'articles/how-to-host-a-book-swap-party.html', 'articles/reality-show-simulator.html', 'articles/who-represents-your-alabama-county.html', 'articles/how-to-finish-writing-a-book.html', 'articles/how-to-play-big-brother-at-home.html', 'articles/alabama-small-business-health-insurance-options.html', 'articles/holidays-family-votes-differently.html', 'articles/how-to-run-for-office-in-alabama.html',
               'guides/how-to-vote-in-alabama.html', 'guides/alabama-election-dates-2027-2028.html', 'play/how-close-alabama-2026.html'],
 }
 CHN = {'numbers': 'The numbers', 'ideas': 'Big ideas', 'howto': 'How-to', 'towns': 'Your town', 'districts': 'Districts'}

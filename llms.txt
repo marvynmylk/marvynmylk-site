@@ -32,13 +32,22 @@ The Monster on TV is a sci-fi thriller with a reality-show competition at its ce
 - [The closest votes in reality TV](https://marvynmylk.com/articles/closest-reality-tv-votes.html): every Survivor and Big Brother US final jury vote, with the 16 seasons decided by one vote
 - [Which reality contestant are you?](https://marvynmylk.com/articles/which-reality-contestant-are-you.html)
 - [Reality TV bingo](https://marvynmylk.com/articles/reality-tv-bingo.html)
+- [Reality show simulator](https://marvynmylk.com/articles/reality-show-simulator.html): type in 6 to 20 names and watch a full season with votes, alliances and a jury
 - [How to play Big Brother at home](https://marvynmylk.com/articles/how-to-play-big-brother-at-home.html)
+
+## Writing
+
+- [No Takebacks](https://marvynmylk.com/no-takebacks/): a free writing page with no delete key, for one-line answers or first drafts
+- [How to finish writing a book](https://marvynmylk.com/articles/how-to-finish-writing-a-book.html)
 
 ## Alabama elections and policy
 
 - [Explore Alabama](https://marvynmylk.com/explore/): maps, results and news for North Alabama
+- [The Alabama voter report: the 2026 midterms](https://marvynmylk.com/articles/alabama-voter-report-2026.html): turnout, voters, maps and results for all 67 counties, with sources and a free CSV
 - [Is Alabama turning blue?](https://marvynmylk.com/articles/is-alabama-turning-blue.html)
 - [Did your county move left in 2026?](https://marvynmylk.com/articles/did-your-county-move-left-alabama-2026.html)
+- [Alabama 2026 governor results by county](https://marvynmylk.com/articles/alabama-2026-governor-results-by-county-data.html): all 67 counties, free CSV
+- [Who represents your Alabama county](https://marvynmylk.com/articles/who-represents-your-alabama-county.html): all 140 members of the 2027 Alabama Legislature by county, free CSV
 - [How to vote in Alabama](https://marvynmylk.com/guides/how-to-vote-in-alabama.html)
 - [Alabama election dates 2027 and 2028](https://marvynmylk.com/guides/alabama-election-dates-2027-2028.html)
 - [How to run for office in Alabama](https://marvynmylk.com/articles/how-to-run-for-office-in-alabama.html)

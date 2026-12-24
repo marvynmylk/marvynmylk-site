@@ -306,7 +306,7 @@
   "path": "articles/how-to-run-for-office-in-alabama.html",
   "kind": "point",
   "title": "How to run for office in Alabama",
-  "blurb": "85 races had no choice in 2026.",
+  "blurb": "88 races had no choice in 2026.",
   "img": "share-run-for-office.jpg",
   "free": true,
   "label": "Run for office",
@@ -784,6 +784,45 @@
   "pin": [
    31.25,
    18.5
+  ]
+ },
+ {
+  "path": "articles/alabama-voter-report-2026.html",
+  "kind": "point",
+  "title": "The Alabama voter report: 2026",
+  "blurb": "1.69 million voted. 2.16 million didn't. Find your county.",
+  "img": "share-voter-report.jpg",
+  "free": true,
+  "label": "Voter report",
+  "pin": [
+   31.5,
+   30.75
+  ]
+ },
+ {
+  "path": "articles/alabama-2026-governor-results-by-county-data.html",
+  "kind": "point",
+  "title": "Every Alabama county's vote, free to use",
+  "blurb": "2024 and 2026 side by side. CSV, map and table.",
+  "img": "share-al-data.jpg",
+  "free": true,
+  "label": "County data",
+  "pin": [
+   41.75,
+   13.5
+  ]
+ },
+ {
+  "path": "articles/who-represents-your-alabama-county.html",
+  "kind": "point",
+  "title": "Who speaks for your county?",
+  "blurb": "All 140 Alabama lawmakers, by county.",
+  "img": "share-al-legislature.jpg",
+  "free": true,
+  "label": "Your lawmakers",
+  "pin": [
+   41.25,
+   28.0
   ]
  }
 ]
