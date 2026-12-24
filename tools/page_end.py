@@ -70,5 +70,5 @@ import bookend, reviewend
 s=open(p).read(); open(p,'w').write(reviewend.apply(bookend.apply(s,root,cur)))
 # 6. footer
 subprocess.run([sys.executable,T+'/footer.py',p,'#read-h' if landing else '../'],check=True)
-s=open(p).read(); open(p,'w').write(bookend.footer(s))
+s=open(p).read(); open(p,'w').write(re.sub(r'\n{3,}','\n\n',bookend.footer(s)))   # each step leaves blank lines behind; don't let them pile up
 print('page end ok',p)
