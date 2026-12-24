@@ -9,6 +9,8 @@ ns={}; exec(open(T+'/signup.py').read(),ns)
 p=sys.argv[1]; landing=os.path.basename(p)=='index.html' and os.path.dirname(os.path.abspath(p))==os.path.dirname(T)
 root='' if landing else '../'
 s=open(p).read()
+if 'name="mm:ending" content="own"' in s:   # branded pages with their own look and ending (No Takebacks): only tag the sign-up
+    open(p,'w').write(cametag.apply(s)); print('own ending ok',p); sys.exit()
 # 1. sign-up form (one per page)
 if 'class="join"' not in s:
     spot=os.path.splitext(os.path.basename(p))[0]
