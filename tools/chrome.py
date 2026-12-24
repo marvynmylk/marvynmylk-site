@@ -1,5 +1,5 @@
 """Site-wide menu and FAQ styling, injected by page_end.py."""
-LINKS=[("Newest first","articles/"),("My books","books/"),("About Marvyn","about/"),("For media","about/#media")]
+LINKS=[("Newest first","articles/"),("About Marvyn","about/"),("For media","about/#media")]
 CSS='''
 /*chrome*/.mnb{position:fixed;top:max(12px,env(safe-area-inset-top));right:14px;z-index:60;display:flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border-radius:50%;transition:transform .3s ease,opacity .3s;border:1px solid rgba(251,239,216,.2);background:rgba(22,18,31,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fbefd8;font:700 15px Karla,sans-serif;cursor:pointer}
 .mnb.hide{transform:translateY(-70px);opacity:0}
@@ -35,6 +35,6 @@ def menu(root, cur=''):
     tiles=''.join(f'<a href="{root}{u}" data-art="{k}" style="--c:{c};--k:{i}">{n}</a>' for k,n,u,_,c,i in more.SECTIONS)
     links=''.join(f'<a href="{root}{u}">{t}</a>' for t,u in LINKS)
     return f'''<!--menu-->{more.files(root)}<button class="mnb" type="button" aria-label="Open menu" aria-expanded="false"><i></i></button>
-<nav class="mnv" aria-label="Main menu" hidden><button class="x" type="button" aria-label="Close menu">×</button><a class="home" href="{root or './'}"><img src="{root}images/profile.webp" alt="">Marvyn Mylk</a><div class="mm-menu"><input type="search" id="mm-find" placeholder="Search a town, a show, a name" aria-label="Search the site" autocomplete="off"><div class="mm-found" hidden></div><div class="mm-rest"><div class="mm-tiles">{tiles}</div><div class="mm-links">{links}</div></div></div></nav>
-{more.tabs(root,cur)}<!--/menu-->
+<nav class="mnv" aria-label="Main menu" hidden><button class="x" type="button" aria-label="Close menu">×</button><a class="home" href="{root or './'}"><img src="{root}images/profile.webp" alt="">Marvyn Mylk</a><div class="mm-menu"><input type="search" id="mm-find" placeholder="Search a town, a show, a name" aria-label="Search the site" autocomplete="off"><div class="mm-found" hidden></div><div class="mm-rest"><div class="mm-tiles">{tiles}</div><div class="mm-bks"><a href="{root}the-monster-on-tv/"><img src="{root}images/the-monster-on-tv-cover.jpg" alt="" width="58" height="93" loading="lazy">The Monster on TV</a><a href="{root}books/#purple"><img src="{root}images/purple-south-cover.jpg" alt="" width="58" height="93" loading="lazy">The Purple South</a></div><div class="mm-links">{links}</div></div></div></nav>
+{more.tabs(root,cur)}{more.subtabs(root,cur)}<!--/menu-->
 '''

@@ -39,11 +39,16 @@ def columns():
         for t,u in links:
             if u.startswith('http'): follow.append((t,u)); continue
             f=u.split('#')[0]; f+='index.html' if f.endswith('/') else ''
+            if f in dict(more.MONSTER): continue
             k=more.main(f)
             (cols[names[k]] if k else about).append((t,u))
     for k,n,u,*_ in more.SECTIONS:
         if u!='explore/': cols[n].insert(0,('All of '+n,u))
-    return list(cols.items())+[('Marvyn',about),('Follow',follow)]
+    out=[]
+    for n,links in cols.items():
+        out.append((n,links))
+        if n==names['books']: out.append(('The Monster on TV',[(t,p[:-10] if p.endswith('/index.html') else p) for p,t in more.MONSTER]))
+    return out+[('Marvyn',about),('Follow',follow)]
 def smap(root):
     out='<nav class="smap" aria-label="Site map">'
     for h,links in columns():

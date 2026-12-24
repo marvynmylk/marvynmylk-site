@@ -168,3 +168,46 @@ html{overflow-x:clip}
 .mm-a .roll{transform-origin:50px 52px;animation:mm-roll 4s cubic-bezier(.5,0,.3,1.3) infinite}@keyframes mm-roll{0%,40%{transform:rotate(-10deg)}60%,90%{transform:rotate(80deg)}100%{transform:rotate(-10deg)}}
 .mm-a .rock{transform-origin:50px 80px;animation:mm-rock 3s ease-in-out infinite}@keyframes mm-rock{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
 @media(prefers-reduced-motion:reduce){.mm-a *,.mm-play *,.mm-more *,.mm-tall *{animation:none!important;transition:none!important}.mm-ring span,.mm-tall{transition:none}}
+
+/* second row of tabs: the pages inside The Monster on TV */
+.mm-sub{margin:0 calc(50% - 50vw);position:relative;z-index:19;display:flex;align-items:center;gap:20px;height:64px;overflow-x:auto;scrollbar-width:none;padding:0 20px;background:#07060b;border-bottom:2px solid #e0245e;font:700 15px/1 Karla,"Helvetica Neue",Arial,sans-serif}
+.mm-sub::-webkit-scrollbar{display:none}
+.mm-sub a{flex:none;display:flex;align-items:center;height:62px;color:#d9cfe2;text-decoration:none;white-space:nowrap;border-bottom:4px solid transparent;border-top:4px solid transparent}
+.mm-sub a:hover{color:#fff}.mm-sub a[aria-current]{color:#fff;border-bottom-color:#e0245e}
+.mm-sub .cv{border:0}.mm-sub .cv img{display:block;width:32px;height:51px;border-radius:3px}
+.mm-sub a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+@media(min-width:1020px){.mm-sub{justify-content:center}}
+
+/* my books in the menu */
+.mm-bks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:0 0 20px}
+.mm-bks a{display:flex;align-items:center;gap:12px;color:var(--paper);font:600 17px/1.15 var(--ser);text-decoration:none}
+.mm-bks img{flex:none;width:58px;height:93px;object-fit:cover;border-radius:4px}
+
+/* my books on the Books page */
+.mm-sec[data-k=books] .hero .in{min-height:300px}
+@media(max-width:759px){.mm-sec[data-k=books] .hero svg{width:40vw;height:40vw;right:-8px;top:0}}
+.mm-sec .mm-bk h2{color:inherit;margin-top:0}
+.mm-bk{margin:0 calc(50% - 50vw);padding:64px max(20px,calc(50vw - 500px)) 44px;overflow:hidden}
+.mm-bk .top{display:grid;gap:34px;justify-items:center}
+.mm-bk .tx{width:100%}
+.mm-bk h2{margin:0 0 12px;font:800 clamp(46px,14vw,84px)/.88 var(--big);text-wrap:balance}
+.mm-bk.mon{color:#fbefd8}
+.mm-bk p{margin:0 0 12px;max-width:36ch;font:18px/1.45 var(--txt)}
+.mm-bk .when{font-weight:700}
+.mm-bk h3{margin:44px 0 14px;font:600 23px/1.2 var(--ser)}
+.mm-bk .bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.mm-bk .bt a,.mm-bk .bt button{padding:15px 20px;border:2px solid var(--bc);border-radius:14px;background:var(--bc);color:var(--bk);font:700 17px/1.2 var(--txt);cursor:pointer}
+.mm-bk .bt button{background:none;color:var(--bc)}
+.mm-bk.mon{--bc:#fbefd8;--bk:#16121f;background:radial-gradient(120% 60% at 50% 12%,color-mix(in srgb,var(--eye,#ff2d45) 34%,#07060b),#07060b 70%)}
+.mm-bk.pur{--bc:#3b1f5c;--bk:#fff;color:#2a1742;background:linear-gradient(180deg,#b9a6dc,#e6b9c9 60%,#f6cfae)}
+.mm-bk.mon .mood{color:var(--eye,#fbefd8);font-weight:700;min-height:1.45em}
+.mm-bk .b3{display:block;padding:0;border:0;background:none;width:min(58vw,270px);perspective:1100px;cursor:pointer}
+.mm-bk span.b3{cursor:default}
+.b3in{position:relative;display:block;transform-style:preserve-3d;transform:rotateX(var(--rx,2deg)) rotateY(var(--ry,26deg));transition:transform .35s ease-out}
+.b3in img{display:block;width:100%;height:auto;border-radius:2px 5px 5px 2px;box-shadow:26px 30px 50px rgba(0,0,0,.45)}
+.b3in::before{content:"";position:absolute;top:0;left:0;width:34px;height:100%;background:#1a0a10;transform-origin:left;transform:rotateY(90deg)}
+.pur .b3in::before{background:#8f7bb8}
+.b3in .ey{position:absolute;left:31%;top:42.2%;width:7.4%;aspect-ratio:1;margin:-3.7% 0 0 -3.7%;border-radius:50%;background:var(--eye,transparent);mix-blend-mode:color;box-shadow:0 0 16px 7px var(--eye,transparent);transition:background .4s}
+.b3in .ey.r{left:44.6%;top:41.6%}
+@media(min-width:760px){.mm-bk .top{grid-template-columns:auto 1fr;gap:70px;align-items:center}.mm-bk .b3{width:290px}.mm-bk.pur .top{grid-template-columns:1fr auto}.mm-bk.pur .b3{order:2}}
+@media(prefers-reduced-motion:reduce){.b3in{transition:none}}

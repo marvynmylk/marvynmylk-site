@@ -23,7 +23,6 @@ SHELVES = {
         ('Read it instead', [A+'books-for-reality-tv-fans.html', A+'book-club-books-for-reality-tv-fans.html']),
         ('More', None)],
     'books': [
-        ("What I'm writing", [M+'index.html', 'books/index.html', M+'characters.html', M+'novus.html', M+'book-club.html', A+'signed-copy-giveaway.html']),
         ('Find your next one', [A+'what-book-should-i-give-a-friend.html', A+'books-like-the-hunger-games-for-adults.html', A+'space-books-for-people-who-dont-read-sci-fi.html', A+'books-for-reality-tv-fans.html', A+'books-for-anyone-who-grew-up-different.html', A+'novels-set-in-huntsville-alabama.html', 'books/a-promised-land.html']),
         ('Read it with people', [A+'how-to-host-a-book-swap-party.html', A+'book-club-books-for-reality-tv-fans.html', M+'book-club.html', A+'school-books-you-really-read.html']),
         ('Write your own', ['no-takebacks/index.html', A+'how-to-finish-writing-a-book.html', A+'have-your-own-gravity.html']),
@@ -48,16 +47,26 @@ def card(x):
     return (f'<a class="mm-card" data-p="{x["p"]}" href="../{x["p"]}"><span class="mm-pic"><img src="../{more.thumb(x["i"])}" alt="" loading="lazy" width="720" height="378"></span>'
             f'<b>{html.escape(x["t"])}</b><small>{html.escape(x["b"])}</small></a>')
 
+def showcase(by):
+    """Marvyn's own books at the top of the Books page, with the Monster pages under their book."""
+    inside = ''.join(card(dict(by[p], t=n)) for p, n in more.MONSTER if p in by and p != M + 'index.html')
+    return f'''<section class="mm-bk mon"><div class="top"><button type="button" class="b3" aria-label="Change her mood"><span class="b3in"><img src="../images/the-monster-on-tv-cover.jpg" alt="The Monster on TV by Marvyn Mylk" width="780" height="1245"><i class="ey"></i><i class="ey r"></i></span></button>
+<div class="tx"><h2>The Monster on TV</h2><p>Eight players on a flying saucer. America votes on who stays. And Lora's eyes give away every feeling she has.</p><p class="mood" aria-live="polite">Tap the cover to change her mood.</p><p class="when">Out March 9, 2027.</p><div class="bt"><a href="../the-monster-on-tv/">Go inside the book</a><button type="button" data-open="monster">Tap through the story</button></div></div></div>
+<h3>Inside The Monster on TV</h3><div class="tr">{inside}</div></section>
+<section class="mm-bk pur"><div class="top"><span class="b3"><span class="b3in"><img src="../images/purple-south-cover.jpg" alt="The Purple South by Marvyn Mylk" width="520" height="830"></span></span>
+<div class="tx"><h2>The Purple South</h2><p>They say your vote doesn't matter down here. States flip all the time. This book shows how.</p><p class="when">Coming soon.</p><div class="bt"><a href="../books/#purple">See the book</a></div></div></div></section>'''
+
 def build(k, n, u, d, c, ink):
     P = more.all_pages(); by = {x['p']: x for x in P}; used = set(); out = ''
     named = {p for _, ps in SHELVES[k] if ps for p in ps}
+    if k == 'books': out = showcase(by); named |= set(dict(more.MONSTER))
     for i, (name, ps) in enumerate(SHELVES[k]):
         if ps is None: xs = [x for x in P if x['c'][0] == k and x['p'] not in used and x['p'] not in named]
         else: xs = [by[p] for p in ps if p in by]
         if not xs: continue
         used |= {x['p'] for x in xs}
-        out += f'<section><h2>{name}</h2><div class="{"grid" if i == 0 or len(xs) == 1 else "tr"}">{"".join(card(x) for x in xs)}</div></section>'
-        if i == 0: out += '<div data-ask style="margin-top:34px"></div>'
+        out += f'<section><h2>{name}</h2><div class="{"grid" if (i == 0 and k != "books") or len(xs) == 1 else "tr"}">{"".join(card(x) for x in xs)}</div></section>'
+        if i == 0 and k != 'books': out += '<div data-ask style="margin-top:34px"></div>'
     book = k in ('reality', 'books', 'play'); url = 'https://marvynmylk.com/' + u
     ld = json.dumps({'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': n, 'description': d, 'url': url, 'author': {'@type': 'Person', 'name': 'Marvyn Mylk'}})
     s = f'''<!doctype html>

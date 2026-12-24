@@ -50,11 +50,24 @@ PICK = {
     'articles/huntsville-space-quiz.html': ['play'],
     'articles/what-book-should-i-give-a-friend.html': ['books', 'play'],
     'no-takebacks/index.html': ['books', 'play'],
-    'the-monster-on-tv/reality-check-game.html': ['play', 'reality', 'books'],
-    'the-monster-on-tv/would-america-save-you.html': ['play', 'reality', 'books'],
-    'the-monster-on-tv/pop.html': ['play', 'books'],
-    'the-monster-on-tv/reality-check.html': ['reality', 'books'],
+    'the-monster-on-tv/reality-check-game.html': ['books', 'play', 'reality'],
+    'the-monster-on-tv/would-america-save-you.html': ['books', 'play', 'reality'],
+    'the-monster-on-tv/pop.html': ['books', 'play'],
+    'the-monster-on-tv/reality-check.html': ['books', 'reality'],
 }
+# The Monster on TV and the pages that belong under it, in order: (page, short name). They all count as Books, carry a
+# second row of tabs (subtabs), sit under the book on the Books page and get their own column in the site map.
+MONSTER = [
+    ('the-monster-on-tv/index.html', 'The book'),
+    ('the-monster-on-tv/reality-check-game.html', 'Play a season'),
+    ('the-monster-on-tv/reality-check.html', 'The show'),
+    ('the-monster-on-tv/novus.html', 'Her eyes'),
+    ('the-monster-on-tv/characters.html', 'The cast'),
+    ('the-monster-on-tv/would-america-save-you.html', 'Would America save you?'),
+    ('the-monster-on-tv/pop.html', 'Pop a bubble'),
+    ('the-monster-on-tv/book-club.html', 'Book club'),
+    ('articles/signed-copy-giveaway.html', 'Win a signed copy'),
+]
 BOOKISH = ('books/', 'the-monster-on-tv/', 'no-takebacks/')
 
 def _head(path):
@@ -167,6 +180,14 @@ def tabs(root, cur):
     k = main(cur)
     li = ''.join(f'<a href="{root}{u}" style="--c:{c}"{" aria-current=true" if key == k else ""}>{n}</a>' for key, n, u, _, c, _ in SECTIONS)
     return f'<nav class="mm-tabs" aria-label="Sections">{li}</nav>'
+
+def subtabs(root, cur):
+    """Second row of tabs on every page that belongs to The Monster on TV."""
+    if cur not in dict(MONSTER): return ''
+    href = lambda p: root + (p[:-10] if p.endswith('/index.html') else p)
+    li = ''.join(f'<a href="{href(p)}"{" aria-current=page" if p == cur else ""}>{n}</a>' for p, n in MONSTER)
+    return (f'<nav class="mm-sub" aria-label="The Monster on TV"><a class="cv" href="{root}the-monster-on-tv/" aria-label="The Monster on TV">'
+            f'<img src="{root}images/the-monster-on-tv-cover.jpg" alt="" width="32" height="51"></a>{li}</nav>')
 
 def row(x, root):
     return (f'<a class="mm-r" href="{root}{x["p"]}"><img src="{root}{thumb(x["i"])}" alt="" loading="lazy" width="720" height="378">'

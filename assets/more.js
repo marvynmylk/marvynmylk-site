@@ -215,8 +215,24 @@ document.querySelectorAll('.mm-sec').forEach(function (sec) {
   var k = sec.dataset.k, b = sec.querySelector('.hero button'); if (b) b.addEventListener('click', function () { open(k, 0, [k]); });
   var g = sec.querySelector('[data-ask]'); if (g) { var q = MM.slides[k].filter(function (x) { return x.k !== 'big'; })[1]; if (q) g.appendChild(question(q, k)); else g.remove(); }
 });
-var tab = document.querySelector('.mm-tabs [aria-current]');
-if (tab) tab.parentNode.scrollLeft = tab.offsetLeft - 16;
+/* my books: they turn as you scroll or point at them, and Lora's eyes change when you tap her */
+var MOOD = [['#ff8fcf', 'Pink. She likes somebody.'], ['#5aa9ff', 'Blue. She’s grieving.'], ['#ffd84a', 'Yellow. She’s scared.'], ['#5fe08a', 'Green. She’s excited.'], ['#ff8a8a', 'Soft red. She’s anxious.'], ['#ff2d45', 'Red. She’s angry.']];
+var bks = document.querySelectorAll('.mm-bk');
+bks.forEach(function (bk) {
+  var b = bk.querySelector('.b3'), n = 0;
+  bk.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse' || calm) return; var r = b.getBoundingClientRect();
+    b.style.setProperty('--ry', Math.max(-20, Math.min(34, (e.clientX - r.left - r.width / 2) / -14 + 8)) + 'deg');
+    b.style.setProperty('--rx', Math.max(-10, Math.min(10, (e.clientY - r.top - r.height / 2) / 30)) + 'deg');
+  });
+  if (b.matches('button')) b.addEventListener('click', function () { var m = MOOD[n++ % MOOD.length]; bk.style.setProperty('--eye', m[0]); bk.querySelector('.mood').textContent = m[1]; say('mood'); });
+});
+if (bks.length && !calm) {
+  var turnBooks = function () { bks.forEach(function (bk) { var b = bk.querySelector('.b3'), r = b.getBoundingClientRect(), t = (r.top + r.height / 2) / innerHeight; if (t > -.5 && t < 1.5) b.style.setProperty('--ry', (4 + t * 40) + 'deg'); }); };
+  addEventListener('scroll', turnBooks, { passive: true }); turnBooks();
+}
+document.querySelectorAll('[data-open]').forEach(function (b) { b.addEventListener('click', function () { open(b.dataset.open, 0, [b.dataset.open]); }); });
+document.querySelectorAll('.mm-tabs [aria-current],.mm-sub [aria-current]').forEach(function (t) { t.parentNode.scrollLeft = t.offsetLeft - (t.closest('.mm-sub') ? 76 : 16); });
 
 /* ---------- menu ---------- */
 var mb = document.querySelector('.mnb'), nav = document.querySelector('.mnv');
