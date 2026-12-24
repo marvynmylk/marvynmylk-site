@@ -18,7 +18,7 @@ SHELVES = {
         ('Family', None)],
     'reality': [
         ('Who gets to decide', [A+'closest-reality-tv-votes.html', A+'how-audience-voting-works-on-reality-tv.html', M+'reality-check.html']),
-        ('Play along', [A+'reality-show-simulator.html', A+'which-reality-contestant-are-you.html', A+'reality-tv-bingo.html', A+'how-to-play-big-brother-at-home.html']),
+        ('Play along', [A+'reality-show-simulator.html', A+'which-reality-contestant-are-you.html', A+'reality-tv-bingo.html', A+'how-to-play-big-brother-at-home.html', A+'reality-game-planner.html']),
         ('A reality show in orbit', [M+'index.html', M+'reality-check-game.html', M+'would-america-save-you.html', M+'characters.html', M+'novus.html']),
         ('Read it instead', [A+'books-for-reality-tv-fans.html', A+'book-club-books-for-reality-tv-fans.html']),
         ('More', None)],
@@ -31,7 +31,7 @@ SHELVES = {
     'play': [
         ('Survive the vote', [M+'reality-check-game.html', M+'would-america-save-you.html', M+'pop.html']),
         ('Quizzes', [A+'which-reality-contestant-are-you.html', A+'huntsville-space-quiz.html', A+'what-book-should-i-give-a-friend.html']),
-        ('With friends', [A+'reality-show-simulator.html', A+'reality-tv-bingo.html', A+'how-to-play-big-brother-at-home.html', 'no-takebacks/index.html']),
+        ('With friends', [A+'reality-show-simulator.html', A+'reality-tv-bingo.html', A+'how-to-play-big-brother-at-home.html', A+'reality-game-planner.html', 'no-takebacks/index.html']),
         ('More', None)],
 }
 SHARE = {'elections': 'share-voter-report.jpg', 'know': 'share-how-to-vote.jpg', 'reality': 'share-closest-votes.jpg', 'books': 'share-rt-books.jpg', 'play': 'share-reality-check-game.jpg'}
