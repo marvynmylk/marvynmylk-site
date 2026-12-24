@@ -1,20 +1,24 @@
 // Pictures for the tap-and-post pages (tools/tally.py). Needs Playwright.
 // node tools/tally_images.js [folder for the ready-to-post pictures]
-// Writes images/share-<key>.jpg (link preview) and, if a folder is given, post-<key>.jpg (blank list to post) there.
+// Writes images/share-<key>.jpg (link preview) and, if a folder is given, post-<key>.jpg (blank, to post) there.
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),http=require('http');
 const R=path.dirname(__dirname),out=process.argv[2];
-const P={'alabama-counties-you-have-been-to':['HOW MANY<br>ALABAMA COUNTIES','HAVE YOU<br>BEEN TO?','THERE ARE 67. TAP THE MAP.'],'how-alabama-are-you':['HOW ALABAMA','ARE YOU?','40 THINGS. A POINT FOR EACH.'],
-'school-books-you-really-read':['WHICH SCHOOL<br>BOOKS DID YOU','REALLY READ?','AND WHICH DID YOU FAKE?'],'reality-shows-you-have-watched':['HOW MANY<br>REALITY SHOWS','HAVE YOU<br>WATCHED?','48 SHOWS. NO JUDGMENT.']};
+const P={'alabama-counties-you-have-been-to':['How many Alabama counties have you been to?'],
+ 'alabama-places-you-have-been-to':['40 Alabama places. How many have you been to?','#1f4d3a','#fff','700 74px/1.06 Zilla Slab'],
+ 'school-books-you-really-read':['Which school books did you really read?','#e6e3da','#2b2b2b','700 62px/1.12 Courier Prime'],
+ 'reality-shows-you-have-watched':['How many of these reality shows have you watched?','#ff7ac6','#24123f','800 88px/.98 Barlow Condensed']};
 const MIME={'.html':'text/html','.css':'text/css','.js':'text/javascript','.jpg':'image/jpeg','.webp':'image/webp'};
 const srv=http.createServer((q,s)=>{const f=path.join(R,decodeURIComponent(q.url.split('?')[0]));fs.readFile(f,(e,b)=>{s.writeHead(e?404:200,{'content-type':MIME[path.extname(f)]||'text/plain'});s.end(b)})}).listen(0,async()=>{
 const base='http://localhost:'+srv.address().port,b=await chromium.launch();
-for(const f in P){const p=await b.newPage({viewport:{width:1200,height:630}});await p.goto(base+'/articles/'+f+'.html');
+await Promise.all(Object.keys(P).map(async f=>{const p=await b.newPage({viewport:{width:1200,height:630}});await p.goto(base+'/articles/'+f+'.html');
  const key=await p.evaluate(()=>TALLY.key);
- if(out){const d=await p.evaluate(async()=>{const c=document.createElement('canvas');await TALLY.draw(c,true);return c.toDataURL('image/jpeg',.92)});fs.writeFileSync(path.join(out,'post-'+key+'.jpg'),Buffer.from(d.split(',')[1],'base64'))}
- await p.evaluate(async([a,h,pill])=>{const T=TALLY,k=getComputedStyle(document.documentElement).getPropertyValue('--k'),k2=getComputedStyle(document.documentElement).getPropertyValue('--k2');
-  let art;if(T.map){const on=i=>[0,1].includes((i*7+i%5)%3);art='<svg style="position:absolute;right:70px;top:26px;height:578px" viewBox="'+[T.bbox[0]-.5,T.bbox[1]-.5,T.bbox[2]+1,T.bbox[3]+1].join(' ')+'">'+T.items.map((x,i)=>'<path d="'+x.d+'" fill="'+(on(i)?(i%11==3?k2:k):'#2b2440')+'" stroke="'+(on(i)?'#16121f':'#75698f')+'" stroke-width=".3"/>').join('')+'</svg>'}
-  else{const pick={'how-alabama':[16,2,17,34],'school-books':[0,1,2,38],'reality-shows':[0,2,15,40]}[T.key],m=T.paper?['ok','no','ok','ok']:['ok','','ok','ok'];
-   art='<div style="position:absolute;right:46px;top:96px;width:480px;transform:rotate(3deg);background:'+(T.paper?'#fdf6e6':'#1f1a2b')+';border-radius:22px;padding:20px 26px;box-shadow:0 30px 60px -20px #000">'+pick.map((n,i)=>'<div style="display:flex;align-items:center;gap:18px;height:92px;font:800 '+(T.key=='how-alabama'?31:41)+'px/1 Barlow Condensed;color:'+(T.paper?'#16121f':'#fbefd8')+'"><span style="flex:0 0 48px;height:48px;border-radius:12px;display:grid;place-items:center;'+(m[i]?'background:'+(m[i]=='no'?T.k2:T.k):'border:4px solid #6a5f85')+'"><svg width="32" height="32" viewBox="0 0 20 20" fill="none" stroke="'+(T.paper?'#fff':'#16121f')+'" stroke-width="3.2" stroke-linecap="round">'+(m[i]=='no'?'<path d="M5 5l10 10M15 5L5 15"/>':m[i]?'<path d="M4 10.5l4 4 8-9"/>':'')+'</svg></span><span>'+T.items[n].n+'</span></div>').join('')+'</div>'}
-  document.body.innerHTML='<div style="position:fixed;inset:0;z-index:999;background:radial-gradient(700px 520px at 78% 25%,#4b2f78,rgba(22,18,31,0)),#16121f;overflow:hidden"><div style="position:absolute;left:66px;top:62px;font:800 '+(T.map?88:T.key=='how-alabama'?112:94)+'px/.98 Barlow Condensed;color:#fbefd8">'+a+'<div style="color:'+k+'">'+h+'</div></div><div style="position:absolute;left:66px;bottom:56px;background:#fbefd8;color:#16121f;border-radius:40px;padding:14px 26px;font:800 31px/1 Barlow Condensed">'+pill+'</div>'+art+'</div>';await document.fonts.ready},P[f]);
- await p.waitForTimeout(300);await p.screenshot({path:R+'/images/share-'+key+'.jpg',type:'jpeg',quality:88});await p.close();console.log(key)}
+ const d=await p.evaluate(async()=>{const c=document.createElement('canvas');await TALLY.draw(c,true);return c.toDataURL('image/jpeg',.92)});
+ if(out)fs.writeFileSync(path.join(out,'post-'+key+'.jpg'),Buffer.from(d.split(',')[1],'base64'));
+ await p.evaluate(([d,q])=>{const box=document.createElement('div');box.style.cssText='position:fixed;inset:0;z-index:999;overflow:hidden;background:'+(q[1]||'#fff');
+  if(TALLY.map){box.innerHTML='<canvas width="1200" height="630"></canvas><div style="position:absolute;left:0;top:0;bottom:0;width:452px;box-sizing:border-box;background:#fffdf6;border-right:4px solid #3b3327;padding:0 30px 0 48px;display:flex;align-items:center;font:800 66px/1.12 Overpass;color:#1c1c1c">'+q[0]+'</div>';
+   const on={};['Madison','Limestone','Morgan','Cullman','Jefferson','Shelby','Marshall','DeKalb','Etowah','Tuscaloosa','Jackson'].forEach(n=>on[n]=1);on.Mobile=2;
+   drawMap(box.firstChild.getContext('2d'),1200,630,mapView(.17,610,18),1.75,on,[[0,0,456,630]])}
+  else box.innerHTML='<div style="position:absolute;left:64px;top:0;bottom:0;width:530px;display:flex;align-items:center;font:'+q[3]+';color:'+q[2]+'">'+q[0]+'</div><img src="'+d+'" style="position:absolute;right:52px;top:44px;width:500px;transform:rotate(2deg);box-shadow:0 6px 22px rgba(0,0,0,.35)">';
+  document.body.append(box)},[d,P[f]]);
+ await p.waitForTimeout(300);await p.screenshot({path:R+'/images/share-'+key+'.jpg',type:'jpeg',quality:88});await p.close();console.log(key)}));
 await b.close();srv.close()});
