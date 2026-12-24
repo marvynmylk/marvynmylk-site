@@ -798,5 +798,18 @@
    31.5,
    30.75
   ]
+ },
+ {
+  "path": "articles/who-represents-your-alabama-county.html",
+  "kind": "point",
+  "title": "Who speaks for your county?",
+  "blurb": "All 140 Alabama lawmakers, by county.",
+  "img": "share-al-legislature.jpg",
+  "free": true,
+  "label": "Your lawmakers",
+  "pin": [
+   41.75,
+   13.5
+  ]
  }
 ]
