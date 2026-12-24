@@ -58,7 +58,8 @@ open(p,'w').write(s)
 s=open(p).read()
 s=re.sub(r'\n?/\*cand\*/.*?/\*/cand\*/\n?','',s,flags=re.S)
 s=s.replace('</style>',candcolor.CSS+'</style>',1)
-if not any(d in '/'+p.replace(os.sep,'/') for d in ('/books/','/the-monster-on-tv/')):   # book pages, reviews and the Monster rabbit hole keep the author's text as written
+import bookend
+if not bookend.is_book(s) and not any(d in '/'+p.replace(os.sep,'/') for d in ('/books/','/the-monster-on-tv/')):   # book pages, reviews and the Monster rabbit hole keep the author's text as written; so does any page with the book ending (Daisy Jones is not Doug Jones)
     s=candcolor.color(s)
     s=candcolor.avatars(s,root,os.path.relpath(os.path.abspath(p),os.path.dirname(T)).replace(os.sep,'/'))
     s=candcolor.link(s,root,os.path.relpath(os.path.abspath(p),os.path.dirname(T)).replace(os.sep,'/'))
