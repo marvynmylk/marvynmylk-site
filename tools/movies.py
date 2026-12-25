@@ -7,7 +7,6 @@ None of these pages use posters, stills or logos: all art is drawn here. Nothing
 import os, json, html, datetime as D
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHECKED = D.date(2026, 12, 25)
-BOOK = D.date(2027, 3, 9)
 e = html.escape
 day = lambda d: d.strftime('%B ') + str(d.day)
 KINDS = [  # key, name, color, what it means
@@ -52,9 +51,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f3b3
 .btn{display:inline-block;min-height:48px;padding:13px 20px;border:0;border-radius:14px;background:var(--cream);color:#16121f;font:700 17px/1.3 Karla,sans-serif;cursor:pointer;text-decoration:none}
 .btn.o{background:none;color:var(--cream);box-shadow:inset 0 0 0 2px rgba(251,239,216,.35)}
 .panel{margin:20px 0;padding:18px;border-radius:20px;background:var(--ink-2);border:1px solid var(--line)}
-.mine{display:flex;gap:16px;align-items:center;margin:14px 0;padding:16px;border-radius:20px;border:1px solid #d41f55;background:radial-gradient(120% 90% at 0 0,rgba(212,31,85,.24),#1f1a2b 65%)}
-.mine img{flex:none;width:92px;height:auto;border-radius:6px;box-shadow:0 10px 22px -8px #000}
-.mine h3{margin:0 0 4px;font:600 22px/1.2 Fraunces,Georgia,serif}.mine p{font-size:16.5px;line-height:1.5;margin:0 0 10px}.mine p:last-child{margin:0}.mine a{font-weight:700}
 .pick ul{margin:0;padding-left:18px}.pick li{margin:0 0 10px;font-size:17px;line-height:1.5}.pick b{color:#e8a3c3}
 @media (min-width:680px){.art{width:100%;margin:0 0 22px;border-radius:22px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -111,8 +107,7 @@ def page(f, title, desc, og, ogd, share, css, body, js, qs, items, fine):
 ''')
     print(f)
 
-def mine(h, p):
-    return f'<div class="mine"><img src="../images/the-monster-on-tv-cover.jpg" alt="The Monster on TV by Marvyn Mylk" width="92" height="147"><div><h3>{h}</h3>{p}</div></div>'
+MINE = '<p>I write books too. Mine’s called <a href="../the-monster-on-tv/">The Monster on TV</a>, about a reality show on a flying saucer.</p>'   # the only book mention in the body: these pages are for the reader, not a sales pitch
 link = lambda u, t: f'<a href="{u}" target="_blank" rel="noopener">{t}</a>'
 
 # ---------- 1. scary movies ----------
@@ -122,31 +117,18 @@ CINEMA = '''<svg class="art" viewBox="0 0 400 230" role="img" aria-label="Two gl
 <g class="eyes"><g fill="#ff9a3c" opacity=".55" filter="url(#bl)"><ellipse cx="158" cy="84" rx="32" ry="16"/><ellipse cx="242" cy="84" rx="32" ry="16"/></g><path d="M128 78q30-22 60 14-34 16-60-14zM272 78q-30-22-60 14 34 16 60-14z" fill="url(#eg)"/><ellipse cx="161" cy="84" rx="4" ry="11" fill="#1a0610"/><ellipse cx="239" cy="84" rx="4" ry="11" fill="#1a0610"/></g>
 <g fill="#07050c">''' + ''.join(f'<g transform="translate({x} {y})"><circle r="{r}"/><rect x="{-r*1.5:.0f}" y="{r*.8:.0f}" width="{r*3:.0f}" height="60" rx="{r*.8:.0f}"/></g>' for x, y, r in [(30,184,13),(76,180,13),(122,185,13),(168,181,13),(214,185,13),(262,180,13),(310,184,13),(362,181,13)]) + '</g><g fill="#030206">' + ''.join(f'<g transform="translate({x} {y})"><circle r="17"/><rect x="-26" y="13" width="52" height="60" rx="13"/></g>' for x, y in [(8,212),(66,210),(126,214),(190,208),(252,213),(318,209),(384,213)]) + '</g></svg>'
 
-def lanes():
-    x0, x1, a, b = 8, 352, D.date(2027, 1, 1), D.date(2027, 6, 1)
-    X = lambda d: x0 + 8 + (d - a).days / (b - a).days * (x1 - x0 - 8); H = 46; top = 44; bot = top + H * 5
-    o = ''
+def months():
+    """Every date at a glance: one row per month, each movie a link down to its card."""
+    out = ''
     for m in range(1, 6):
-        x = X(D.date(2027, m, 1)) - 8
-        o += f'<path d="M{x:.1f} 22V{bot}" stroke="#fbefd8" stroke-opacity=".13"/><text x="{x+4:.1f}" y="32" class="ax">{D.date(2027, m, 1):%b}</text>'
-    bx = X(BOOK)
-    o += f'<path d="M{bx:.1f} 38V{bot}" stroke="#ffc93c" stroke-width="2" stroke-dasharray="4 4"/><text x="{bx:.1f}" y="12" text-anchor="middle" class="bk">My book, March 9</text>'
-    for i, (k, n, c) in enumerate(KINDS):
-        y = top + i * H
-        o += f'<text x="{x0+4}" y="{y+13}" class="ln">{n}</text><path d="M{x0} {y+30}H{x1}" stroke="{c}" stroke-opacity=".35" stroke-width="2"/>'
-        for d, t, kk, *_ in FILMS:
-            if kk == k:
-                dd = D.date.fromisoformat(d)
-                o += f'<a href="#m-{d}" class="dot" data-k="{k}" data-t="{e(t)}, {day(dd)}" aria-label="{e(t)}, {day(dd)}"><circle cx="{X(dd):.1f}" cy="{y+30}" r="15" fill="transparent"/><circle class="v" cx="{X(dd):.1f}" cy="{y+30}" r="7.5" fill="{c}" stroke="#1f1a2b" stroke-width="2"/></a>'
-    return f'<svg class="cal" viewBox="0 0 360 {bot+4}" role="group" aria-label="Calendar of {len(FILMS)} movies from January to May 2027, sorted by kind">{o}</svg>'
+        xs = [(D.date.fromisoformat(d), t) for d, t, *_ in FILMS if int(d[5:7]) == m]
+        out += f'<li><h3>{D.date(2027, m, 1):%B}</h3><div>' + ''.join(f'<a class="jump" href="#m-{d}"><b>{d.day}</b>{e(t)}</a>' for d, t in xs) + '</div></li>'
+    return f'<ol class="mo">{out}</ol>'
 
 def films():
-    K = {k: (n, c) for k, n, c in KINDS}; out = ''; done = False
+    K = {k: (n, c) for k, n, c in KINDS}; out = ''
     for d, t, k, who, what, small in FILMS:
         dd = D.date.fromisoformat(d)
-        if dd > BOOK and not done:
-            done = True
-            out += mine('Three days earlier: my book', '<p>The Monster on TV isn’t horror. It’s a sci-fi thriller about eight players on a flying saucer, and a girl whose eyes glow with whatever she’s feeling. Out March 9.</p><p><a href="../the-monster-on-tv/">See what’s in it</a></p>')
         out += f'''<article class="tk" id="m-{d}" data-k="{k}" style="--c:{K[k][1]}"><div class="dt"><span>{dd:%b}</span><b>{dd.day}</b><small data-d="{d}">{dd:%A}</small></div><div class="tx"><h3>{e(t)}</h3><p class="who">{e(who)}</p><p>{e(what)}</p>{f'<p class="sm">{small}</p>' if small else ''}<button type="button" class="go" data-i="{d}" aria-pressed="false">I want to see it</button></div></article>'''
     return out
 
@@ -159,10 +141,8 @@ def scary():
           ('Is Paranormal Activity 8 coming out in May 2027?', 'No. It moved from May 21 to October 22, 2027.'),
           ('Which one is best if I scare easily?', 'Godzilla x Kong: Supernova is the big, loud monster movie of the bunch. Remain is a ghost story with a romance in it.')]
     css = '''
-.calw{margin:18px -8px 8px;padding:14px 8px 8px;border-radius:20px;background:var(--ink-2);border:1px solid var(--line)}.cal{display:block;width:100%;height:auto;overflow:visible}
-.cal .ax{font:700 12px Karla,sans-serif;fill:#bdb4c7}.cal .ln{font:700 13px Karla,sans-serif;fill:#fbefd8}.cal .bk{font:700 12px Karla,sans-serif;fill:#ffd977}
-.dot{cursor:pointer;outline:none}.dot .v{transition:r .15s}.dot:hover .v,.dot:focus-visible .v{r:11px}.dot:focus-visible .v{stroke:#fff}
-.tip{min-height:26px;margin:6px 8px 4px;font-size:15.5px;color:#e9e0d0}
+.mo{margin:0;padding:0;list-style:none}.mo li{padding:14px 0;border-top:1px solid var(--line)}.mo h3{margin:0 0 8px;font:800 26px/1 "Barlow Condensed",Impact,sans-serif;color:#ffc93c}.mo div{display:flex;flex-wrap:wrap;gap:8px}
+.jump{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:7px 14px 7px 8px;border-radius:12px;background:var(--ink-2);color:var(--cream);font-size:16px;line-height:1.25;text-decoration:none}.jump b{flex:none;min-width:30px;padding:5px 4px;border-radius:7px;background:#e0405f;color:#fff;text-align:center;line-height:1}
 .chips{position:sticky;top:0;z-index:5;margin:18px -20px;padding:10px 20px;background:rgba(22,18,31,.94);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;min-height:44px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--ink-2);color:var(--cream);font:700 15px Karla,sans-serif;cursor:pointer}
 .chips i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}.chips button[aria-pressed=true]{background:var(--cream);color:#16121f}
@@ -179,9 +159,10 @@ def scary():
 <h1>{n} scary movies coming out in early 2027</h1>
 <p class="lede">Killers, cursed tapes, a demon or two, and Godzilla. Here’s what’s hitting theaters from New Year’s Day to the end of May.</p>
 <p>None of these are out yet, so this isn’t me telling you which ones are good. It’s what they’re about and when to clear your night.</p>
-<h2>March is busy</h2>
-<p>Each dot is a movie, and the color is the kind of scary. Tap one to jump to it.</p>
-<div class="calw">{lanes()}<p class="tip" id="tip" aria-live="polite">The yellow line is the day my book comes out.</p></div>
+<h2>Every date, month by month</h2>
+{months()}
+<h2>What each one’s about</h2>
+<p>Pick a kind of scary, or scroll through them all.</p>
 <div class="chips" role="group" aria-label="Pick a kind of scary"><button type="button" data-f="" aria-pressed="true">All {n}</button>{''.join(f'<button type="button" data-f="{k}" aria-pressed="false"><i style="background:{c}"></i>{nm}</button>' for k, nm, c in KINDS)}</div>
 <div id="films">{films()}</div>
 <section class="panel list" id="list" aria-labelledby="lh"><h2 id="lh">Your movie list</h2><p id="empty">Tap “I want to see it” on a few and they’ll show up here, ready to send to whoever’s going with you.</p><ol id="ol"></ol><div class="b" id="lb" hidden><button type="button" class="btn" id="copy">Copy my list</button><button type="button" class="btn o" id="ics">Add to my calendar</button></div><p class="st" id="st" role="status"></p></section>
@@ -192,7 +173,8 @@ def scary():
 <li><b>You own a VCR and shouldn’t:</b> Play House.</li>
 <li><b>You want the big one:</b> The Exorcist: Martyrs.</li>
 </ul></div>
-<p>Rather read? Try the <a href="books-to-read-before-the-movie-2027.html">books to finish before their movies come out</a>.</p>'''
+<p>Rather read? Try the <a href="books-to-read-before-the-movie-2027.html">books to finish before their movies come out</a>.</p>
+{MINE}'''
     js = 'var F=' + json.dumps([[d, t] for d, t, *_ in FILMS], ensure_ascii=False) + r''';
 var $=function(i){return document.getElementById(i)},K='mm-movies-27',mine={};try{mine=JSON.parse(localStorage.getItem(K))||{}}catch(x){}
 var all=function(q){return [].slice.call(document.querySelectorAll(q))};
@@ -203,7 +185,7 @@ function draw(){var p=picked();$('ol').textContent='';p.forEach(function(f){var 
 all('.go').forEach(function(b){b.onclick=function(){if(mine[b.dataset.i])delete mine[b.dataset.i];else mine[b.dataset.i]=1;try{localStorage.setItem(K,JSON.stringify(mine))}catch(x){}$('st').textContent='';draw()}});
 function filter(k){all('.chips button').forEach(function(o){o.setAttribute('aria-pressed',o.dataset.f===k)});all('.tk').forEach(function(t){t.hidden=!!k&&t.dataset.k!==k})}
 all('.chips button').forEach(function(b){b.onclick=function(){filter(b.dataset.f);var y=$('films').getBoundingClientRect().top+scrollY-80;if(scrollY>y)scrollTo(0,y)}});
-all('.dot').forEach(function(a){a.addEventListener('click',function(){filter('')});['mouseenter','focus'].forEach(function(v){a.addEventListener(v,function(){$('tip').textContent=a.dataset.t})})});
+all('.jump').forEach(function(a){a.addEventListener('click',function(){filter('')})});
 $('copy').onclick=function(){var t='Movies I want to see:\n'+picked().map(function(f){return nice(f[0])+': '+f[1]}).join('\n')+'\n\nmarvynmylk.com/scary';
  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('st').textContent='Copied. Paste it in a text.'},function(){$('st').textContent="Your browser wouldn't let me copy it. Press and hold the list instead."})};
 $('ics').onclick=function(){var s=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//marvynmylk.com//movies//EN'];picked().forEach(function(f){var a=f[0].replace(/-/g,''),n=new Date(f[0]+'T12:00:00Z');n.setUTCDate(n.getUTCDate()+1);
@@ -227,8 +209,6 @@ def readfirst():
         dd = D.date.fromisoformat(d); n = (dd - CHECKED).days; per = -(-pg // n)
         rows += f'<div class="r" data-r="{d}" data-p="{pg}"><span class="n">{e(t)}</span><span class="t"><i style="width:{min(100, per/top*100):.0f}%"></i><b>{per} a day</b></span></div>'
         cards += f'''<article class="bk2"><div class="sp" style="--c:{c}" aria-hidden="true"><b{" style=font-size:15px" if max(map(len, t.split())) > 9 else ""}>{e(t)}</b><i>{e(a.split(' with ')[0])}</i></div><div class="tx">{f'<p class="bd">{badge}</p>' if badge else ''}<h3>{e(t)}</h3><p class="au">{e(a)}, {y}. {pg} pages.</p><p>{e(about)}</p><p><b>The movie:</b> {e(film)}</p><p class="sm">In theaters {day(dd)}. <span data-d="{d}"></span></p><p class="au">{e(small)}</p></div></article>'''
-        if d == '2027-02-12':
-            cards += mine('No movie yet: The Monster on TV', '<p>This one’s mine. It’s about a reality show on a flying saucer where America votes on who stays, so you’ll have to picture the TV part yourself. Out March 9.</p><p><a href="../the-monster-on-tv/">Meet the players</a></p>')
     qs = [('What books are being made into movies in 2027?', "Children of Blood and Bone (January 15), Remain (February 5), The Magician's Nephew (February 12), The Nightingale (March 19), One Second After (April 30) and Beach Read (May 7) all have theater dates in the first five months. Later in the year, Tomorrow, and Tomorrow, and Tomorrow is set for November 12 and The Housemaid's Secret for December 17."),
           ('When does The Nightingale movie come out?', 'March 19, 2027, in US theaters. Dakota Fanning plays Vianne and Elle Fanning plays Isabelle.'),
           ('Do I need to read the other Narnia books first?', "No. The Magician's Nephew happens before all the others, so you can start there. It was the sixth one published."),
@@ -263,7 +243,8 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:#ffc93c}
 <li><b>You want magic and a fight:</b> Children of Blood and Bone.</li>
 <li><b>You want to feel good after:</b> Beach Read.</li>
 </ul></div>
-<p>More of a scary movie person? Here are <a href="scary-movies-coming-out-2027.html">13 of them coming out in early 2027</a>.</p>'''
+<p>More of a scary movie person? Here are <a href="scary-movies-coming-out-2027.html">13 of them coming out in early 2027</a>.</p>
+{MINE}'''
     js = '''var R=[].slice.call(document.querySelectorAll('.r')),top_=40,s=document.getElementById('ppd');
 R.forEach(function(r){var m=document.createElement('span');m.className='mk';r.querySelector('.t').append(m)});
 function go(){var v=+s.value,ok=0,open=0;document.getElementById('ppo').textContent=v;R.forEach(function(r){var n=left(r.dataset.r),out=n<=0,need=out?0:Math.ceil(r.dataset.p/n),i=r.querySelector('i'),b=r.querySelector('b'),m=r.querySelector('.mk');
@@ -326,9 +307,8 @@ h1 span{display:block;font-size:.62em;color:#ff7a6b}
 <p>Each dot is a movie. The yellow ones are the two to watch first, and the red one is Martyrs.</p>
 <svg class="ln" viewBox="0 0 360 74" role="img" aria-label="Timeline of seven Exorcist movies: 1973, 1977, 1990, 2004, 2005, 2023 and 2027"><path d="M8 45h344" stroke="#8d97a5" stroke-width="2"/>{dots}</svg>
 <ol class="ser">{lis}</ol>
-<h2>And three days before that</h2>
-{mine('The Monster on TV', '<p>My novel comes out March 9. No demons in it. Just a girl whose eyes glow with every feeling she has, stuck on a reality show in orbit while America decides if she’s the monster.</p><p><a href="../the-monster-on-tv/">Go inside the book</a></p>')}
-<p>Want more to be scared of? Here are <a href="scary-movies-coming-out-2027.html">13 scary movies coming out in early 2027</a>.</p>'''
+<p>Want more to be scared of? Here are <a href="scary-movies-coming-out-2027.html">13 scary movies coming out in early 2027</a>.</p>
+{MINE}'''
     js = '''var B=[].slice.call(document.querySelectorAll('.time button'));
 function pick(n){B.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p===n);document.getElementById('p'+b.dataset.p).hidden=b.dataset.p!==n})}
 B.forEach(function(b){b.onclick=function(){pick(b.dataset.p)}});pick('1');
