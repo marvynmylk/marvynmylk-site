@@ -324,8 +324,8 @@
   "free": true,
   "label": "Run for office",
   "pin": [
-   30.5,
-   24.75
+   9.25,
+   21.75
   ]
  },
  {
@@ -337,8 +337,8 @@
   "free": true,
   "label": "Governor 2026",
   "pin": [
-   9.25,
-   19.75
+   30.5,
+   24.75
   ],
   "people": [
    "people/doug-jones.html",
@@ -367,8 +367,8 @@
   "free": true,
   "label": "How to vote",
   "pin": [
-   12.0,
-   31.75
+   17.75,
+   21.25
   ]
  },
  {
@@ -380,8 +380,8 @@
   "free": true,
   "label": "How close? (game)",
   "pin": [
-   14.75,
-   15.0
+   12.0,
+   31.75
   ]
  },
  {
@@ -425,8 +425,8 @@
   "free": true,
   "label": "No Democrat ran",
   "pin": [
-   24.25,
-   21.75
+   13.25,
+   15.75
   ]
  },
  {
@@ -563,7 +563,7 @@
  },
  {
   "path": "articles/universal-healthcare-small-business.html",
-  "kind": "point",
+  "kind": "state",
   "title": "Healthcare that isn't tied to your job",
   "blurb": "The small business case for universal healthcare.",
   "img": "share-uhc.jpg"
@@ -577,20 +577,20 @@
   "free": true,
   "label": "Health bill",
   "pin": [
-   36.25,
-   22.0
+   24.5,
+   21.75
   ]
  },
  {
   "path": "articles/tennessee-governor-2026-blackburn-green.html",
-  "kind": "point",
+  "kind": "state",
   "title": "Tennessee came within 54,183 votes",
   "blurb": "Lee won by 32%. Blackburn by 2.6%.",
   "img": "share-tn-governor.jpg"
  },
  {
   "path": "districts/tennessee-senate-district-31.html",
-  "kind": "point",
+  "kind": "state",
   "title": "Tennessee Senate District 31",
   "blurb": "Won by 2,770. Now open.",
   "img": "share-tn-sd31.jpg"
@@ -604,13 +604,13 @@
   "free": true,
   "label": "Alabama turning blue?",
   "pin": [
-   25.75,
-   29.0
+   36.25,
+   22.0
   ]
  },
  {
   "path": "articles/holidays-family-votes-differently.html",
-  "kind": "point",
+  "kind": "state",
   "title": "The holidays when your family votes differently",
   "blurb": "What to say at dinner.",
   "img": "share-holidays.jpg"
@@ -640,8 +640,8 @@
   "free": true,
   "label": "Your county",
   "pin": [
-   12.0,
-   25.5
+   25.75,
+   29.0
   ]
  },
  {
@@ -661,7 +661,7 @@
  },
  {
   "path": "mobile-county/mobile-county-2026.html",
-  "kind": "point",
+  "kind": "state",
   "title": "How Mobile County voted in 2026",
   "blurb": "Trump +16% in 2024. Jones +9% in 2026. Every race on the ballot.",
   "img": "share-county-mobile.jpg",
@@ -684,7 +684,7 @@
  },
  {
   "path": "baldwin-county/baldwin-county-2026.html",
-  "kind": "point",
+  "kind": "state",
   "title": "How Baldwin County voted in 2026",
   "blurb": "Trump +58% in 2024. Tuberville +39% in 2026. Every race on the ballot.",
   "img": "share-county-baldwin.jpg",
@@ -707,7 +707,7 @@
  },
  {
   "path": "montgomery-county/montgomery-county-2026.html",
-  "kind": "point",
+  "kind": "state",
   "title": "How Montgomery County voted in 2026",
   "blurb": "Harris +31% in 2024. Jones +50% in 2026. Every race on the ballot.",
   "img": "share-county-montgomery.jpg",
@@ -782,8 +782,8 @@
   "free": true,
   "label": "Election dates",
   "pin": [
-   31.25,
-   18.5
+   14.0,
+   26.0
   ]
  },
  {
@@ -795,8 +795,8 @@
   "free": true,
   "label": "Health options",
   "pin": [
-   31.5,
-   30.75
+   31.25,
+   18.5
   ]
  },
  {
@@ -808,8 +808,8 @@
   "free": true,
   "label": "Voter report",
   "pin": [
-   19.0,
-   19.0
+   31.5,
+   30.75
   ]
  },
  {
@@ -847,8 +847,8 @@
   "free": true,
   "label": "Early voting",
   "pin": [
-   9.5,
-   14.5
+   17.0,
+   12.0
   ]
  },
  {
@@ -862,25 +862,6 @@
   "pin": [
    35.25,
    27.0
-  ]
- },
- {
-  "path": "articles/south-huntsville-split-ticket-2026.html",
-  "kind": "area",
-  "label": "South Huntsville ballot",
-  "title": "South Huntsville picked a Democrat for governor and Republicans for the other 17 races",
-  "blurb": "One ballot, 18 races. See how your polling place split.",
-  "img": "share-sh-split.jpg",
-  "area": [
-   "Madison"
-  ],
-  "near": [
-   -86.53,
-   34.6
-  ],
-  "pin": [
-   31.71,
-   11.59
   ]
  },
  {
@@ -900,26 +881,6 @@
   "pin": [
    31.96,
    2.34
-  ]
- },
- {
-  "path": "articles/flip-alabama-5th-congressional-district.html",
-  "kind": "area",
-  "label": "Flip the 5th",
-  "title": "What would it take to flip Alabama\u2019s 5th District?",
-  "blurb": "Move the sliders and see what closes 17,075 votes.",
-  "img": "share-flip-al5.jpg",
-  "area": [
-   "Lauderdale",
-   "Limestone",
-   "Madison",
-   "Jackson",
-   "Lawrence",
-   "Morgan"
-  ],
-  "pin": [
-   25.26,
-   8.13
   ]
  },
  {

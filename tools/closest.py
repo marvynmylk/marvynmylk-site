@@ -271,7 +271,9 @@ f"Polling place votes are from the {SOS} for all 67 counties, November 3, 2026. 
 BAND = f"""<section class="cl100" aria-labelledby="c100"><div class="wrap"><div class="m">{almap('#f6c21c', '#ffd23f', lambda m: '#16121f')}</div><div class="t"><h2 id="c100">501 Alabama polling places came down to 100 votes or fewer.</h2><p>Every dot is one of them, from November's race for governor. One might be yours.</p><a href="articles/alabama-polling-places-100-votes-or-fewer-2026.html">Find yours</a></div></div></section>"""
 h = open(R + 'index.html').read(); BCSS = ".cl100{background:#ffd23f;color:#16121f;margin-top:44px;padding:44px 0}.cl100 .wrap{display:grid;gap:26px}.cl100 svg{display:block;width:100%;max-height:520px}.cl100 h2{font:600 clamp(36px,10vw,60px)/1.04 \"Fraunces\",Georgia,serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}.cl100 p{font-size:19px;margin:0 0 22px;max-width:34ch}.cl100 a{display:inline-block;background:#16121f;color:#fbefd8;font-weight:700;font-size:19px;text-decoration:none;padding:15px 30px;border-radius:999px}@media(min-width:700px){.cl100 .wrap{grid-template-columns:1fr 1.1fr;align-items:center}}"
 h = re.sub(r'/\*100\*/.*?/\*/100\*/|<!--100-->.*?<!--/100-->\n?', '', h, flags=re.S)
-h = h.replace('</style>', f'/*100*/{BCSS}/*/100*/</style>', 1).replace('</header>', f'</header>\n<!--100-->{BAND}<!--/100-->', 1); open(R + 'index.html', 'w').write(h)
+HOME_BAND = False   # Marvyn left the homepage as it was (Dec 25, 2026); True puts the yellow band back
+if HOME_BAND: h = h.replace('</style>', f'/*100*/{BCSS}/*/100*/</style>', 1).replace('</header>', f'</header>\n<!--100-->{BAND}<!--/100-->', 1)
+open(R + 'index.html', 'w').write(h)
 
 # ---------- Mobile County
 M = D['Mobile']; b = M[0]; assert b[1:] == [1522, 1520, 0, 3068] and sum(who(p) == 'Jones' for p in M) == 39 and len(M) == 78
