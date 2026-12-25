@@ -24,7 +24,8 @@ CSS = '''
 .cb li{list-style:none;margin:0 0 14px}.cb{margin:0;padding:0}.cb .a{display:flex;justify-content:space-between;font-weight:700;font-size:16px;margin-bottom:6px}.cb .dt{display:flex;gap:6px}.cb .dt i{width:24px;height:24px;border-radius:50%;background:#ffd23f}
 .one .vr{display:grid;grid-template-columns:86px 1fr 52px;align-items:center;gap:8px;margin:0 0 8px;font-size:15px}.one .vr i{display:block;height:30px;border-radius:0 6px 6px 0;transition:width .4s}.one .vr b{text-align:right;font-variant-numeric:tabular-nums}
 .one .w{font:600 27px/1.2 "Fraunces",Georgia,serif;margin:18px 0;min-height:66px}.one .bt{display:grid;gap:10px}.one .bt button{padding:14px;border-radius:14px;border:0;font:700 17px/1.25 Karla,sans-serif;color:#fff;cursor:pointer}.one .bt .cl0{background:transparent;color:var(--cream);border:1px solid var(--line)}
-.play select+select{margin-top:10px}.res .n.tie0{font-size:62px}
+.play select+select{margin-top:10px}
+.big100{background:#ffd23f;color:#16121f;border-radius:24px;padding:22px 20px 24px;margin:28px 0}.big100 b{display:block;font:600 clamp(110px,34vw,190px)/.95 "Fraunces",Georgia,serif;letter-spacing:-.04em;font-variant-numeric:lining-nums}.big100 p{margin:10px 0 18px;font-size:18px}.big100 svg{display:block;width:100%;max-height:560px}.big100 a{display:block;margin-top:20px;background:#16121f;color:#fbefd8;text-align:center;text-decoration:none;font-weight:700;font-size:18px;padding:16px;border-radius:14px}.res .n.tie0{font-size:62px}
 '''
 OLD = re.search(r'/\*art\*/(.*?)/\*/art\*/', T, re.S)[1]
 
@@ -111,25 +112,56 @@ J = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
 # ---------- all of Alabama
 A = [(c, p) for c, L in D.items() for p in L]; N = len(A)
 n20 = sum(gap(p) <= 20 for _, p in A); n100 = sum(gap(p) <= 100 for _, p in A)
+import random
+from shapely.geometry import Point, Polygon
+from shapely.ops import unary_union
+BASE = json.load(open(R + 'tools/storymap_base.json'))
+def shapes(d):
+    o = []
+    for part in d.replace('Z', 'z').split('z'):
+        n = [float(x) for x in re.findall(r'-?\d+\.?\d*', part)]
+        if len(n) >= 6: o.append(Polygon(list(zip(n[::2], n[1::2]))).buffer(0))
+    return unary_union(o)
+GEO = {c['n'].replace('St Clair', 'St. Clair').replace('De Kalb', 'DeKalb'): shapes(c['d']) for c in BASE['counties']}
+assert set(GEO) >= set(D), set(D) - set(GEO)
+CL = [(c, p) for c, p in A if gap(p) <= 100]; random.seed(7); pts = []; x0, y0, x1, y1 = unary_union(list(GEO.values())).bounds
+for c, L in D.items():   # each dot lands inside its county, spread out; it is not the exact address
+    g = GEO[c].buffer(-1.1 * (x1 - x0) / 100) or GEO[c]; mine = []
+    for p in (q for q in L if gap(q) <= 100):
+        best, bd = None, -1
+        for _ in range(40):
+            a, b_, c_, d_ = g.bounds
+            while True:
+                z = Point(random.uniform(a, c_), random.uniform(b_, d_))
+                if g.contains(z): break
+            m = min([z.distance(k) for k in mine] or [9e9])
+            if m > bd: best, bd = z, m
+        mine.append(best); pts.append((round(best.x, 1), round(best.y, 1), p[2] - p[1]))
+col = lambda m: BL if m > 0 else RD if m < 0 else YE
+rr = round((x1 - x0) / 100 * .95, 2)
+def almap(fill, line, dot):
+    return f'<svg viewBox="{x0-1:.0f} {y0-1:.0f} {x1-x0+2:.0f} {y1-y0+2:.0f}" role="img" aria-label="Map of Alabama with {len(pts)} dots, one for each polling place decided by 100 votes or fewer"><g fill="{fill}" stroke="{line}" stroke-width="{rr*.22:.2f}">' + ''.join(f'<path d="{c["d"]}"/>' for c in BASE['counties']) + '</g><g class="dts">' + ''.join(f'<circle cx="{x}" cy="{y}" r="{rr}" fill="{dot(m)}"/>' for x, y, m in pts) + '</g></svg>'
+
 G = lambda c, n: next(p for p in D[c] if p[0].startswith(n))
 top = sorted(((sum(gap(p) <= 20 for p in L), c) for c, L in D.items()), key=lambda x: (-x[0], x[1]))[:5]
 assert (N, n20, n100, sum(gap(p) == 0 for _, p in A)) == (1933, 88, 501, 3)
-make('alabama-closest-polling-places-2026', 'The closest polling places in Alabama (2026): three ties, and how to find yours', 'Three Alabama polling places ended in a tie for governor',
- 'Three Alabama polling places tied in the 2026 governor\'s race and 88 were decided by 20 votes or fewer. Pick your county and see how close yours was.', 'And 88 came down to 20 votes or fewer. Find out how close yours was.', 'share-closest-alabama.jpg', 'Alabama',
-f'''<h1>Three Alabama polling places <span>ended in a tie.</span></h1>
-<p class="lede">At Covin Baptist Church in Fayette County, 67 people voted for Doug Jones and 67 people voted for Tommy Tuberville. It happened in two more places too.</p>
+make('alabama-closest-polling-places-2026', 'The closest polling places in Alabama (2026): three ties, and how to find yours', '1 in 4 Alabama polling places came down to 100 votes or fewer',
+ '501 Alabama polling places came down to 100 votes or fewer in the 2026 governor\'s race, and three tied. Pick your county and see how close yours was.', 'Three of them tied. Find out how close yours was.', 'share-closest-alabama.jpg', 'Alabama',
+f'''<h1>1 in 4 Alabama polling places came down to <span>100 votes or fewer.</span></h1>
+<p class="lede">There were 501 of them in the governor's race, all over the state. Three of them were dead ties.</p>
+<div class="big100"><b>501</b><p>Every dot is a polling place decided by 100 votes or fewer. They're in the right county, but not at the exact address.</p>{almap('#f6c21c', '#ffd23f', lambda m: '#16121f')}<a href="alabama-polling-places-100-votes-or-fewer-2026.html">See what a few people could change</a></div>
+<h2>That's 1 in every 4</h2>
+<p>One dot for each polling place in Alabama. The yellow ones were decided by 20 votes or fewer. The pink ones were decided by 21 to 100.</p>
+<div class="play"><canvas id="cv" style="width:100%;display:block" role="img" aria-label="{N:,} dots: {n20} yellow, {n100-n20} pink, {N-n100:,} dark"></canvas>{key((YE,f'20 votes or fewer, {n20}'),('#e8a3c3',f'21 to 100 votes, {n100-n20}'),(DK,f'More than 100, {N-n100:,}'))}</div>
 <h2>The three ties</h2>
-<p>One dot for each voter. Blue voted for Jones and red voted for Tuberville.</p>
+<p>At Covin Baptist Church, 67 people voted for Doug Jones and 67 voted for Tommy Tuberville. Each dot below is one voter. Blue voted for Jones and red voted for Tuberville.</p>
 <div class="four">{tie(G('Perry','OFS'),'Perry')}{tie(G('Fayette','Covin'),'Fayette')}{tie(G('Pickens','Spring Hill'),'Pickens')}</div>
-<div class="answer"><b class="k">Short answer</b><p>In the 2026 governor's race, <b>three Alabama polling places tied</b>: OFS Fire Station in Perry County, Covin Baptist Church in Fayette County and Spring Hill in Pickens County. Three more were decided by 1 vote, and {n20} came down to 20 votes or fewer.</p></div>
+<div class="answer"><b class="k">Short answer</b><p>In the 2026 governor's race, <b>501 of Alabama's 1,933 polling places</b> came down to 100 votes or fewer, and {n20} came down to 20 or fewer. Three tied: OFS Fire Station in Perry County, Covin Baptist Church in Fayette County and Spring Hill in Pickens County. Three more were decided by 1 vote.</p></div>
 <h2>These came down to one person</h2>
 <p>The bars look the same length because they almost are. The yellow person is the whole difference.</p>
 <div class="four">{card(G('Baldwin','Fairhope First'),'Baldwin')}{card(G('Franklin','Russellville Electric'),'Franklin')}{card(G('Pike','Williams Presbyterian Church #1'),'Pike')}</div>
 <h2>How close was yours?</h2>
 {finder(D, 'All 67 counties. Pick yours, then your polling place.')}
-<h2>Every polling place in Alabama</h2>
-<p>One dot for each. The yellow ones were decided by 20 votes or fewer. The pink ones were decided by 21 to 100. Together that's about 1 in every 4.</p>
-<div class="play"><canvas id="cv" style="width:100%;display:block" role="img" aria-label="{N:,} dots: {n20} yellow, {n100-n20} pink, {N-n100:,} dark"></canvas>{key((YE,f'20 votes or fewer, {n20}'),('#e8a3c3',f'21 to 100 votes, {n100-n20}'),(DK,f'More than 100, {N-n100:,}'))}</div>
 <h2>Where it was closest</h2>
 <p>These five counties had the most places decided by 20 votes or fewer. Each yellow dot is one of them.</p>
 <div class="play"><ul class="cb">{''.join(f'<li><div class="a"><span>{c} County</span><span>{n}</span></div><div class="dt">{"<i></i>"*n}</div></li>' for n, c in top)}</ul></div>
@@ -143,10 +175,89 @@ f'''<h1>Three Alabama polling places <span>ended in a tie.</span></h1>
 {end('Send it to the person you’d ride to vote with.')}
 ''', [('Did any Alabama polling places tie in the 2026 governor\'s race?', 'Yes, three. OFS Fire Station in Perry County tied 76 to 76, Covin Baptist Church in Fayette County tied 67 to 67, and Spring Hill in Pickens County tied 20 to 20.'),
  ('Which Alabama polling places were decided by one vote in 2026?', 'Fairhope First Baptist in Baldwin County, Russellville Electric in Franklin County and one of the two precincts at Williams Presbyterian Church in Pike County. Tommy Tuberville won all three by a single vote.'),
+ ('How many Alabama polling places were decided by 100 votes or fewer?', '501 of 1,933, or about 1 in 4, counting votes cast at polling places on Election Day.'),
  ('What happens when a polling place ties?', 'Nothing special. Votes from every polling place are added together, so a tie at one place just adds the same number to both sides.'),
  ('How many polling places does Alabama have?', f'The state\'s 2026 general election files list {N:,}. A few buildings are listed more than once because they hold more than one precinct.'), EVQ],
 f'var D={J(D)};' + FJS + DJS + f"dots('cv',[[{n20},'{YE}'],[{n100-n20},'#e8a3c3'],[{N-n100},'{DK}']],0);",
 f'Votes are from the {SOS} for all 67 counties, November 3, 2026. They only include votes cast at polling places on Election Day. Counties report absentee and provisional ballots as one total, so those aren\'t in here. Some names were shortened in the state\'s files, so we spelled them out the best we could. Some counties don\'t list registered voters by polling place. Early voting dates are from <a href="https://sos.tn.gov/elections/calendar" target="_blank" rel="noopener">Tennessee</a>, <a href="https://www.wsbtv.com/news/local/georgia-election-2026-early-voting-begins-tuesday-general-election/BFEO2SJGUNG5HDMXDI6WLYOUMM/" target="_blank" rel="noopener">WSB-TV in Atlanta</a> and the {PEN}. Some places close on Sundays.')
+
+# ---------- 100 votes or fewer, statewide (and the homepage band, tools/closest-band.html)
+nT = sum(m < 0 for *_, m in pts); nJ = sum(m > 0 for *_, m in pts); tT = sum(-m for *_, m in pts if m < 0)
+assert (len(pts), nT, nJ, tT) == (501, 344, 154, 18918)
+BINS = [sum(a <= gap(p) <= a + 9 + (a == 0) for _, p in CL) for a in (0, 11, 21, 31, 41, 51, 61, 71, 81, 91)]; assert sum(BINS) == 501
+# name of the seat, winner, party, votes, runner-up, party, votes. From the same files, all counties added up; the Senate seat is the recount.
+RACES = [('Marengo County Commission, District 5', 'Patrick Champion', 'D', 825, 'Michael Thompson', 'R', 812),
+ ('Conecuh County Revenue Commissioner', 'Zebbie Nix', 'D', 2408, 'Danny Reed', 'R', 2393),
+ ('Perry County Commission, District 1', 'Donald Bennett', 'D', 593, 'Write-ins', '', 573),
+ ('Tallapoosa County Commission, District 4', 'Kevin Thweatt', 'D', 1698, 'Rod Siggers', 'R', 1663),
+ ('Choctaw County School Superintendent', 'Jeremy Adams', 'R', 2725, 'T. Nichelle Blakley Johnson', 'D', 2665),
+ ('Alabama Senate, District 10', 'Jesse Battles', 'I', 20402, 'Andrew Jones', 'R', 20333),
+ ('Limestone County Commission, District 3', 'Chris Townsend', 'D', 5409, 'Derrick Gatlin', 'R', 5336),
+ ('Wilcox County School Board, District 1', 'Fran Gaston Cook', 'I', 373, 'Marvin Carter', 'D', 298),
+ ('Pickens County Commission, District 2', 'Jill Noland', 'D', 782, 'Bobby Ingram', 'I', 687)]
+PC = {'D': BL, 'R': RD, 'I': '#b48cf2', '': GR}
+race = lambda r: f'<li><div class="a"><span>{E(r[0])}</span><em>{r[3]-r[6]}</em></div><div class="tk"><i style="width:{r[3]-r[6]}%;background:{PC[r[2]]}"></i></div><small>{E(r[1])} {r[3]:,}, {E(r[4])} {r[6]:,}</small></li>'
+CSS += """
+.alm{margin:20px 0 0}.alm svg{display:block;width:100%;max-height:76vh}
+.hs{display:flex;align-items:flex-end;gap:5px;height:210px;margin:10px 0 0}.hs div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-weight:700;font-size:14px}.hs i{display:block;background:#ffd23f;border-radius:5px 5px 0 0;margin-top:4px}
+.hx{display:flex;gap:5px;margin-top:6px;font-size:12px;color:var(--muted)}.hx span{flex:1;text-align:center}
+.p100{display:grid;grid-template-columns:repeat(20,1fr);gap:7px 3px}.p100 svg{width:100%;fill:#ffd23f}
+.rcs{list-style:none;margin:0;padding:0}.rcs li{padding:14px 0;border-top:1px solid var(--line)}.rcs li:first-child{border:0;padding-top:0}.rcs .a{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:17px;line-height:1.3}.rcs .a em{font:600 26px/1 "Fraunces",Georgia,serif;font-variant-numeric:lining-nums;color:#ffd23f}
+.rcs .tk{height:16px;border-radius:8px;background:rgba(251,239,216,.09);margin:8px 0 6px;overflow:hidden}.rcs .tk i{display:block;height:100%;border-radius:8px}.rcs small{font-size:15px;color:var(--muted)}
+.fl .big6{min-height:0}.fl input{width:100%;height:40px;margin:4px 0 14px;accent-color:#ffd23f}.fl .d5{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;margin-top:4px}.fl .d5 i{aspect-ratio:1;border-radius:50%;transition:background .25s}
+.fl .bt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}.fl .bt button{padding:12px 8px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--cream);font:700 16px/1.2 Karla,sans-serif;cursor:pointer}.fl .bt button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+.fl label{display:block;font-weight:700;font-size:17px;line-height:1.35}
+.gp .vr{display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:18px}.gp .vr:last-child{margin:0}.gp .vr span{font-weight:700;font-size:16px;line-height:1.35}.gp .vr i{display:block;height:30px;border-radius:0 6px 6px 0}
+"""
+TT = '<a href="https://tuscaloosathread.com/perry-county-commissioner-race-decided/" target="_blank" rel="noopener">'
+make('alabama-polling-places-100-votes-or-fewer-2026', '501 Alabama polling places came down to 100 votes or fewer in 2026', '501 Alabama polling places came down to 100 votes or fewer',
+ "About 1 in 4 Alabama polling places came down to 100 votes or fewer in the 2026 governor's race. See the map, find yours, and see the nine real races that were just as close.", 'That\'s about 1 in 4. Find yours, and see the nine races that were just as close.', 'share-100-votes.jpg', 'Alabama',
+f"""<h1>501 Alabama polling places came down to <span>100 votes or fewer.</span></h1>
+<p class="lede">That's about 1 in every 4, in 64 of the state's 67 counties. A hundred votes sounds like a lot until you remember how many people come to a fish fry.</p>
+<div class="play"><h3>All 501 of them</h3><p class="sub">Each dot is a polling place where the governor's race came down to 100 votes or fewer. Doug Jones won the blue ones, Tommy Tuberville won the red ones, and the yellow ones tied. Dots are in the right county, but not at the exact address.</p><div class="alm">{almap('#2a2338', '#4a4160', col)}</div>{key((RD, f'Tuberville, {nT}'), (BL, f'Jones, {nJ}'), (YE, 'Tied, 3'))}</div>
+<div class="answer"><b class="k">Short answer</b><p>In the 2026 governor's race, <b>501 of Alabama's 1,933 polling places</b> were decided by 100 votes or fewer. Of those, 88 came down to 20 votes or fewer, and 3 were ties.</p></div>
+<h2>This is 100 people</h2>
+<p>It's one good Wednesday night at church. It's the home side of the bleachers.</p>
+<div class="play"><div class="p100" role="img" aria-label="100 people">{(P % '')*100}</div></div>
+<h2>How close were they?</h2>
+<p>The first bar is every place decided by 10 votes or fewer. There were 46 of those. The next bar is 11 to 20 votes, and so on up to 100.</p>
+<div class="play"><h3>How many votes decided it</h3><div class="hs" role="img" aria-label="Polling places by margin, in groups of ten votes: {', '.join(map(str, BINS))}">{''.join(f'<div>{n}<i style="height:{n/max(BINS)*165:.0f}px"></i></div>' for n in BINS)}</div><div class="hx">{''.join(f'<span>{t}</span>' for t in ('0-10','20','30','40','50','60','70','80','90','100'))}</div></div>
+<h2>What if a few people changed their minds?</h2>
+<p>When one person switches sides, the gap shrinks by 2. So 51 people can flip a place that was decided by 100. Move the slider and watch how many change color.</p>
+<div class="play fl"><div class="bt" role="group" aria-label="Who people switch to"><button type="button" data-s="1" aria-pressed="true">Switch to Jones</button><button type="button" data-s="-1" aria-pressed="false">Switch to Tuberville</button></div><label for="sw">At each polling place, <span id="sn">0 people switch</span></label><input id="sw" type="range" min="0" max="51" value="0"><p class="big6" id="so" aria-live="polite"></p><div class="d5" id="d5" role="img" aria-label="501 dots, one for each polling place"></div>{key((RD, 'Tuberville'), (BL, 'Jones'), (YE, 'Tied'))}</div>
+<h2>Would that have changed who's governor?</h2>
+<p>Not by itself. A polling place doesn't pick the governor. Every vote goes into one statewide pile, and Tuberville won that pile by 66,042.</p>
+<div class="play gp"><div class="vr"><span>What Tuberville won the state by: 66,042</span><i style="width:100%;background:{RD}"></i></div><div class="vr"><span>What he won his 344 closest places by, all added up: 18,918</span><i style="width:{18918/660.42:.1f}%;background:{YE}"></i></div></div>
+<p>So these 501 places aren't the whole answer. But they're where a few neighbors talking to each other shows up in the numbers. And some races only have a few places like this in them.</p>
+<h2>These nine races really were that close</h2>
+<p>These aren't pieces of a bigger race. Each one is somebody's actual job, decided by 100 votes or fewer in November. The longer the bar, the more votes decided it.</p>
+<div class="play"><h3>Votes that decided the whole race</h3><p class="sub">If a bar went all the way across, that would be 100 votes. The color is the winner's party.</p><ol class="rcs">{''.join(map(race, RACES))}</ol>{key((BL, 'Democrat'), (RD, 'Republican'), ('#b48cf2', 'Independent'))}</div>
+<p>One of those is a seat in the Alabama Senate. More than 40,000 people voted in it, and after a recount, 69 votes decided it. That person votes on your schools, your taxes and whether you ever get early voting.</p>
+<h2>And one was a tie</h2>
+<p>Look at Perry County again. That commission seat had a primary in May. After a recount, it was 398 to 398.</p>
+<div class="play"><div class="tie"><div><b>398</b><span>for Donald Bennett</span><div>{f'<i style="background:{BL}"></i>'*398}</div></div><div><b>398</b><span>for Albert Turner Jr.</span><div>{f'<i style="background:#fbefd8"></i>'*398}</div></div></div></div>
+<p>The county party chair got to break the tie, so {TT}one person's vote picked the winner</a>. If one more person had shown up in May, it wouldn't have come to that.</p>
+<p class="punch">Somebody you know <b>was going to go after work.</b></p>
+<h2>How close was yours?</h2>
+{finder(D, 'All 67 counties. Pick yours, then your polling place.')}
+<h2>You had 12 hours</h2>
+<p>If you wanted to vote in person, you had 12 hours on one Tuesday. People in every state that touches Alabama except Mississippi could vote early.</p>
+{days([('Alabama',99,99,'1 day'),('Tennessee',14,29,'Oct. 14 to 29'),('Georgia',13,30,'Oct. 13 to 30'),('Pensacola, Florida',19,31,'Oct. 19 to 31')])}
+{BILLS}
+{end('Send it to the friend who says one vote doesn’t matter.')}
+""", [("How many Alabama polling places were decided by 100 votes or fewer in 2026?", "501 of 1,933 in the governor's race, counting votes cast at polling places on Election Day. That's about 1 in 4."),
+ ("Would flipping those polling places have changed the governor's race?", "Not by itself. The governor is picked by the statewide total, and Tommy Tuberville won that by 66,042 votes. His margins at the 344 closest places he won add up to 18,918."),
+ ("Which 2026 Alabama races were decided by 100 votes or fewer?", "Nine in the November general election: Alabama Senate District 10, county commission seats in Limestone, Marengo, Perry, Pickens and Tallapoosa counties, Conecuh County revenue commissioner, Choctaw County school superintendent and a Wilcox County school board seat."),
+ ("What was the closest race for the Alabama Legislature in 2026?", "Senate District 10. After a recount, Jesse Battles, an independent, beat Republican Andrew Jones by 69 votes, 20,402 to 20,333."), EVQ],
+f'var D={J(D)};' + FJS + 'var M=' + J(sorted((m for *_, m in pts))) + """,dir=1,b5=$('d5');M.forEach(function(){b5.appendChild(document.createElement('i'))});
+function flip(){var k=+$('sw').value,j=0,t=0,e=0,c=0;M.forEach(function(m,i){var z=m+2*k*dir;if(k&&((m<=0&&z>0&&dir>0)||(m>=0&&z<0&&dir<0)))c++;z>0?j++:z<0?t++:e++;b5.children[i].style.background=z>0?'#2d6eff':z<0?'#e24854':'#ffd23f'});
+$('sn').textContent=k+(k===1?' person switches':' people switch');$('so').innerHTML=k?'<b>'+c+'</b> of the 501 flip to '+(dir>0?'Jones':'Tuberville')+'.':'This is how it really went: Tuberville '+t+', Jones '+j+', tied '+e+'.'}
+$('sw').oninput=flip;document.querySelectorAll('.fl .bt button').forEach(function(b,i,a){b.onclick=function(){dir=+b.dataset.s;a.forEach(function(x){x.setAttribute('aria-pressed',x===b)});flip()}});flip();""",
+f"Polling place votes are from the {SOS} for all 67 counties, November 3, 2026. They only include votes cast at polling places on Election Day, because counties report absentee and provisional ballots as one total. The nine races do include absentee and provisional ballots, added up from the same files, which were posted before results were certified, so county totals could be off by a few. The Senate District 10 numbers are from <a href=\"https://www.alreporter.com/2026/11/26/jesse-battles-senate-district-10-recount\" target=\"_blank\" rel=\"noopener\">the November 25 recount</a>. In the Perry County race, the second number is every write-in vote put together. The tie is from {TT}Tuscaloosa Thread</a>. The switching slider is simple math, not a forecast.")
+BAND = f"""<section class="cl100" aria-labelledby="c100"><div class="wrap"><div class="m">{almap('#f6c21c', '#ffd23f', lambda m: '#16121f')}</div><div class="t"><h2 id="c100">501 Alabama polling places came down to 100 votes or fewer.</h2><p>Every dot is one of them, from November's race for governor. One might be yours.</p><a href="articles/alabama-polling-places-100-votes-or-fewer-2026.html">Find yours</a></div></div></section>"""
+h = open(R + 'index.html').read(); BCSS = ".cl100{background:#ffd23f;color:#16121f;margin-top:44px;padding:44px 0}.cl100 .wrap{display:grid;gap:26px}.cl100 svg{display:block;width:100%;max-height:520px}.cl100 h2{font:600 clamp(36px,10vw,60px)/1.04 \"Fraunces\",Georgia,serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}.cl100 p{font-size:19px;margin:0 0 22px;max-width:34ch}.cl100 a{display:inline-block;background:#16121f;color:#fbefd8;font-weight:700;font-size:19px;text-decoration:none;padding:15px 30px;border-radius:999px}@media(min-width:700px){.cl100 .wrap{grid-template-columns:1fr 1.1fr;align-items:center}}"
+h = re.sub(r'/\*100\*/.*?/\*/100\*/|<!--100-->.*?<!--/100-->\n?', '', h, flags=re.S)
+h = h.replace('</style>', f'/*100*/{BCSS}/*/100*/</style>', 1).replace('</header>', f'</header>\n<!--100-->{BAND}<!--/100-->', 1); open(R + 'index.html', 'w').write(h)
 
 # ---------- Mobile County
 M = D['Mobile']; b = M[0]; assert b[1:] == [1522, 1520, 0, 3068] and sum(who(p) == 'Jones' for p in M) == 39 and len(M) == 78
