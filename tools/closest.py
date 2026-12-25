@@ -15,7 +15,8 @@ SOS = '<a href="https://www.sos.alabama.gov/alabama-votes/voter/election-data" t
 who = lambda p: 'Jones' if p[2] > p[1] else 'Tuberville'
 gap = lambda p: abs(p[1] - p[2])
 key = lambda *a: '<div class="key">' + ''.join(f'<span><i style="background:{c}"></i>{t}</span>' for c, t in a) + '</div>'
-CSS = '''
+CSS = '''.jam{display:block;width:100%;max-width:420px;margin:14px auto 16px;font-family:Karla,sans-serif;overflow:hidden}.jam.wait .car{visibility:hidden}.jam.go .car{animation:jamin 1.1s cubic-bezier(.2,.75,.3,1.12) backwards;animation-delay:calc(var(--n)*.5s)}.jam.go .red{animation:jamred 1.6s ease-in-out infinite}@keyframes jamin{from{transform:translateY(380px)}}@keyframes jamred{50%{opacity:.45}}
+
 .tie{display:grid;grid-template-columns:1fr 1fr;gap:16px}.tie b{display:block;font:600 40px/1 "Fraunces",Georgia,serif;font-variant-numeric:lining-nums;margin-bottom:4px}.tie span{display:block;font-size:15px;margin-bottom:12px}.tie div div{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.tie i{aspect-ratio:1;border-radius:50%}
 .sw{display:flex;gap:1px;height:224px;margin:14px 0 0;position:relative}.sw::after{content:"";position:absolute;left:0;right:0;top:var(--m);height:1px;background:rgba(251,239,216,.4)}
 .sw span{flex:1}.sw span i{display:block;min-height:2px}.sw .me i{background:#ffd23f!important;min-height:14px;box-shadow:0 0 0 1px #ffd23f}
@@ -73,13 +74,27 @@ $('pk').onchange=function(){if(this.value==='')return $('rs').hidden=true;show(L
 $('cp').onclick=function(){var u=location.href.split('#')[0];if(navigator.share)navigator.share({text:line,url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(line+' '+u).then(function(){$('cp').textContent='Copied. Go paste it somewhere.'})};
 if($('co'))$('co').onchange=function(){$('rs').hidden=true;CO=this.value;L=D[CO]||[];var s=$('pk');s.hidden=!CO;s.textContent='';var o=new Option('Pick your polling place','');s.add(o);L.map(function(p,i){return [p[0],i]}).sort(function(a,b){return a[0]<b[0]?-1:1}).forEach(function(x){s.add(new Option(x[0],x[1]))})};
 '''
+JAM = '''(function(){var j=$('jam');if(!j||matchMedia('(prefers-reduced-motion: reduce)').matches||!window.IntersectionObserver){if(j)$('jb').hidden=true;return}j.classList.add('wait');function go(){j.classList.remove('wait','go');void j.getBoundingClientRect();j.classList.add('go')}$('jb').onclick=go;new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();go()}},{threshold:.45}).observe(j)})();
+'''
 # dots(id, [[how many, color], ...], how many big yellow ones on top): fills in when it scrolls into view
 DJS = '''function dots(id,G,big){var cv=$(id),x=cv.getContext('2d'),n=G.reduce(function(a,g){return a+g[0]},0),C=[],w0=0;G.forEach(function(g){for(var i=0;i<g[0];i++)C.push(g[1])});
 function draw(k){var W=cv.clientWidth,q=Math.min(3,devicePixelRatio||1),c=Math.floor(W/Math.sqrt(W*W*1.15/n)),s=W/c,B=big?30:0,H=Math.ceil(n/c)*s+B;if(w0!==W){w0=W;cv.width=Math.round(W*q);cv.height=Math.round(H*q);cv.style.height=H+'px'}
 x.setTransform(q,0,0,q,0,0);x.clearRect(0,0,W,H);C.forEach(function(col,z){x.fillStyle=z>k*n?'#241e31':col;x.beginPath();x.arc((z%c+.5)*s,B+(Math.floor(z/c)+.5)*s,s*.38,0,7);x.fill()});x.fillStyle='#ffd23f';for(var i=0;i<big;i++){x.beginPath();x.arc(11+i*26,11,9,0,7);x.fill()}}
 var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;draw(1);new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconnect();if(rm)return;var t0;requestAnimationFrame(function st(t){t0=t0||t;var k=Math.min(1,(t-t0)/1300);draw(k);if(k<1)requestAnimationFrame(st)})},{threshold:.15}).observe(cv);addEventListener('resize',function(){if(cv.clientWidth!==w0)draw(1)})}
 '''
-BILLS = '''<p>Alabama lawmakers have filed at least seven early voting bills since 2021. A committee sat on every one and never took a vote. There's a new committee now, and <a href="../guides/want-early-voting-do-this.html">you can email the person who runs it</a>. It takes a couple of minutes and it's already written.</p>'''
+def jam():
+    # the seven House bills that stopped in the elections committee, as cars at a red light (years from guides/early-voting-in-alabama.html)
+    cars = ''.join(f'<g class="car" style="--n:{i}"><rect x="{34 if i%2==0 else 108}" y="{178+i//2*42}" width="62" height="32" rx="9" fill="#ffd23f"/><rect x="{(34 if i%2==0 else 108)+8}" y="{181+i//2*42}" width="46" height="5" rx="2.5" fill="#16121f" opacity=".35"/><text x="{(34 if i%2==0 else 108)+31}" y="{204+i//2*42}" text-anchor="middle" font-size="16" font-weight="700" fill="#16121f">{y}</text></g>'
+                   for i, y in enumerate((2021, 2022, 2023, 2024, 2025, 2025, 2026)))
+    stops = ''.join(f'<path d="M186 {y}h12" stroke="#6b5f83" stroke-width="2"/><text x="206" y="{y+5}" font-size="15" fill="#b9aecb">{t}</text>' for y, t in ((24, 'Governor signs'), (64, 'Senate votes'), (104, 'House votes')))
+    return ('<div class="play"><h3>Seven bills, one red light</h3><p class="sub">Each car is a bill to let you vote early, with the year it was filed.</p>'
+            '<svg class="jam" id="jam" viewBox="0 0 320 352" role="img" aria-label="Seven cars marked 2021, 2022, 2023, 2024, 2025, 2025 and 2026 stopped at a red light marked Committee. The road past it, to the House, the Senate and the governor, is empty.">'
+            '<rect x="20" y="0" width="164" height="352" rx="12" fill="#0f0c16"/><path class="ln" d="M102 8V146M102 176V350" stroke="#6b5f83" stroke-width="3" stroke-dasharray="12 12"/>' + stops
+            + '<rect x="24" y="162" width="156" height="5" rx="2" fill="#fbefd8"/><rect x="188" y="124" width="26" height="62" rx="9" fill="#0f0c16" stroke="#6b5f83" stroke-width="1.5"/><circle class="red" cx="201" cy="137" r="7.5" fill="#ff4d57"/><circle cx="201" cy="155" r="7.5" fill="#3a3148"/><circle cx="201" cy="173" r="7.5" fill="#3a3148"/>'
+            '<text x="222" y="160" font-size="17" font-weight="700" fill="#fbefd8">Committee</text>' + cars
+            + '<text x="200" y="272" font-size="64" font-weight="600" fill="#ffd23f" font-family="Fraunces,Georgia,serif" style="font-variant-numeric:lining-nums">0</text><text x="200" y="298" font-size="15" fill="#fbefd8">ever got a vote</text></svg>'
+            '<button class="btn" type="button" id="jb">Watch it again</button></div>')
+BILLS = jam() + '''<p>A new committee runs the light now, and <a href="../guides/want-early-voting-do-this.html">you can email the person in charge of it</a>. It takes a couple of minutes and it's already written.</p>'''
 EVQ = [q for q in json.loads(re.findall(r'<script type="application/ld\+json">(.*?)</script>', T, re.S)[1])['mainEntity'] if 'early voting' in q['name']][0]
 EVQ = (EVQ['name'], EVQ['acceptedAnswer']['text'])
 PEN = '<a href="https://escambiavotes.gov/early-voting-locations" target="_blank" rel="noopener">Escambia County, Florida, Supervisor of Elections</a>'
@@ -178,7 +193,7 @@ f'''<h1>1 in 4 Alabama polling places came down to <span>100 votes or fewer.</sp
  ('How many Alabama polling places were decided by 100 votes or fewer?', '501 of 1,933, or about 1 in 4, counting votes cast at polling places on Election Day.'),
  ('What happens when a polling place ties?', 'Nothing special. Votes from every polling place are added together, so a tie at one place just adds the same number to both sides.'),
  ('How many polling places does Alabama have?', f'The state\'s 2026 general election files list {N:,}. A few buildings are listed more than once because they hold more than one precinct.'), EVQ],
-f'var D={J(D)};' + FJS + DJS + f"dots('cv',[[{n20},'{YE}'],[{n100-n20},'#e8a3c3'],[{N-n100},'{DK}']],0);",
+f'var D={J(D)};' + FJS + JAM + DJS + f"dots('cv',[[{n20},'{YE}'],[{n100-n20},'#e8a3c3'],[{N-n100},'{DK}']],0);",
 f'Votes are from the {SOS} for all 67 counties, November 3, 2026. They only include votes cast at polling places on Election Day. Counties report absentee and provisional ballots as one total, so those aren\'t in here. Some names were shortened in the state\'s files, so we spelled them out the best we could. Some counties don\'t list registered voters by polling place. Early voting dates are from <a href="https://sos.tn.gov/elections/calendar" target="_blank" rel="noopener">Tennessee</a>, <a href="https://www.wsbtv.com/news/local/georgia-election-2026-early-voting-begins-tuesday-general-election/BFEO2SJGUNG5HDMXDI6WLYOUMM/" target="_blank" rel="noopener">WSB-TV in Atlanta</a> and the {PEN}. Some places close on Sundays.')
 
 # ---------- 100 votes or fewer, statewide (and the homepage band, tools/closest-band.html)
@@ -246,7 +261,7 @@ f"""<h1>501 Alabama polling places came down to <span>100 votes or fewer.</span>
  ("Would flipping those polling places have changed the governor's race?", "Not by itself. The governor is picked by the statewide total, and Tommy Tuberville won that by 66,042 votes. His margins at the 344 closest places he won add up to 18,918."),
  ("Which 2026 Alabama races were decided by 100 votes or fewer?", "Nine in the November general election: Alabama Senate District 10, county commission seats in Limestone, Marengo, Perry, Pickens and Tallapoosa counties, Conecuh County revenue commissioner, Choctaw County school superintendent and a Wilcox County school board seat."),
  ("What was the closest race for the Alabama Legislature in 2026?", "Senate District 10. After a recount, Jesse Battles, an independent, beat Republican Andrew Jones by 69 votes, 20,402 to 20,333."), EVQ],
-f'var D={J(D)};' + FJS + 'var M=' + J(sorted((m for *_, m in pts))) + """,dir=1,b5=$('d5');M.forEach(function(){b5.appendChild(document.createElement('i'))});
+f'var D={J(D)};' + FJS + JAM + 'var M=' + J(sorted((m for *_, m in pts))) + """,dir=1,b5=$('d5');M.forEach(function(){b5.appendChild(document.createElement('i'))});
 function flip(){var k=+$('sw').value,j=0,t=0,e=0,c=0;M.forEach(function(m,i){var z=m+2*k*dir;if(k&&((m<=0&&z>0&&dir>0)||(m>=0&&z<0&&dir<0)))c++;z>0?j++:z<0?t++:e++;b5.children[i].style.background=z>0?'#2d6eff':z<0?'#e24854':'#ffd23f'});
 $('sn').textContent=k+(k===1?' person switches':' people switch');$('so').innerHTML=k?'<b>'+c+'</b> of the 501 flip to '+(dir>0?'Jones':'Tuberville')+'.':'This is how it really went: Tuberville '+t+', Jones '+j+', tied '+e+'.'}
 $('sw').oninput=flip;document.querySelectorAll('.fl .bt button').forEach(function(b,i,a){b.onclick=function(){dir=+b.dataset.s;a.forEach(function(x){x.setAttribute('aria-pressed',x===b)});flip()}});flip();""",
@@ -291,7 +306,7 @@ f'''<h1>Baker High School came down to <span>two votes.</span></h1>
  ('How many Mobile County polling places did Doug Jones win?', '39 of 78, counting votes cast at the polling places on Election Day. Tommy Tuberville won the other 39.'),
  ('Who won Mobile County in the 2026 governor\'s race?', 'Doug Jones, 69,994 votes to 57,879 for Tommy Tuberville, including absentee ballots.'), EVQ,
  ('Are absentee votes counted by polling place?', 'No. Mobile County reports absentee and provisional ballots as countywide totals, so polling place margins only include votes cast there on Election Day.')],
-f'var D={J(M)};' + FJS + DJS + f"dots('cv',[[1520,'{BL}'],[1520,'{RD}'],[{3068-3042},'{GR}']],2);",
+f'var D={J(M)};' + FJS + JAM + DJS + f"dots('cv',[[1520,'{BL}'],[1520,'{RD}'],[{3068-3042},'{GR}']],2);",
 f'Polling place votes are from the {SOS} for Mobile County, November 3, 2026. They only include votes cast at polling places on Election Day. The state\'s file doesn\'t list registered voters by polling place for Mobile County. Pensacola\'s early voting dates are from the {PEN}.')
 
 # ---------- Baldwin County
@@ -336,5 +351,5 @@ f'''<h1>Fairhope First Baptist came down to <span>one vote.</span></h1>
  ('Which Baldwin County polling places did Doug Jones win?', 'Two of 63: Douglasville Boykin, by 271 votes, and Tensaw VFD, by 36, counting votes cast at the polling places on Election Day.'),
  ('Who won Baldwin County in the 2026 governor\'s race?', 'Tommy Tuberville, 59,534 votes to 26,199 for Doug Jones, including absentee ballots.'), EVQ,
  ('Are absentee votes counted by polling place?', 'No. Baldwin County reports absentee and provisional ballots as countywide totals, so polling place margins only include votes cast there on Election Day.')],
-f'var D={J(B)};' + FJS + DJS + f"dots('cv',[[984,'{BL}'],[984,'{RD}'],[{1988-1969},'{GR}'],[2148,'{DK}']],1);" + '''document.querySelectorAll('.one button').forEach(function(b){b.onclick=function(){var v=b.dataset.v,j=984+(v==='j'),t=985+(v==='t');$('nj').textContent=j;$('nt').textContent=t;$('bj').style.width=j/987*100+'%';$('bt').style.width=t/987*100+'%';$('w').textContent=v==='j'?'Now it\\u2019s a tie. You did that.':v==='t'?'Tuberville wins by 2. You doubled it.':'Tuberville wins by 1. Same as it happened.'}});''',
+f'var D={J(B)};' + FJS + JAM + DJS + f"dots('cv',[[984,'{BL}'],[984,'{RD}'],[{1988-1969},'{GR}'],[2148,'{DK}']],1);" + '''document.querySelectorAll('.one button').forEach(function(b){b.onclick=function(){var v=b.dataset.v,j=984+(v==='j'),t=985+(v==='t');$('nj').textContent=j;$('nt').textContent=t;$('bj').style.width=j/987*100+'%';$('bt').style.width=t/987*100+'%';$('w').textContent=v==='j'?'Now it\\u2019s a tie. You did that.':v==='t'?'Tuberville wins by 2. You doubled it.':'Tuberville wins by 1. Same as it happened.'}});''',
 f'Polling place votes, registered voters and ballots cast are from the {SOS} for Baldwin County, November 3, 2026. "Didn\'t vote there" is registered voters minus ballots cast at that polling place. Pensacola\'s early voting dates are from the {PEN}. The early voting estimate applies the average from {KY} to Fairhope First Baptist\'s registered voters; it\'s a rough illustration, not a forecast.')
