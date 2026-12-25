@@ -216,7 +216,9 @@ f"""<h1>501 Alabama polling places came down to <span>100 votes or fewer.</span>
 <p class="lede">That's about 1 in every 4, in 64 of the state's 67 counties.</p>
 <div class="play"><h3>All 501 of them</h3><p class="sub">Each dot is a polling place where the governor's race came down to 100 votes or fewer. Doug Jones won the blue ones, Tommy Tuberville won the red ones, and the yellow ones tied. Dots are in the right county, but not at the exact address.</p><div class="alm">{almap('#2a2338', '#4a4160', col)}</div>{key((RD, f'Tuberville, {nT}'), (BL, f'Jones, {nJ}'), (YE, 'Tied, 3'))}</div>
 <div class="answer"><b class="k">Short answer</b><p>In the 2026 governor's race, <b>501 of Alabama's 1,933 polling places</b> were decided by 100 votes or fewer. Of those, 88 came down to 20 votes or fewer, and 3 were ties.</p></div>
-<h2>How close were they?</h2>
+<h2>Is yours one of them?</h2>
+{finder(D, 'All 67 counties. Pick yours, then your polling place.')}
+<h2>How close were the rest?</h2>
 <p>The first bar is every place decided by 10 votes or fewer. There were 46 of those. The next bar is 11 to 20 votes, and so on up to 100.</p>
 <div class="play"><h3>How many votes decided it</h3><div class="hs" role="img" aria-label="Polling places by margin, in groups of ten votes: {', '.join(map(str, BINS))}">{''.join(f'<div>{n}<i style="height:{n/max(BINS)*165:.0f}px"></i></div>' for n in BINS)}</div><div class="hx">{''.join(f'<span>{t}</span>' for t in ('0-10','20','30','40','50','60','70','80','90','100'))}</div></div>
 <h2>What if a few people changed their minds?</h2>
@@ -235,8 +237,6 @@ f"""<h1>501 Alabama polling places came down to <span>100 votes or fewer.</span>
 <div class="play"><div class="tie"><div><b>398</b><span>for Donald Bennett</span><div>{f'<i style="background:{BL}"></i>'*398}</div></div><div><b>398</b><span>for Albert Turner Jr.</span><div>{f'<i style="background:#fbefd8"></i>'*398}</div></div></div></div>
 <p>The county party chair got to break the tie, so {TT}one person's vote picked the winner</a>. If one more person had shown up in May, it wouldn't have come to that.</p>
 <p class="punch">Somebody you know <b>was going to go after work.</b></p>
-<h2>How close was yours?</h2>
-{finder(D, 'All 67 counties. Pick yours, then your polling place.')}
 <h2>You had 12 hours</h2>
 <p>If you wanted to vote in person, you had 12 hours on one Tuesday. People in every state that touches Alabama except Mississippi could vote early.</p>
 {days([('Alabama',99,99,'1 day'),('Tennessee',14,29,'Oct. 14 to 29'),('Georgia',13,30,'Oct. 13 to 30'),('Pensacola, Florida',19,31,'Oct. 19 to 31')])}
