@@ -850,5 +850,24 @@
    35.25,
    27.0
   ]
+ },
+ {
+  "path": "articles/madison-county-closest-polling-places-2026.html",
+  "kind": "area",
+  "label": "Closest polling places",
+  "title": "Four Madison County polling places came down to 18 votes or fewer",
+  "blurb": "One was decided by 6. Find yours.",
+  "img": "share-closest-polls.jpg",
+  "area": [
+   "Madison"
+  ],
+  "near": [
+   -86.5,
+   34.85
+  ],
+  "pin": [
+   31.96,
+   2.34
+  ]
  }
 ]
