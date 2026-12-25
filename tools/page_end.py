@@ -38,7 +38,7 @@ s=blogrows.apply(s,cur,root)   # blog page rows, newest first (tools/blogrows.py
 blk=more.block(cur,root)   # the full story map lives on the Explore hub
 if landing: blk='<!--storymap--><div class="wrap narrow">'+blk.replace('<!--storymap-->','',1).replace('<!--/storymap-->','',1)+'</div><!--/storymap-->\n'
 if 'data-hub="1"' not in s and 'name="mm:ending" content="review"' not in s and 'name="mm:ending" content="reader"' not in s and 'name="mm:feed" content="none"' not in s:   # section pages (tools/sections.py) list everything already; review pages (tools/reviewend.py) skip the strip
-    i=s.index('<section class="join"'); s=s[:i]+blk+s[i:]
+    i=s.index('<!--feedspot-->') if landing else s.index('<section class="join"'); s=s[:i]+blk+s[i:]   # the home page has its sign-up higher up, so its feed has its own spot
 # 4. menu + FAQ styles
 s=re.sub(r'\n?/\*chrome\*/.*?/\*/chrome\*/','',s,flags=re.S)
 s=s.replace('</style>',chrome.CSS+'</style>',1)
@@ -50,7 +50,7 @@ s=open(p).read()
 s=re.sub(r'/\*bks\*/.*?/\*/bks\*/\n?','',s,flags=re.S); s=s.replace('</style>',bookstrip.CSS+'</style>',1)
 s=re.sub(r'<!--bks-->.*?<!--/bks-->','',s,flags=re.S)
 j=s.index('<section class="join"'); k=s.index('<form class="signup"',j)
-s=s[:k]+bookstrip.block(root)+'\n'+s[k:]
+s=s[:k]+bookstrip.block(root,landing)+'\n'+s[k:]
 open(p,'w').write(s)
 # 5. party colors on candidate names in body copy
 s=open(p).read()

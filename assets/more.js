@@ -181,6 +181,10 @@ function feed(box) {
     return '<button type="button" class="mm-ring' + (s ? ' seen' : '') + '" data-k="' + k + '" style="--c:' + (k === 'monster' ? '#ff3347' : SEC[k].c) + '"><span>' + art(k) + '</span>' + esc(SEC[k].n) + '</button>';
   }).join('');
   var list = sortFor(cur, book), out = box.querySelector('.mm-feed'), btn = box.querySelector('.mm-btn'), turn = 0;
+  if (cur === 'index.html') { /* the home page's first stories are picked by hand (HOME in tools/more.py) */
+    var top = [].map.call(out.querySelectorAll('.mm-r'), function (a) { return BY[a.getAttribute('href')]; }).filter(Boolean);
+    list = top.concat(list.filter(function (p) { return top.indexOf(p) < 0; }));
+  }
   /* one question from each section in turn, never about the page you just read */
   var asks = []; for (var r = 0; r < 9; r++) ks.forEach(function (k) {
     var q = MM.slides[k].filter(function (x) { return x.k !== 'big' && x.p !== cur; })[r]; if (q) asks.push([q, k]);

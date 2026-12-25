@@ -207,6 +207,13 @@ def row(x, root):
     return (f'<a class="mm-r" href="{root}{x["p"]}"><img src="{root}{thumb(x["i"])}" alt="" loading="lazy" width="720" height="378">'
             f'<span><b>{html.escape(x["t"])}</b><small>{html.escape(x["b"])}</small></span></a>')
 
+# The home page's 'Keep going' feed starts with these eight, in this order: two on voting, two on reality TV,
+# two on Alabama, two on books. more.js keeps this order for the home page.
+HOME = ['articles/alabama-voter-report-2026.html', 'articles/which-reality-contestant-are-you.html',
+        'articles/alabama-places-you-have-been-to.html', 'articles/space-books-for-people-who-dont-read-sci-fi.html',
+        'guides/early-voting-in-alabama.html', 'articles/closest-reality-tv-votes.html',
+        'articles/school-books-you-really-read.html', 'articles/huntsville-space-quiz.html']
+
 _P = None
 def all_pages():
     global _P
@@ -219,6 +226,7 @@ def block(cur, root, book=False):
     k = main(cur); by = {x['p']: x for x in P}
     first = [by[x['path']] for x in S.nearby(cur, 9) if x['path'] in by] if not book else []
     first = (first + [x for x in P if x['c'][0] == k and x not in first] + [x for x in P if x['c'][0] != k])[:8]
+    if cur == 'index.html': first = [by[p] for p in HOME]
     return (f'<!--storymap--><section class="mm-more" aria-labelledby="mm-h" data-cur="{cur}" data-book="{int(book)}"><h2 id="mm-h">Keep going</h2>'
             f'<div class="mm-rings"></div><div class="mm-feed">{"".join(row(x, root) for x in first)}</div>'
             f'<a class="mm-btn" href="{root}articles/">See everything</a></section><!--/storymap-->\n')
