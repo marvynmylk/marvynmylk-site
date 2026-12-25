@@ -9,7 +9,7 @@ def ok(r):
     return r.stdout.strip()
 print(ok(run('tools/more.py'))); ok(run('tools/sections.py'))
 skip = {u + 'index.html' for _, _, u, *_ in more.SECTIONS if u != 'explore/'}
-pages = [f for f in (os.path.relpath(os.path.join(d, x), R) for d, _, fs in os.walk(R) if not any(b in d for b in ('/.git', '/tools', '/node_modules')) for x in fs if x.endswith('.html')) if f not in skip]
+pages = [f for f in (os.path.relpath(os.path.join(d, x), R) for d, _, fs in os.walk(R) if not any(b in d for b in ('/.git', '/tools', '/node_modules', '/friends')) for x in fs if x.endswith('.html')) if f not in skip]
 done = [(f, run('tools/page_end.py', f)) for f in pages]   # one at a time: every page is built by reading the others
 bad = [(f, r.stderr[-400:]) for f, r in done if r.returncode]
 print(len(done) - len(bad), 'pages rebuilt'); [print('FAILED', *b) for b in bad]

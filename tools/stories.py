@@ -17,7 +17,7 @@ def _group(path, p):
 def _load():
     out = []
     for d, _, fs in os.walk(R):
-        if any(x in d for x in ('/.git', '/tools', '/node_modules')): continue
+        if any(x in d for x in ('/.git', '/tools', '/node_modules', '/friends')): continue
         for f in fs:
             if not f.endswith('.html'): continue
             path = os.path.relpath(os.path.join(d, f), R)
