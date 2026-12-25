@@ -11,7 +11,7 @@ SHELVES = {
         ('Close races', ['play/how-close-alabama-2026.html', 'districts/alabama-senate-district-7.html', 'districts/alabama-house-district-8.html', 'districts/alabama-house-district-21.html', 'districts/alabama-house-district-25.html', 'districts/alabama-house-district-10.html', A+'alabama-5th-congressional-district-2026.html']),
         ('The people who ran', ['people/%s.html' % n for n in ('doug-jones', 'tommy-tuberville', 'jared-sluss', 'marilyn-lands', 'allison-montgomery', 'andrew-sneed', 'dale-strong', 'forrest-satterfield', 'janine-jordan', 'rex-reynolds', 'patrick-johnson', 'phillip-rigsby', 'sam-givhan', 'aaron-thomas')]),
         ('Tennessee', [A+'tennessee-governor-2026-blackburn-green.html', 'districts/tennessee-senate-district-31.html', 'people/jerri-green.html', 'people/marsha-blackburn.html']),
-        ('Change how we vote', ['guides/early-voting-in-alabama.html']),
+        ('Change how we vote', ['guides/want-early-voting-do-this.html', 'guides/early-voting-in-alabama.html']),
         ('More numbers', None)],
     'know': [
         ('Voting, and running', ['guides/how-to-vote-in-alabama.html', 'guides/early-voting-in-alabama.html', 'guides/alabama-election-dates-2027-2028.html', A+'who-represents-your-alabama-county.html', A+'how-to-run-for-office-in-alabama.html']),

@@ -837,5 +837,18 @@
    17.0,
    12.0
   ]
+ },
+ {
+  "path": "guides/want-early-voting-do-this.html",
+  "kind": "point",
+  "title": "Want early voting? Do this.",
+  "blurb": "An email, a call and a share. And proof it works.",
+  "img": "share-do-this.jpg",
+  "free": true,
+  "label": "Do this",
+  "pin": [
+   35.25,
+   27.0
+  ]
  }
 ]

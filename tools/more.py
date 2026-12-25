@@ -26,6 +26,7 @@ LANDING = {'index.html', 'explore/index.html', 'about/index.html', 'articles/ind
 # Pages whose section can't be told from their folder. First one is the page's main section.
 PICK = {
     'guides/early-voting-in-alabama.html': ['elections', 'know'],
+    'guides/want-early-voting-do-this.html': ['elections', 'know'],
     'articles/how-to-run-for-office-in-alabama.html': ['know'],
     'articles/who-represents-your-alabama-county.html': ['know', 'town'],
     'articles/universal-healthcare-small-business.html': ['know'],
@@ -89,6 +90,7 @@ def main(path):
     return cats(path, path.startswith(BOOKISH) or 'name="mm:ending" content="book"' in _head(path))[0]
 
 BLURB = {   # one-liners for pages whose description runs long
+    'guides/want-early-voting-do-this.html': 'An email, a call and a share. And proof it works.',
     'guides/early-voting-in-alabama.html': 'Seven bills, no votes. Here’s how to change it.',
     'articles/books-like-the-hunger-games-for-adults.html': 'For people who read it in school and still miss it.',
     'articles/space-books-for-people-who-dont-read-sci-fi.html': 'Sorted by what you already like.',
