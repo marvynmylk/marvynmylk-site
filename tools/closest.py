@@ -245,7 +245,7 @@ f"""<h1>501 Alabama polling places came down to <span>100 votes or fewer.</span>
 <p>The first bar is every place decided by 10 votes or fewer. There were 46 of those. The next bar is 11 to 20 votes, and so on up to 100.</p>
 <div class="play"><h3>How many votes decided it</h3><div class="hs" role="img" aria-label="Polling places by margin, in groups of ten votes: {', '.join(map(str, BINS))}">{''.join(f'<div>{n}<i style="height:{n/max(BINS)*165:.0f}px"></i></div>' for n in BINS)}</div><div class="hx">{''.join(f'<span>{t}</span>' for t in ('0-10','20','30','40','50','60','70','80','90','100'))}</div></div>
 <h2>Did these places pick the governor?</h2>
-<p>Not by itself. A polling place doesn't pick the governor. Every vote goes into one statewide pile, and Tuberville won that pile by 66,042.</p>
+<p>Not by themselves. A polling place doesn't pick the governor. Every vote goes into one statewide pile, and Tuberville won that pile by 66,042.</p>
 <div class="play gp"><div class="vr"><span>What Tuberville won the state by: 66,042</span><i style="width:100%;background:{RD}"></i></div><div class="vr"><span>What he won his 344 closest places by, all added up: 18,918</span><i style="width:{18918/660.42:.1f}%;background:{YE}"></i></div></div>
 <p>So these 501 places aren't the whole answer. But they're where a few neighbors talking to each other shows up in the numbers. And some races only have a few places like this in them.</p>
 <h2>These nine races really were that close</h2>
@@ -263,7 +263,7 @@ f"""<h1>501 Alabama polling places came down to <span>100 votes or fewer.</span>
 {BILLS}
 {end('Send it to the friend who says one vote doesn’t matter.')}
 """, [("How many Alabama polling places were decided by 100 votes or fewer in 2026?", "501 of 1,933 in the governor's race, counting votes cast at polling places on Election Day. That's about 1 in 4."),
- ("Did those close polling places decide the governor's race?", "Not by itself. The governor is picked by the statewide total, and Tommy Tuberville won that by 66,042 votes. His margins at the 344 closest places he won add up to 18,918."),
+ ("Did those close polling places decide the governor's race?", "Not by themselves. The governor is picked by the statewide total, and Tommy Tuberville won that by 66,042 votes. His margins at the 344 closest places he won add up to 18,918."),
  ("Which 2026 Alabama races were decided by 100 votes or fewer?", "Nine in the November general election: Alabama Senate District 10, county commission seats in Limestone, Marengo, Perry, Pickens and Tallapoosa counties, Conecuh County revenue commissioner, Choctaw County school superintendent and a Wilcox County school board seat."),
  ("What was the closest race for the Alabama Legislature in 2026?", "Senate District 10. After a recount, Jesse Battles, an independent, beat Republican Andrew Jones by 69 votes, 20,402 to 20,333."), EVQ],
 f'var D={J(D)};' + FJS + JAM,
