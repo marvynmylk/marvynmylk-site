@@ -210,27 +210,10 @@ CSS += """
 .gp .vr{display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:18px}.gp .vr:last-child{margin:0}.gp .vr span{font-weight:700;font-size:16px;line-height:1.35}.gp .vr i{display:block;height:30px;border-radius:0 6px 6px 0}
 """
 TT = '<a href="https://tuscaloosathread.com/perry-county-commissioner-race-decided/" target="_blank" rel="noopener">'
-def hundred():
-    """Small strip under the headline: the same 100 people as buses, classrooms and wedding tables."""
-    import math
-    d = lambda x, y, q: f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{q}"/>'
-    bus = ''.join(f'<rect class="o" x="4" y="{y}" width="92" height="36" rx="6"/><circle class="w" cx="22" cy="{y+37}" r="5"/><circle class="w" cx="78" cy="{y+37}" r="5"/>'
-                  + ''.join(d(10 + c*8.9, y + 6 + w*6, 2.2) for w in range(5) for c in range(10)) for y in (3, 52))
-    room = ''.join(f'<rect class="o" x="{x}" y="{y}" width="43" height="43" rx="4"/>'
-                   + ''.join(d(x + 6.5 + c*7.5, y + 6.5 + w*7.5, 2.4) for w in range(5) for c in range(5)) for x in (4, 53) for y in (3, 52))
-    spots = [(x, y) for y, xs in ((15, (18, 50, 82)), (39, (34, 66)), (63, (18, 50, 82)), (87, (34, 66))) for x in xs]
-    table = ''.join(f'<circle class="o" cx="{x}" cy="{y}" r="6"/>'
-                    + ''.join(d(x + 10*math.cos(t*math.pi/5), y + 10*math.sin(t*math.pi/5), 2.2) for t in range(10)) for x, y in spots)
-    one = lambda art, t: f'<div><svg viewBox="0 0 100 100" aria-hidden="true">{art}</svg><b>{t}</b></div>'
-    return ('<div class="hund"><p>100 votes sounds like a lot, but that\'s:</p><div>' + one(bus, '2 school buses') + one(room, '4 classrooms')
-            + one(table, '10 tables at a wedding') + '</div><p class="sub">Each dot is one person. There are 100 in each picture.</p></div>')
-CSS += ".hund{margin:22px 0 28px}.hund>p{margin:0 0 12px;font-weight:700;font-size:19px}.hund>div{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.hund>div>div{text-align:center}.hund svg{display:block;width:100%;max-width:150px;margin:0 auto 8px;fill:#ffd23f}.hund .o{fill:none;stroke:#7d7194;stroke-width:1.4}.hund .w{fill:#7d7194}.hund b{display:block;font-size:15px;line-height:1.25}.hund>p.sub{margin:10px 0 0;font-weight:400;font-size:14px;opacity:.75}\n"
-
 make('alabama-polling-places-100-votes-or-fewer-2026', '501 Alabama polling places came down to 100 votes or fewer in 2026', '501 Alabama polling places came down to 100 votes or fewer',
  "About 1 in 4 Alabama polling places came down to 100 votes or fewer in the 2026 governor's race. See the map, find yours, and see the nine real races that were just as close.", 'That\'s about 1 in 4. Find yours, and see the nine races that were just as close.', 'share-100-votes.jpg', 'Alabama',
 f"""<h1>501 Alabama polling places came down to <span>100 votes or fewer.</span></h1>
 <p class="lede">That's about 1 in every 4, in 64 of the state's 67 counties.</p>
-{hundred()}
 <div class="play"><h3>All 501 of them</h3><p class="sub">Each dot is a polling place where the governor's race came down to 100 votes or fewer. Doug Jones won the blue ones, Tommy Tuberville won the red ones, and the yellow ones tied. Dots are in the right county, but not at the exact address.</p><div class="alm">{almap('#2a2338', '#4a4160', col)}</div>{key((RD, f'Tuberville, {nT}'), (BL, f'Jones, {nJ}'), (YE, 'Tied, 3'))}</div>
 <div class="answer"><b class="k">Short answer</b><p>In the 2026 governor's race, <b>501 of Alabama's 1,933 polling places</b> were decided by 100 votes or fewer. Of those, 88 came down to 20 votes or fewer, and 3 were ties.</p></div>
 <h2>How close were they?</h2>
