@@ -15,7 +15,7 @@ SOS = '<a href="https://www.sos.alabama.gov/alabama-votes/voter/election-data" t
 who = lambda p: 'Jones' if p[2] > p[1] else 'Tuberville'
 gap = lambda p: abs(p[1] - p[2])
 key = lambda *a: '<div class="key">' + ''.join(f'<span><i style="background:{c}"></i>{t}</span>' for c, t in a) + '</div>'
-CSS = '''.jam{display:block;width:100%;max-width:420px;margin:14px auto 16px;font-family:Karla,sans-serif;overflow:hidden}.jam.wait .car{visibility:hidden}.jam.go .car{animation:jamin 1.1s cubic-bezier(.2,.75,.3,1.12) backwards;animation-delay:calc(var(--n)*.5s)}.jam.go .red{animation:jamred 1.6s ease-in-out infinite}@keyframes jamin{from{transform:translateY(380px)}}@keyframes jamred{50%{opacity:.45}}
+CSS = '''.jam{display:block;width:100%;max-width:420px;margin:14px auto 16px;font-family:Karla,sans-serif;overflow:hidden}.jam.wait .car{visibility:hidden}.jam.go .car{animation:jamin 1.1s cubic-bezier(.2,.75,.3,1.12) backwards;animation-delay:calc(var(--n)*.5s)}.jam.go .red{animation:jamred 1.6s ease-in-out infinite}.ask{background:#ffd23f;color:#16121f;border-radius:24px;padding:24px 20px;margin:20px 0}.ask h3{font:600 clamp(30px,8.6vw,44px)/1.08 Fraunces,Georgia,serif;margin:0 0 10px;color:#16121f}.ask p{margin:0 0 18px;font-size:18px}.ask svg{display:block;width:100%;max-width:440px;margin:0 auto;font-family:Karla,sans-serif;overflow:hidden}.ask a{display:block;margin-top:20px;background:#16121f;color:#fbefd8;text-align:center;text-decoration:none;font-weight:700;font-size:20px;padding:18px;border-radius:14px}.ask .wait .let{transform:translateY(150px)}.ask .wait .w{opacity:0}.ask .go .let{animation:letup 1s cubic-bezier(.2,.8,.3,1) backwards}.ask .go .w{animation:letin .45s ease backwards;animation-delay:calc(.8s + var(--n)*.4s)}@keyframes letup{from{transform:translateY(150px)}}@keyframes letin{from{opacity:0}}@keyframes jamin{from{transform:translateY(380px)}}@keyframes jamred{50%{opacity:.45}}
 
 .tie{display:grid;grid-template-columns:1fr 1fr;gap:16px}.tie b{display:block;font:600 40px/1 "Fraunces",Georgia,serif;font-variant-numeric:lining-nums;margin-bottom:4px}.tie span{display:block;font-size:15px;margin-bottom:12px}.tie div div{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.tie i{aspect-ratio:1;border-radius:50%}
 .sw{display:flex;gap:1px;height:224px;margin:14px 0 0;position:relative}.sw::after{content:"";position:absolute;left:0;right:0;top:var(--m);height:1px;background:rgba(251,239,216,.4)}
@@ -74,7 +74,7 @@ $('pk').onchange=function(){if(this.value==='')return $('rs').hidden=true;show(L
 $('cp').onclick=function(){var u=location.href.split('#')[0];if(navigator.share)navigator.share({text:line,url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(line+' '+u).then(function(){$('cp').textContent='Copied. Go paste it somewhere.'})};
 if($('co'))$('co').onchange=function(){$('rs').hidden=true;CO=this.value;L=D[CO]||[];var s=$('pk');s.hidden=!CO;s.textContent='';var o=new Option('Pick your polling place','');s.add(o);L.map(function(p,i){return [p[0],i]}).sort(function(a,b){return a[0]<b[0]?-1:1}).forEach(function(x){s.add(new Option(x[0],x[1]))})};
 '''
-JAM = '''(function(){var j=$('jam');if(!j||matchMedia('(prefers-reduced-motion: reduce)').matches||!window.IntersectionObserver){if(j)$('jb').hidden=true;return}j.classList.add('wait');function go(){j.classList.remove('wait','go');void j.getBoundingClientRect();j.classList.add('go')}$('jb').onclick=go;new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();go()}},{threshold:.45}).observe(j)})();
+JAM = '''(function(){var j=$('jam');if(!j||matchMedia('(prefers-reduced-motion: reduce)').matches||!window.IntersectionObserver){if(j)$('jb').hidden=true;return}j.classList.add('wait');function go(){j.classList.remove('wait','go');void j.getBoundingClientRect();j.classList.add('go')}$('jb').onclick=go;new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();go()}},{threshold:.45}).observe(j);var m=$('ml');m.classList.add('wait');new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();m.classList.remove('wait');m.classList.add('go')}},{threshold:.5}).observe(m)})();
 '''
 # dots(id, [[how many, color], ...], how many big yellow ones on top): fills in when it scrolls into view
 DJS = '''function dots(id,G,big){var cv=$(id),x=cv.getContext('2d'),n=G.reduce(function(a,g){return a+g[0]},0),C=[],w0=0;G.forEach(function(g){for(var i=0;i<g[0];i++)C.push(g[1])});
@@ -94,7 +94,18 @@ def jam():
             '<text x="222" y="160" font-size="17" font-weight="700" fill="#fbefd8">Committee</text>' + cars
             + '<text x="200" y="272" font-size="64" font-weight="600" fill="#ffd23f" font-family="Fraunces,Georgia,serif" style="font-variant-numeric:lining-nums">0</text><text x="200" y="298" font-size="15" fill="#fbefd8">ever got a vote</text></svg>'
             '<button class="btn" type="button" id="jb">Watch it again</button></div>')
-BILLS = jam() + '''<p>A new committee runs the light now, and <a href="../guides/want-early-voting-do-this.html">you can email the person in charge of it</a>. It takes a couple of minutes and it's already written.</p>'''
+def letter():
+    # the ask: the first lines of the letter on guides/want-early-voting-do-this.html, coming out of an envelope
+    L = ''.join(f'<text class="w" style="--n:{i}" x="60" y="{y}" font-size="{z}" {a}>{t}</text>' for i, (y, z, a, t) in enumerate((
+        (36, 13.5, '', 'Dear Representative Wadsworth,'), (64, 17, 'font-weight="700"', 'Will you put an early'), (86, 17, 'font-weight="700"', 'voting bill on the agenda'),
+        (108, 17, 'font-weight="700"', 'this session?'))))
+    return ('<div class="ask"><h3>You can ask for a green light</h3><p>Rep. Tim Wadsworth runs the new committee. Your letter is already written. Add your name and send it.</p>'
+            '<svg id="ml" viewBox="0 0 320 262" role="img" aria-label="A letter coming out of an envelope. It says: Dear Representative Wadsworth, will you put an early voting bill on the agenda this session? There is a line at the bottom for your name.">'
+            '<path d="M14 136L160 40L306 136V256H14Z" fill="#0b0910"/><g class="let"><rect x="40" y="8" width="240" height="225" rx="6" fill="#fffdf7"/><g fill="#16121f">' + L +
+            '</g><path class="w" style="--n:5" d="M60 146H190" stroke="#16121f" stroke-width="1.5"/><text class="w" style="--n:5" x="62" y="140" font-size="16" font-style="italic" font-family="Fraunces,Georgia,serif" fill="#2554d8">Your name here</text></g>'
+            '<path d="M14 136L160 214L306 136V250a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8Z" fill="#2a2338"/><path d="M16 254L126 196M304 254L194 196" stroke="#4a4160" stroke-width="2"/></svg>'
+            '<a href="../guides/want-early-voting-do-this.html#write">Open my letter</a></div>')
+BILLS = jam() + letter()
 EVQ = [q for q in json.loads(re.findall(r'<script type="application/ld\+json">(.*?)</script>', T, re.S)[1])['mainEntity'] if 'early voting' in q['name']][0]
 EVQ = (EVQ['name'], EVQ['acceptedAnswer']['text'])
 PEN = '<a href="https://escambiavotes.gov/early-voting-locations" target="_blank" rel="noopener">Escambia County, Florida, Supervisor of Elections</a>'
