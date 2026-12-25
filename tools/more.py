@@ -26,6 +26,10 @@ LANDING = {'index.html', 'explore/index.html', 'about/index.html', 'articles/ind
 # Pages whose section can't be told from their folder. First one is the page's main section.
 PICK = {
     'articles/madison-county-closest-polling-places-2026.html': ['elections', 'town'],
+    'articles/alabama-polling-places-100-votes-or-fewer-2026.html': ['elections', 'town'],
+    'articles/alabama-closest-polling-places-2026.html': ['elections', 'town'],
+    'articles/mobile-county-closest-polling-places-2026.html': ['elections', 'town'],
+    'articles/baldwin-county-closest-polling-places-2026.html': ['elections', 'town'],
     'guides/early-voting-in-alabama.html': ['elections', 'know'],
     'guides/want-early-voting-do-this.html': ['elections', 'know'],
     'articles/how-to-run-for-office-in-alabama.html': ['know'],
@@ -91,10 +95,11 @@ def main(path):
     return cats(path, path.startswith(BOOKISH) or 'name="mm:ending" content="book"' in _head(path))[0]
 
 BLURB = {   # one-liners for pages whose description runs long
-    'articles/scary-movies-coming-out-2027.html': 'Pick yours and save the dates.',
-    'articles/books-to-read-before-the-movie-2027.html': 'Six books, six opening nights. Can you finish in time?',
-    'articles/the-exorcist-martyrs-what-to-know.html': 'Which of the other six to watch first.',
     'articles/madison-county-closest-polling-places-2026.html': 'One was decided by 6 votes. Find yours.',
+    'articles/alabama-polling-places-100-votes-or-fewer-2026.html': 'About 1 in 4. Find yours on the list.',
+    'articles/alabama-closest-polling-places-2026.html': 'And see which ones tied. Find yours.',
+    'articles/mobile-county-closest-polling-places-2026.html': '3,068 people voted there. See how close yours was.',
+    'articles/baldwin-county-closest-polling-places-2026.html': '985 to 984. See how close yours was.',
     'guides/want-early-voting-do-this.html': 'An email, a call and a share. And proof it works.',
     'guides/early-voting-in-alabama.html': 'Seven bills, no votes. Here’s how to change it.',
     'articles/books-like-the-hunger-games-for-adults.html': 'For people who read it in school and still miss it.',

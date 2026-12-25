@@ -7,9 +7,9 @@ import more
 A = 'articles/'; M = 'the-monster-on-tv/'
 SHELVES = {
     'elections': [
-        ('The big picture', [A+'alabama-governor-2026-tuberville-jones-county-results.html', A+'alabama-voter-report-2026.html', A+'is-alabama-turning-blue.html', A+'jones-won-no-democrat-ran-alabama-2026.html', A+'alabama-voters-who-stayed-home-2024.html', A+'did-your-county-move-left-alabama-2026.html']),
-        ('Close races', [A+'madison-county-closest-polling-places-2026.html', 'play/how-close-alabama-2026.html', 'districts/alabama-senate-district-7.html', 'districts/alabama-house-district-8.html', 'districts/alabama-house-district-21.html', 'districts/alabama-house-district-25.html', 'districts/alabama-house-district-10.html', A+'alabama-5th-congressional-district-2026.html']),
-        ('The people who ran', ['people/%s.html' % n for n in ('doug-jones', 'tommy-tuberville', 'jared-sluss', 'marilyn-lands', 'allison-montgomery', 'andrew-sneed', 'dale-strong', 'forrest-satterfield', 'janine-jordan', 'rex-reynolds', 'patrick-johnson', 'phillip-rigsby', 'sam-givhan', 'aaron-thomas')]),
+        ('The big picture', [A+'alabama-polling-places-100-votes-or-fewer-2026.html', A+'alabama-governor-2026-tuberville-jones-county-results.html', A+'alabama-voter-report-2026.html', A+'is-alabama-turning-blue.html', A+'jones-won-no-democrat-ran-alabama-2026.html', A+'alabama-voters-who-stayed-home-2024.html', A+'did-your-county-move-left-alabama-2026.html']),
+        ('Close races', [A+'alabama-closest-polling-places-2026.html', A+'madison-county-closest-polling-places-2026.html', A+'mobile-county-closest-polling-places-2026.html', A+'baldwin-county-closest-polling-places-2026.html', 'play/how-close-alabama-2026.html', 'districts/alabama-senate-district-7.html', 'districts/alabama-house-district-8.html', 'districts/alabama-house-district-21.html', 'districts/alabama-house-district-25.html', 'districts/alabama-house-district-10.html', A+'alabama-5th-congressional-district-2026.html']),
+        ('The people who ran', ['people/%s.html' % n for n in ('doug-jones', 'tommy-tuberville', 'jared-sluss', 'marilyn-lands', 'allison-montgomery', 'andrew-sneed', 'dale-strong', 'tim-wadsworth', 'forrest-satterfield', 'janine-jordan', 'rex-reynolds', 'patrick-johnson', 'phillip-rigsby', 'sam-givhan', 'aaron-thomas')]),
         ('Tennessee', [A+'tennessee-governor-2026-blackburn-green.html', 'districts/tennessee-senate-district-31.html', 'people/jerri-green.html', 'people/marsha-blackburn.html']),
         ('Change how we vote', ['guides/want-early-voting-do-this.html', 'guides/early-voting-in-alabama.html']),
         ('More numbers', None)],
@@ -25,7 +25,6 @@ SHELVES = {
         ('More', None)],
     'books': [
         ('Find your next one', [A+'what-book-should-i-give-a-friend.html', A+'books-like-the-hunger-games-for-adults.html', A+'space-books-for-people-who-dont-read-sci-fi.html', A+'books-for-reality-tv-fans.html', A+'books-for-anyone-who-grew-up-different.html', A+'novels-set-in-huntsville-alabama.html', 'books/a-promised-land.html']),
-        ('Going to the movies', [A+'books-to-read-before-the-movie-2027.html', A+'scary-movies-coming-out-2027.html', A+'the-exorcist-martyrs-what-to-know.html']),
         ('Read it with people', [A+'how-to-host-a-book-swap-party.html', A+'book-club-books-for-reality-tv-fans.html', M+'book-club.html', A+'school-books-you-really-read.html']),
         ('Write your own', ['no-takebacks/index.html', A+'how-to-finish-writing-a-book.html', A+'have-your-own-gravity.html']),
         ('More', None)],

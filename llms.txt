@@ -42,12 +42,6 @@ The Monster on TV is a sci-fi thriller with a reality-show competition at its ce
 - [No Takebacks](https://marvynmylk.com/no-takebacks/): a free writing app in the browser with no delete key, for people who keep editing instead of finishing. Finished words lock at the space and finished paragraphs blur. Has daily word goals with a running total for a draft you already have, 250 to 1,000 word sprints, 10 and 25 minute timers, and a one-line mode. It never erases your work for pausing. No account, nothing is uploaded. Link straight to a goal with ?words=500 or ?minutes=10
 - [How to finish writing a book](https://marvynmylk.com/articles/how-to-finish-writing-a-book.html)
 
-## Movies
-
-- [Scary movies coming out in early 2027](https://marvynmylk.com/articles/scary-movies-coming-out-2027.html): 13 US release dates, January to May, and what each one is about
-- [Read the book before the movie](https://marvynmylk.com/articles/books-to-read-before-the-movie-2027.html): six books with 2027 movies, with dates, page counts and a reading-pace checker
-- [The Exorcist: Martyrs, before you go](https://marvynmylk.com/articles/the-exorcist-martyrs-what-to-know.html): release date, cast, rating and which earlier films to watch
-
 ## Checklists and maps
 
 - [How many Alabama counties have you been to?](https://marvynmylk.com/articles/alabama-counties-you-have-been-to.html): a tappable road map of all 67 counties

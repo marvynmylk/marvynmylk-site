@@ -129,6 +129,19 @@
   ]
  },
  {
+  "path": "people/tim-wadsworth.html",
+  "kind": "point",
+  "label": "House District 14",
+  "title": "Who is Tim Wadsworth?",
+  "blurb": "He runs the committee an early voting bill has to get past.",
+  "img": "share-person-tim-wadsworth.jpg",
+  "district": "sldl:14",
+  "pin": [
+   18.21,
+   25.19
+  ]
+ },
+ {
   "path": "districts/alabama-house-district-10.html",
   "kind": "point",
   "pin": [
@@ -868,6 +881,64 @@
   "pin": [
    31.96,
    2.34
+  ]
+ },
+ {
+  "path": "articles/alabama-closest-polling-places-2026.html",
+  "kind": "point",
+  "label": "Closest polling places",
+  "title": "1 in 4 Alabama polling places came down to 100 votes or fewer",
+  "blurb": "88 came down to 20 votes or fewer. Find yours.",
+  "img": "share-closest-alabama.jpg",
+  "free": true,
+  "pin": [
+   14.25,
+   20.75
+  ]
+ },
+ {
+  "path": "articles/mobile-county-closest-polling-places-2026.html",
+  "kind": "area",
+  "label": "Baker High School",
+  "title": "Baker High School came down to 2 votes",
+  "blurb": "3,068 people voted there. See how close yours was.",
+  "img": "share-closest-mobile.jpg",
+  "ll": [
+   -88.24,
+   30.68
+  ],
+  "pin": [
+   7.38,
+   102.55
+  ]
+ },
+ {
+  "path": "articles/baldwin-county-closest-polling-places-2026.html",
+  "kind": "area",
+  "label": "Fairhope First Baptist",
+  "title": "Fairhope First Baptist came down to 1 vote",
+  "blurb": "985 to 984. See how close yours was.",
+  "img": "share-closest-baldwin.jpg",
+  "ll": [
+   -87.9,
+   30.523
+  ],
+  "pin": [
+   14.27,
+   105.56
+  ]
+ },
+ {
+  "path": "articles/alabama-polling-places-100-votes-or-fewer-2026.html",
+  "kind": "point",
+  "label": "100 votes or fewer",
+  "title": "501 Alabama polling places came down to 100 votes or fewer",
+  "blurb": "About 1 in 4. Find yours.",
+  "img": "share-100-votes.jpg",
+  "free": true,
+  "pin": [
+   40.5,
+   18.5
   ]
  }
 ]
