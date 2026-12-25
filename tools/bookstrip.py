@@ -7,5 +7,6 @@ CSS='''/*bks*/.bks{display:flex;align-items:center;gap:12px;max-width:440px;marg
 .bks b{display:block;font:600 15px/1.25 "Fraunces",Georgia,serif}
 .bks small{display:block;font-size:12.5px;color:#e8a3c3;font-weight:700;margin-top:2px}/*/bks*/
 '''
-def block(root):
-    return f'''<!--bks--><a class="bks" href="{root}about/"><span class="cv2"><img src="{root}images/purple-south-cover.jpg" alt="The Purple South" width="38" height="57" loading="lazy"><img src="{root}images/the-monster-on-tv-cover.jpg" alt="The Monster on TV" width="38" height="57" loading="lazy"></span><span><b>The Purple South &amp; The Monster on TV</b><small>Two new books, coming soon. Be the first to know.</small></span></a><!--/bks-->'''
+def block(root,landing=False):
+    line='The Monster on TV is out March 9, 2027.' if landing else 'Two new books, coming soon. Be the first to know.'
+    return f'''<!--bks--><a class="bks" href="{root}about/"><span class="cv2"><img src="{root}images/purple-south-cover.jpg" alt="The Purple South" width="38" height="57" loading="lazy"><img src="{root}images/the-monster-on-tv-cover.jpg" alt="The Monster on TV" width="38" height="57" loading="lazy"></span><span><b>The Purple South &amp; The Monster on TV</b><small>{line}</small></span></a><!--/bks-->'''
