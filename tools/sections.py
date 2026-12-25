@@ -25,6 +25,7 @@ SHELVES = {
         ('More', None)],
     'books': [
         ('Find your next one', [A+'what-book-should-i-give-a-friend.html', A+'books-like-the-hunger-games-for-adults.html', A+'space-books-for-people-who-dont-read-sci-fi.html', A+'books-for-reality-tv-fans.html', A+'books-for-anyone-who-grew-up-different.html', A+'novels-set-in-huntsville-alabama.html', 'books/a-promised-land.html']),
+        ('Going to the movies', [A+'books-to-read-before-the-movie-2027.html', A+'scary-movies-coming-out-2027.html', A+'the-exorcist-martyrs-what-to-know.html']),
         ('Read it with people', [A+'how-to-host-a-book-swap-party.html', A+'book-club-books-for-reality-tv-fans.html', M+'book-club.html', A+'school-books-you-really-read.html']),
         ('Write your own', ['no-takebacks/index.html', A+'how-to-finish-writing-a-book.html', A+'have-your-own-gravity.html']),
         ('More', None)],

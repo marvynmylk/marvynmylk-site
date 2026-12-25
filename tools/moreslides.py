@@ -43,6 +43,8 @@ SLIDES = {
     ],
     'books': [
         BIG('articles/books-like-the-hunger-games-for-adults.html', 'You’re grown now. The arena’s still fun.'),
+        ASK('articles/books-to-read-before-the-movie-2027.html', 'Which sisters play the sisters in The Nightingale?', ['The Olsens', 'The Fannings', 'The Haims'], 1, 'Dakota and Elle Fanning. In theaters March 19.'),
+        BIG('articles/scary-movies-coming-out-2027.html', '13 scary movies by the end of May. Who’s going with you?'),
         BIG('articles/what-book-should-i-give-a-friend.html', 'Tell me about your friend. I’ll pick the book.'),
         BIG('articles/space-books-for-people-who-dont-read-sci-fi.html', 'You don’t need to know what a warp drive is.'),
         BIG('articles/books-for-anyone-who-grew-up-different.html', 'For the quiet one. Or the one who was too much.'),

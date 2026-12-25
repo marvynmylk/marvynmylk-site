@@ -91,6 +91,9 @@ def main(path):
     return cats(path, path.startswith(BOOKISH) or 'name="mm:ending" content="book"' in _head(path))[0]
 
 BLURB = {   # one-liners for pages whose description runs long
+    'articles/scary-movies-coming-out-2027.html': 'Pick yours and save the dates.',
+    'articles/books-to-read-before-the-movie-2027.html': 'Six books, six opening nights. Can you finish in time?',
+    'articles/the-exorcist-martyrs-what-to-know.html': 'Which of the other six to watch first.',
     'articles/madison-county-closest-polling-places-2026.html': 'One was decided by 6 votes. Find yours.',
     'guides/want-early-voting-do-this.html': 'An email, a call and a share. And proof it works.',
     'guides/early-voting-in-alabama.html': 'Seven bills, no votes. Here’s how to change it.',
