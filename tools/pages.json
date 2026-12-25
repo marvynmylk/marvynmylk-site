@@ -850,5 +850,63 @@
    35.25,
    27.0
   ]
+ },
+ {
+  "path": "articles/south-huntsville-split-ticket-2026.html",
+  "kind": "area",
+  "label": "South Huntsville ballot",
+  "title": "South Huntsville voted for Jones, then for 17 Republicans",
+  "blurb": "One ballot, 18 races. See how your polling place split.",
+  "img": "share-sh-split.jpg",
+  "area": [
+   "Madison"
+  ],
+  "near": [
+   -86.53,
+   34.6
+  ],
+  "pin": [
+   31.71,
+   11.59
+  ]
+ },
+ {
+  "path": "articles/madison-county-closest-polling-places-2026.html",
+  "kind": "area",
+  "label": "Closest polling places",
+  "title": "Four Madison County polling places came down to 18 votes or fewer",
+  "blurb": "One was decided by 6. Find yours.",
+  "img": "share-closest-polls.jpg",
+  "area": [
+   "Madison"
+  ],
+  "near": [
+   -86.5,
+   34.85
+  ],
+  "pin": [
+   31.96,
+   2.34
+  ]
+ },
+ {
+  "path": "articles/flip-alabama-5th-congressional-district.html",
+  "kind": "area",
+  "label": "Flip the 5th",
+  "title": "What would it take to flip Alabama\u2019s 5th District?",
+  "blurb": "Move the sliders and see what closes 17,075 votes.",
+  "img": "share-flip-al5.jpg",
+  "area": [
+   "Lauderdale",
+   "Limestone",
+   "Madison",
+   "Jackson",
+   "Lawrence",
+   "Morgan"
+  ],
+  "pin": [
+   25.26,
+   8.13
+  ]
  }
 ]

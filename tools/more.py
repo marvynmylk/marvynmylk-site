@@ -25,6 +25,9 @@ LANDING = {'index.html', 'explore/index.html', 'about/index.html', 'articles/ind
 
 # Pages whose section can't be told from their folder. First one is the page's main section.
 PICK = {
+    'articles/south-huntsville-split-ticket-2026.html': ['elections', 'town'],
+    'articles/madison-county-closest-polling-places-2026.html': ['elections', 'town'],
+    'articles/flip-alabama-5th-congressional-district.html': ['elections'],
     'guides/early-voting-in-alabama.html': ['elections', 'know'],
     'guides/want-early-voting-do-this.html': ['elections', 'know'],
     'articles/how-to-run-for-office-in-alabama.html': ['know'],
@@ -90,6 +93,9 @@ def main(path):
     return cats(path, path.startswith(BOOKISH) or 'name="mm:ending" content="book"' in _head(path))[0]
 
 BLURB = {   # one-liners for pages whose description runs long
+    'articles/south-huntsville-split-ticket-2026.html': 'One ballot, 18 races. See how your polling place split.',
+    'articles/madison-county-closest-polling-places-2026.html': 'One was decided by 6 votes. Find yours.',
+    'articles/flip-alabama-5th-congressional-district.html': 'Move the sliders and see what closes 17,075 votes.',
     'guides/want-early-voting-do-this.html': 'An email, a call and a share. And proof it works.',
     'guides/early-voting-in-alabama.html': 'Seven bills, no votes. Here’s how to change it.',
     'articles/books-like-the-hunger-games-for-adults.html': 'For people who read it in school and still miss it.',
