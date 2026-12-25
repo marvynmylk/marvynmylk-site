@@ -42,6 +42,8 @@ SLIDES = {
         BIG('articles/reality-tv-bingo.html', 'Bingo for tonight’s episode.'),
     ],
     'books': [
+        BIG('articles/books-like-sunrise-on-the-reaping.html', 'You saw Sunrise. Here’s what to read now.'),
+        BIG('articles/books-like-children-of-blood-and-bone.html', 'For everybody who’s on Zélie’s side.'),
         BIG('articles/books-like-the-hunger-games-for-adults.html', 'You’re grown now. The arena’s still fun.'),
         BIG('articles/what-book-should-i-give-a-friend.html', 'Tell me about your friend. I’ll pick the book.'),
         BIG('articles/space-books-for-people-who-dont-read-sci-fi.html', 'You don’t need to know what a warp drive is.'),
