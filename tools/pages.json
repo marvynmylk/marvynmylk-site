@@ -550,7 +550,7 @@
  },
  {
   "path": "articles/universal-healthcare-small-business.html",
-  "kind": "state",
+  "kind": "point",
   "title": "Healthcare that isn't tied to your job",
   "blurb": "The small business case for universal healthcare.",
   "img": "share-uhc.jpg"
@@ -570,14 +570,14 @@
  },
  {
   "path": "articles/tennessee-governor-2026-blackburn-green.html",
-  "kind": "state",
+  "kind": "point",
   "title": "Tennessee came within 54,183 votes",
   "blurb": "Lee won by 32%. Blackburn by 2.6%.",
   "img": "share-tn-governor.jpg"
  },
  {
   "path": "districts/tennessee-senate-district-31.html",
-  "kind": "state",
+  "kind": "point",
   "title": "Tennessee Senate District 31",
   "blurb": "Won by 2,770. Now open.",
   "img": "share-tn-sd31.jpg"
@@ -597,7 +597,7 @@
  },
  {
   "path": "articles/holidays-family-votes-differently.html",
-  "kind": "state",
+  "kind": "point",
   "title": "The holidays when your family votes differently",
   "blurb": "What to say at dinner.",
   "img": "share-holidays.jpg"
@@ -648,7 +648,7 @@
  },
  {
   "path": "mobile-county/mobile-county-2026.html",
-  "kind": "state",
+  "kind": "point",
   "title": "How Mobile County voted in 2026",
   "blurb": "Trump +16% in 2024. Jones +9% in 2026. Every race on the ballot.",
   "img": "share-county-mobile.jpg",
@@ -671,7 +671,7 @@
  },
  {
   "path": "baldwin-county/baldwin-county-2026.html",
-  "kind": "state",
+  "kind": "point",
   "title": "How Baldwin County voted in 2026",
   "blurb": "Trump +58% in 2024. Tuberville +39% in 2026. Every race on the ballot.",
   "img": "share-county-baldwin.jpg",
@@ -694,7 +694,7 @@
  },
  {
   "path": "montgomery-county/montgomery-county-2026.html",
-  "kind": "state",
+  "kind": "point",
   "title": "How Montgomery County voted in 2026",
   "blurb": "Harris +31% in 2024. Jones +50% in 2026. Every race on the ballot.",
   "img": "share-county-montgomery.jpg",
@@ -907,6 +907,51 @@
   "pin": [
    25.26,
    8.13
+  ]
+ },
+ {
+  "path": "articles/alabama-closest-polling-places-2026.html",
+  "kind": "point",
+  "label": "Closest polling places",
+  "title": "Three Alabama polling places tied",
+  "blurb": "88 came down to 20 votes or fewer. Find yours.",
+  "img": "share-closest-alabama.jpg",
+  "free": true,
+  "pin": [
+   40.5,
+   18.5
+  ]
+ },
+ {
+  "path": "articles/mobile-county-closest-polling-places-2026.html",
+  "kind": "area",
+  "label": "Baker High School",
+  "title": "Baker High School came down to 2 votes",
+  "blurb": "3,068 people voted there. See how close yours was.",
+  "img": "share-closest-mobile.jpg",
+  "ll": [
+   -88.24,
+   30.68
+  ],
+  "pin": [
+   7.38,
+   102.55
+  ]
+ },
+ {
+  "path": "articles/baldwin-county-closest-polling-places-2026.html",
+  "kind": "area",
+  "label": "Fairhope First Baptist",
+  "title": "Fairhope First Baptist came down to 1 vote",
+  "blurb": "985 to 984. See how close yours was.",
+  "img": "share-closest-baldwin.jpg",
+  "ll": [
+   -87.9,
+   30.523
+  ],
+  "pin": [
+   14.27,
+   105.56
   ]
  }
 ]

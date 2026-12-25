@@ -27,6 +27,9 @@ LANDING = {'index.html', 'explore/index.html', 'about/index.html', 'articles/ind
 PICK = {
     'articles/south-huntsville-split-ticket-2026.html': ['elections', 'town'],
     'articles/madison-county-closest-polling-places-2026.html': ['elections', 'town'],
+    'articles/alabama-closest-polling-places-2026.html': ['elections', 'town'],
+    'articles/mobile-county-closest-polling-places-2026.html': ['elections', 'town'],
+    'articles/baldwin-county-closest-polling-places-2026.html': ['elections', 'town'],
     'articles/flip-alabama-5th-congressional-district.html': ['elections'],
     'guides/early-voting-in-alabama.html': ['elections', 'know'],
     'guides/want-early-voting-do-this.html': ['elections', 'know'],
@@ -95,6 +98,9 @@ def main(path):
 BLURB = {   # one-liners for pages whose description runs long
     'articles/south-huntsville-split-ticket-2026.html': 'One ballot, 18 races. See how your polling place split.',
     'articles/madison-county-closest-polling-places-2026.html': 'One was decided by 6 votes. Find yours.',
+    'articles/alabama-closest-polling-places-2026.html': '88 came down to 20 votes or fewer. Find yours.',
+    'articles/mobile-county-closest-polling-places-2026.html': '3,068 people voted there. See how close yours was.',
+    'articles/baldwin-county-closest-polling-places-2026.html': '985 to 984. See how close yours was.',
     'articles/flip-alabama-5th-congressional-district.html': 'Move the sliders and see what closes 17,075 votes.',
     'guides/want-early-voting-do-this.html': 'An email, a call and a share. And proof it works.',
     'guides/early-voting-in-alabama.html': 'Seven bills, no votes. Here’s how to change it.',
