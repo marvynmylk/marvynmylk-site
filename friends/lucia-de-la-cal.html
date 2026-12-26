@@ -37,13 +37,20 @@
 <blockquote><span>“Writing may be a necessity for me, but knowing that someone on the other side is reading makes it all the more worthwhile.”</span><cite>Lucía De La Cal, to her subscribers</cite></blockquote>
 <p>She’s already on to the next one. <a href="https://luciasdystopia.substack.com/archive">Obedience</a> follows a woman named Annie who lives in a society run by an AI and starts to question it. De La Cal has posted seven chapters since late November.</p>
 <figure><img src="img/obedience.jpg" width="860" height="860" alt="Obedience as a hardcover and on a phone, with a close-up of an eye on the cover" loading="lazy"><figcaption>Obedience, the novel she’s posting now.</figcaption></figure>
+<section class="ask"><h2>Your prison sentence is a TV show. What’s your plan?</h2><div><button type="button" data-a="Good plan. In LIVE, the contestants who can’t do it have to fight on camera.">Win over the public</button><button type="button" data-a="You’d get your chance. In LIVE, the contestants who can’t win over the public have to fight on camera.">Come out fighting</button></div><p role="status"></p></section>
 <section class="where"><img src="img/live.jpg" width="760" height="1213" alt="Cover of LIVE by Lucía De La Cal" loading="lazy"><div><h2>Where to find Lucía De La Cal</h2>
-<p>Read LIVE from <a href="https://luciasdystopia.substack.com/p/live">the first chapter</a>. It’s free, and it’s for adults, with graphic violence and sexual content.</p>
-<p>Get new chapters of Obedience by email at <a href="https://luciasdystopia.substack.com/">Lucía’s Dystopia</a>.</p></div></section>
-<div class="end"><img src="../images/profile.webp" width="68" height="68" alt=""><span>Marvyn Mylk is an author in North Alabama. His novel <a href="../the-monster-on-tv/">The Monster on TV</a> comes out March 9, 2027.</span></div>
+<p>LIVE is free to read. It’s for adults, with graphic violence and sexual content.</p></div>
+<div class="go"><a href="https://luciasdystopia.substack.com/p/live">Read chapter one</a><a href="https://luciasdystopia.substack.com/">Get new chapters by email</a><button type="button" class="share" data-u="https://marvynmylk.com/friends/lucia-de-la-cal.html" data-t="Lucía De La Cal wrote a reality show where the audience decides who survives">Send this to a friend who’d like it</button></div></section>
+<a class="mine" href="../the-monster-on-tv/"><img src="img/monster.jpg" width="400" height="638" alt="Cover of The Monster on TV by Marvyn Mylk" loading="lazy"><span><b>I wrote a book too.</b> The Monster on TV puts eight players on a flying saucer, and America votes on who stays. It comes out March 9, 2027. <u>See what it’s about</u></span></a>
 <p class="credit">Photo and book art from Lucía De La Cal’s Substack.</p>
 </article>
 </main>
+<script>
+document.querySelectorAll('.ask button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.ask button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.querySelector('.ask p').textContent=b.dataset.a}});
+var s=document.querySelector('.share');s.onclick=async function(){
+if(navigator.share){try{await navigator.share({title:s.dataset.t,url:s.dataset.u});return}catch(x){if(x.name==='AbortError')return}}
+try{await navigator.clipboard.writeText(s.dataset.u);s.textContent='Link copied. Now paste it to them.'}catch(x){s.textContent=s.dataset.u.replace('https://','')}};
+</script>
 <script data-goatcounter="https://marvynmylk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

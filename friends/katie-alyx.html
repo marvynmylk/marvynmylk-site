@@ -38,13 +38,20 @@
 <p>Reality is one of several books Alyx has out. The others go from a rock star romance to a mafia story, and House of Straw turns the Three Little Pigs into a dark story about an assassin. That’s a lot of ground for one writer to cover.</p>
 <figure><img src="img/katie-dog.jpg" width="930" height="880" alt="Katie Alyx smiling with a yellow Labrador guide dog beside a lake" loading="lazy"><figcaption>Alyx with a guide dog, from the author’s website.</figcaption></figure>
 <p>Alyx also makes room for readers behind the scenes. An <a href="https://katiealyx.com/arc-team">early reader team</a> gets new books before they come out, and Alyx tells them up front that a good review isn’t required.</p>
+<section class="ask"><h2>Six weeks in a mansion full of cameras. Are you going in?</h2><div><button type="button" data-a="So were the six contestants in Reality. Then the crew disappeared and the exits locked.">I’m in</button><button type="button" data-a="Good call. In Reality, the crew disappears and the exits lock.">No way</button></div><p role="status"></p></section>
 <section class="where"><img src="img/reality.jpg" width="760" height="1213" alt="Cover of Reality by Katie Alyx" loading="lazy"><div><h2>Where to find Katie Alyx</h2>
-<p>Find Reality and the rest of the books at <a href="https://katiealyx.com/">katiealyx.com</a>. They’re for adults, and some are explicit.</p>
-<p>Join the email list there and you get Uncovered, a psychological horror short story, for free.</p></div></section>
-<div class="end"><img src="../images/profile.webp" width="68" height="68" alt=""><span>Marvyn Mylk is an author in North Alabama. His novel <a href="../the-monster-on-tv/">The Monster on TV</a> comes out March 9, 2027.</span></div>
+<p>The books are for adults, and some are explicit. Join the email list and you get Uncovered, a psychological horror short story, for free.</p></div>
+<div class="go"><a href="https://katiealyx.com/">Find Reality</a><a href="https://katiealyx.com/arc-team">Join the early readers</a><button type="button" class="share" data-u="https://marvynmylk.com/friends/katie-alyx.html" data-t="Katie Alyx took the reality show house and made it haunted">Send this to a friend who’d like it</button></div></section>
+<a class="mine" href="../the-monster-on-tv/"><img src="img/monster.jpg" width="400" height="638" alt="Cover of The Monster on TV by Marvyn Mylk" loading="lazy"><span><b>I wrote a book too.</b> The Monster on TV puts eight players on a flying saucer, and America votes on who stays. It comes out March 9, 2027. <u>See what it’s about</u></span></a>
 <p class="credit">Photos and book cover from Katie Alyx’s website.</p>
 </article>
 </main>
+<script>
+document.querySelectorAll('.ask button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.ask button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.querySelector('.ask p').textContent=b.dataset.a}});
+var s=document.querySelector('.share');s.onclick=async function(){
+if(navigator.share){try{await navigator.share({title:s.dataset.t,url:s.dataset.u});return}catch(x){if(x.name==='AbortError')return}}
+try{await navigator.clipboard.writeText(s.dataset.u);s.textContent='Link copied. Now paste it to them.'}catch(x){s.textContent=s.dataset.u.replace('https://','')}};
+</script>
 <script data-goatcounter="https://marvynmylk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

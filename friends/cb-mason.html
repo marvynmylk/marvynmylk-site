@@ -37,13 +37,20 @@
 <figure><img src="img/cb-merged.jpg" width="640" height="360" alt="CB Mason outside, holding a copy of Merged" loading="lazy"><figcaption>Mason with Merged, the second book in the series.</figcaption></figure>
 <p>What stands out just as much is how she treats other writers. In 2025, while launching her own first book, Mason <a href="https://cbmason.substack.com/p/2025-wrap-up">sent her readers 48 newsletters</a>. Six of them were reviews of other authors’ books. That’s a lot of room to give other people in the same year you’re selling your own.</p>
 <figure><div class="dots" role="img" aria-label="48 dots, one for each newsletter. 6 are orange."><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><figcaption>Each dot is one newsletter Mason sent in 2025. The orange ones reviewed another author’s book.</figcaption></figure>
+<section class="ask"><h2>A high-tech city promises to keep you safe. Do you move in?</h2><div><button type="button" data-a="Tessa moves in too. Then her memories start telling her that her family’s deaths were no accident.">Sign me up</button><button type="button" data-a="That’s the right question. Once Tessa moves in, her memories start telling her that her family’s deaths were no accident.">What’s the catch?</button></div><p role="status"></p></section>
 <section class="where"><img src="img/shattered.jpg" width="760" height="1175" alt="Cover of Shattered by CB Mason" loading="lazy"><div><h2>Where to find CB Mason</h2>
-<p>Start with <a href="https://bookshop.org/p/books/shattered-cb-mason/7cf2c278d81e5bc7">Shattered</a>, then <a href="https://bookshop.org/p/books/merged-forged-2-cb-mason/4659cb814216d701">Merged</a>. Signed copies are at <a href="https://bycbmason.com">bycbmason.com</a>.</p>
-<p>Subscribers to <a href="https://cbmason.substack.com/">her newsletter</a> get free companion stories.</p></div></section>
-<div class="end"><img src="../images/profile.webp" width="68" height="68" alt=""><span>Marvyn Mylk is an author in North Alabama. His novel <a href="../the-monster-on-tv/">The Monster on TV</a> comes out March 9, 2027.</span></div>
+<p>Start with Shattered, then Merged. Newsletter subscribers get free companion stories, and signed copies are on Mason’s website.</p></div>
+<div class="go"><a href="https://bookshop.org/p/books/shattered-cb-mason/7cf2c278d81e5bc7">Get Shattered</a><a href="https://cbmason.substack.com/">Get the newsletter</a><a href="https://bycbmason.com">Signed copies</a><button type="button" class="share" data-u="https://marvynmylk.com/friends/cb-mason.html" data-t="CB Mason is building a dystopian series and bringing other writers with her">Send this to a friend who’d like it</button></div></section>
+<a class="mine" href="../the-monster-on-tv/"><img src="img/monster.jpg" width="400" height="638" alt="Cover of The Monster on TV by Marvyn Mylk" loading="lazy"><span><b>I wrote a book too.</b> The Monster on TV puts eight players on a flying saucer, and America votes on who stays. It comes out March 9, 2027. <u>See what it’s about</u></span></a>
 <p class="credit">Photos from CB Mason’s website and Substack. Shattered cover from Apple Books.</p>
 </article>
 </main>
+<script>
+document.querySelectorAll('.ask button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.ask button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.querySelector('.ask p').textContent=b.dataset.a}});
+var s=document.querySelector('.share');s.onclick=async function(){
+if(navigator.share){try{await navigator.share({title:s.dataset.t,url:s.dataset.u});return}catch(x){if(x.name==='AbortError')return}}
+try{await navigator.clipboard.writeText(s.dataset.u);s.textContent='Link copied. Now paste it to them.'}catch(x){s.textContent=s.dataset.u.replace('https://','')}};
+</script>
 <script data-goatcounter="https://marvynmylk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

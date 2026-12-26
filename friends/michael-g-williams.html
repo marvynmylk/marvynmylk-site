@@ -39,13 +39,20 @@
 <p>He went back to the mountains for <a href="https://tertulia.com/book/children-of-solitude-michael-g-williams/9798992974829">Children of Solitude</a>, <a href="https://www.writehivecon.org/speaker/michael-g-williams/">his thirteenth book</a>. It’s a horror novel about a gay man who comes home to western North Carolina to clean out his late mother’s house and finds out it’s haunted.</p>
 <p>He gives other people’s stories a place too. He co-hosts Arcane Carolinas, a podcast about the myths and legends of the region, and he’s a trustee of the North Carolina Writers’ Network.</p>
 <p>There are a lot of queer kids in small Southern towns who never saw themselves in a book about the future. Williams has been writing those books for years.</p>
+<section class="ask"><h2>You’re a broke detective, and a stranger offers you one more job. Do you take it?</h2><div><button type="button" data-a="Then you’d fit right in with Valerius Bakhoum, the worn-out private eye in A Fall in Autumn.">Take the job</button><button type="button" data-a="Probably wise. Valerius Bakhoum, the private eye in A Fall in Autumn, is broke and worn out when that stranger shows up.">Walk away</button></div><p role="status"></p></section>
 <section class="where"><img src="img/fall.jpg" width="600" height="900" alt="Cover of A Fall in Autumn, with the Manly Wade Wellman Award seal" loading="lazy"><div><h2>Where to find Michael G. Williams</h2>
-<p><a href="https://falstaffbooks.com/catalog/a-fall-in-autumn/">A Fall in Autumn</a> is the first book of a series, and it works on its own.</p>
-<p>Sign up for his monthly email and find the podcast at <a href="https://michaelgwilliamsbooks.com">michaelgwilliamsbooks.com</a>.</p></div></section>
-<div class="end"><img src="../images/profile.webp" width="68" height="68" alt=""><span>Marvyn Mylk is an author in North Alabama. His novel <a href="../the-monster-on-tv/">The Monster on TV</a> comes out March 9, 2027.</span></div>
+<p>A Fall in Autumn is the first book of a series, and it works on its own. His website has his monthly email and his podcast.</p></div>
+<div class="go"><a href="https://falstaffbooks.com/catalog/a-fall-in-autumn/">Get A Fall in Autumn</a><a href="https://michaelgwilliamsbooks.com">Get his monthly email</a><button type="button" class="share" data-u="https://marvynmylk.com/friends/michael-g-williams.html" data-t="From small-town Appalachia to a flying city: the books of Michael G. Williams">Send this to a friend who’d like it</button></div></section>
+<a class="mine" href="../the-monster-on-tv/"><img src="img/monster.jpg" width="400" height="638" alt="Cover of The Monster on TV by Marvyn Mylk" loading="lazy"><span><b>I wrote a book too.</b> The Monster on TV puts eight players on a flying saucer, and America votes on who stays. It comes out March 9, 2027. <u>See what it’s about</u></span></a>
 <p class="credit">Photo and book covers from Michael G. Williams’s website.</p>
 </article>
 </main>
+<script>
+document.querySelectorAll('.ask button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.ask button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.querySelector('.ask p').textContent=b.dataset.a}});
+var s=document.querySelector('.share');s.onclick=async function(){
+if(navigator.share){try{await navigator.share({title:s.dataset.t,url:s.dataset.u});return}catch(x){if(x.name==='AbortError')return}}
+try{await navigator.clipboard.writeText(s.dataset.u);s.textContent='Link copied. Now paste it to them.'}catch(x){s.textContent=s.dataset.u.replace('https://','')}};
+</script>
 <script data-goatcounter="https://marvynmylk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
