@@ -1,0 +1,22 @@
+/* Look for the articles about other people (friends/). News-article reading, in the site's own colors and fonts. */
+*{box-sizing:border-box}html{background:#16121f}
+body{margin:0;background:#16121f;color:#fbefd8;font:400 18.5px/1.65 Karla,"Helvetica Neue",Arial,sans-serif}
+.draft{margin:0;padding:10px 20px;background:#fbefd8;color:#16121f;font-size:15px;line-height:1.4;text-align:center}
+header{padding:18px 20px}header a{display:block;width:150px;margin:0 auto}header img{display:block;width:100%}
+main{max-width:660px;margin:0 auto;padding:0 20px 56px}
+.cover{display:block;width:calc(100% + 40px);margin:0 -20px;height:auto}
+h1{margin:26px 0 14px;font:600 clamp(31px,8.2vw,44px)/1.12 Fraunces,Georgia,serif;text-wrap:balance}
+.by{margin:0 0 26px;font-size:16px;color:#c3bacd}p{margin:0 0 20px}
+a{color:#e8a3c3;text-underline-offset:3px}a:focus-visible{outline:3px solid #f3b37a;outline-offset:3px}
+h2{margin:0 0 12px;font:600 clamp(25px,6.6vw,30px)/1.15 Fraunces,Georgia,serif}
+blockquote{margin:32px 0;font:600 clamp(25px,6.7vw,32px)/1.28 Fraunces,Georgia,serif;text-wrap:balance}
+blockquote span{background:linear-gradient(90deg,#c9a7e8,#e8a3c3 55%,#f3b37a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+blockquote cite{display:block;margin-top:10px;font:400 16px/1.45 Karla,sans-serif;color:#c3bacd}
+figure{margin:30px 0}figure img{display:block;width:100%;height:auto;border-radius:14px}figcaption{margin-top:10px;font-size:15.5px;line-height:1.45;color:#c3bacd}
+figure.book{display:flex;gap:18px;align-items:center}figure.book img{flex:none;width:42%;max-width:220px;border-radius:5px;box-shadow:0 16px 34px rgba(0,0,0,.55)}figure.book figcaption{margin:0;font-size:17px;line-height:1.5}
+.dots{display:grid;grid-template-columns:repeat(12,1fr);gap:9px;max-width:440px}.dots i{aspect-ratio:1;border-radius:50%;background:#57496f}.dots i.on{background:#f3b37a}
+.where{display:flex;gap:20px;align-items:flex-start;margin:40px 0 0;padding:26px 0;border-top:1px solid rgba(251,239,216,.18);border-bottom:1px solid rgba(251,239,216,.18)}
+.where>img{flex:none;width:104px;height:auto;border-radius:4px;box-shadow:0 12px 26px rgba(0,0,0,.5)}.where p{margin:0 0 12px;font-size:17.5px;line-height:1.55;overflow-wrap:anywhere}.where p:last-child{margin:0}
+.end{display:flex;gap:16px;align-items:center;margin:26px 0 0;font-size:16.5px;line-height:1.5;color:#c3bacd}.end img{flex:none;width:68px;height:68px;border-radius:50%}
+.credit{margin:22px 0 0;font-size:14.5px;line-height:1.5;color:#c3bacd}
+@media (min-width:700px){.cover{width:100%;margin:0;border-radius:18px}.where>img{width:132px}}
