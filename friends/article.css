@@ -1,7 +1,6 @@
 /* Look for the articles about other people (friends/). News-article reading, in the site's own colors and fonts. */
 *{box-sizing:border-box}html{background:#16121f}
 body{margin:0;background:#16121f;color:#fbefd8;font:400 18.5px/1.65 Karla,"Helvetica Neue",Arial,sans-serif}
-.draft{margin:0;padding:10px 20px;background:#fbefd8;color:#16121f;font-size:15px;line-height:1.4;text-align:center}
 header{padding:18px 20px}header a{display:block;width:150px;margin:0 auto}header img{display:block;width:100%}
 main{max-width:660px;margin:0 auto;padding:0 20px 56px}
 .cover{display:block;width:calc(100% + 40px);margin:0 -20px;height:auto}
@@ -14,7 +13,6 @@ blockquote span{background:linear-gradient(90deg,#c9a7e8,#e8a3c3 55%,#f3b37a);-w
 blockquote cite{display:block;margin-top:10px;font:400 16px/1.45 Karla,sans-serif;color:#c3bacd}
 figure{margin:30px 0}figure img{display:block;width:100%;height:auto;border-radius:14px}figcaption{margin-top:10px;font-size:15.5px;line-height:1.45;color:#c3bacd}
 figure.book{display:flex;gap:18px;align-items:center}figure.book img{flex:none;width:42%;max-width:220px;border-radius:5px;box-shadow:0 16px 34px rgba(0,0,0,.55)}figure.book figcaption{margin:0;font-size:17px;line-height:1.5}
-.dots{display:grid;grid-template-columns:repeat(12,1fr);gap:9px;max-width:440px}.dots i{aspect-ratio:1;border-radius:50%;background:#57496f}.dots i.on{background:#f3b37a}
 .ask{margin:40px 0 0;padding:26px 0 0;border-top:1px solid rgba(251,239,216,.18)}.ask div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.ask p{min-height:3.2em;margin:14px 0 0;line-height:1.6}
 button,.go a{min-height:52px;padding:12px 16px;border:1.5px solid rgba(251,239,216,.4);border-radius:14px;background:transparent;color:#fbefd8;font:700 17px/1.25 Karla,sans-serif;text-align:center;text-decoration:none;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}
 button:hover,.go a:hover{border-color:#fbefd8}button:focus-visible{outline:3px solid #f3b37a;outline-offset:3px}.ask button[aria-pressed=true]{background:#fbefd8;color:#16121f;border-color:#fbefd8}

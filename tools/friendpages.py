@@ -1,11 +1,12 @@
 """Short news-style articles about other authors (friends/*.html), each shown to that author first.
-Until the author says yes, a page has live=False: noindex, a small 'draft' line on top, and it is left out of the
+Until the author says yes, a page has live=False: noindex, and it is left out of the
 menu, site map and 'Keep going' feed. Once they say yes, set live=True (indexed) and list it like any other article.
 Edit PAGES, then run: python3 tools/friendpages.py
 Marvyn's brief: read like a news article and lift the author up, in the site's own look but calmer (friends/article.css).
 A branded cover picture on top (tools/friend_covers.js, one template for everybody), then their own photos and covers in
 the story. After it, one two-button question, big links to the author, a share button and Marvyn's book. That's all
-the extras: no drawings, gadgets or cards. Every fact comes from the page it links to. Praise what the author has done,
+the extras: no drawings, gadgets or cards. Every fact comes from the page it links to. Leave out follower, view, rating and newsletter counts and any note
+about the page being a draft: good for Marvyn to know, odd for the author to read about themselves. Praise what the author has done,
 never how a book reads, unless Marvyn has read it.
 Pictures are ones the author or publisher already posted. Never change a face, say where each came from in 'credit',
 strip the photo data (phones save the location in it), and swap or drop any picture the author asks about."""
@@ -19,8 +20,6 @@ IMG = lambda n, alt: f'<img src="img/{n}" width="{size(n)}" alt="{e(alt)}" loadi
 PIC = lambda n, alt, cap: f'<figure>{IMG(n, alt)}<figcaption>{cap}</figcaption></figure>'            # a photo across the page
 BOOK = lambda n, alt, cap: f'<figure class="book">{IMG(n, alt)}<figcaption>{cap}</figcaption></figure>'  # a cover beside a line of text
 SAYS = lambda q, who: f'<blockquote><span>“{q}”</span><cite>{who}</cite></blockquote>'
-def DOTS(n, on, label, cap):  # one dot per thing, the first `on` of them lit
-    return f'<figure><div class="dots" role="img" aria-label="{e(label)}">{"<i class=on></i>"*on}{"<i></i>"*(n-on)}</div><figcaption>{cap}</figcaption></figure>'
 
 PAGES = [
  dict(f='lucia-de-la-cal', who='Lucía De La Cal', first='Lucía', live=False,
@@ -30,7 +29,7 @@ PAGES = [
    f"In {A('https://www.royalroad.com/fiction/102580/live', 'LIVE')}, the prison sentence is a TV show. The year is 2035. Contestants have to win over the public on social media, and the ones who can’t have to fight on camera.",
    "The woman at the center of it is Rebecca, a former ballet dancer sentenced for arson. She expected a cell. She wakes up in a glass capsule with cameras in the walls and a cheerful voice welcoming her to the show.",
    f"The author is Lucía De La Cal, an {A('https://luciasdystopia.substack.com/about', 'Argentinian writer')} of dark science fiction. LIVE is {A('https://luciasdystopia.substack.com/p/welcome-to-lucias-substack', 'her first novel in English')}. She didn’t start small. It runs 419 pages, she finished it, and she put the whole thing online for free.",
-   "Readers found it. On Royal Road, a site where writers post novels a chapter at a time, LIVE has been viewed more than 43,000 times. It holds a 4.9 out of 5 from the 20 readers who rated it.",
+   "Readers found it, first on Royal Road, a site where writers post novels a chapter at a time, and now on her Substack too.",
    SAYS("Writing may be a necessity for me, but knowing that someone on the other side is reading makes it all the more worthwhile.", "Lucía De La Cal, to her subscribers"),
    f"She’s already on to the next one. {A('https://luciasdystopia.substack.com/archive', 'Obedience')} follows a woman named Annie who lives in a society run by an AI and starts to question it. De La Cal has posted seven chapters since late November.",
    PIC('obedience.jpg', "Obedience as a hardcover and on a phone, with a close-up of an eye on the cover", "Obedience, the novel she’s posting now."),
@@ -65,8 +64,7 @@ PAGES = [
    "Mason knows that part of the country. She grew up in Boise, Idaho, and lives near Portland, Oregon. She’s also been a yoga instructor and a chicken farmer.",
    SAYS("Because Tessa’s story deserves to be told.", f"CB Mason, on {A('https://cbmason.substack.com/p/how-to-answer-the-difficult-questions', 'why she wrote the book')}"),
    PIC('cb-merged.jpg', "CB Mason outside, holding a copy of Merged", "Mason with Merged, the second book in the series."),
-   f"What stands out just as much is how she treats other writers. In 2025, while launching her own first book, Mason {A('https://cbmason.substack.com/p/2025-wrap-up', 'sent her readers 48 newsletters')}. Six of them were reviews of other authors’ books. That’s a lot of room to give other people in the same year you’re selling your own.",
-   DOTS(48, 6, "48 dots, one for each newsletter. 6 are orange.", "Each dot is one newsletter Mason sent in 2025. The orange ones reviewed another author’s book."),
+   f"What stands out just as much is how she treats other writers. {A('https://cbmason.substack.com/p/2025-wrap-up', 'In 2025')}, while launching her own first book, Mason kept using her newsletter to review other authors’ books. That’s a generous thing to do in the same year you’re selling your own.",
   ],
   cover='shattered.jpg', cover_alt="Cover of Shattered by CB Mason", credit="Photos from CB Mason’s website and Substack. Shattered cover from Apple Books.",
   note='Start with Shattered, then Merged. Newsletter subscribers get free companion stories, and signed copies are on Mason’s website.',
@@ -96,7 +94,6 @@ def build(d):
     u = f"https://marvynmylk.com/friends/{d['f']}.html"
     ld = json.dumps({'@context': 'https://schema.org', '@type': 'Article', 'headline': d['title'], 'description': d['desc'], 'datePublished': ISO, 'url': u,
                      'image': f"https://marvynmylk.com/friends/img/{d['f']}-cover.jpg", 'about': {'@type': 'Person', 'name': d['who']}, 'author': {'@type': 'Person', 'name': 'Marvyn Mylk', 'url': 'https://marvynmylk.com/about/'}}, ensure_ascii=False)
-    draft = '' if d['live'] else f"<p class=\"draft\">Draft for {e(d['first'])} to look over. It isn’t listed on my site or in search.</p>\n"
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -122,7 +119,7 @@ def build(d):
 <link rel="stylesheet" href="article.css">
 </head>
 <body>
-{draft}<header><a href="../"><img src="img/wordmark.svg" alt="Marvyn Mylk" width="150" height="23"></a></header>
+<header><a href="../"><img src="img/wordmark.svg" alt="Marvyn Mylk" width="150" height="23"></a></header>
 <main>
 <article>
 <img class="cover" src="img/{d['f']}-cover.jpg" width="1200" height="630" alt="{e(d['who'])} beside {e(d['cover_alt'][0].lower()+d['cover_alt'][1:])}">
