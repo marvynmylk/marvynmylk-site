@@ -130,7 +130,7 @@ def build(d):
 <section class="where">{IMG(d['cover'], d['cover_alt'])}<div><h2>Where to find {e(d['who'])}</h2>
 <p>{e(d['note'])}</p></div>
 <div class="go">{''.join(f'<a href="{u2}">{e(t)}</a>' for t, u2 in d['go'])}<button type="button" class="share" data-u="{u}" data-t="{e(d['title'])}">Send this to a friend who’d like it</button></div></section>
-<a class="mine" href="../the-monster-on-tv/"><img src="img/monster.jpg" width="{size('monster.jpg')}" alt="Cover of The Monster on TV by Marvyn Mylk" loading="lazy"><span><b>I wrote a book too.</b> The Monster on TV puts eight players on a flying saucer, and America votes on who stays. It comes out March 9, 2027. <u>See what it’s about</u></span></a>
+<a class="mine" href="../the-monster-on-tv/"><img src="img/monster.jpg" width="{size('monster.jpg')}" alt="Cover of The Monster on TV by Marvyn Mylk" loading="lazy"><span><b>The Monster on TV</b> Eight players on a flying saucer, and America votes on who stays. A novel by Marvyn Mylk, out March 9, 2027. <u>See what it’s about</u></span></a>
 <p class="credit">{e(d['credit'])}</p>
 </article>
 </main>
