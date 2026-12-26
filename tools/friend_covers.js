@@ -5,6 +5,7 @@
 //   out    where to save the .jpg
 //   name   lines of the name; the last line gets the gradient. Long names shrink to fit.
 //   line   one or two short lines under the name, such as ["Author of","LIVE"] (optional)
+//   ring   a plain color for the ring, such as a party color (optional; rainbow if left out)
 //   photo  square photo for the ring (optional)      pos  CSS object-position if the crop needs a nudge (optional)
 //   book   upright book cover (optional)             art  square or wide show art or logo, used in place of a book (optional)
 //   glow   a dark color taken from the cover, for the light behind it (optional)
@@ -24,7 +25,7 @@ const html=d=>{const pic=d.book||d.art,has=d.photo||pic;return `<!doctype html><
 .pic{position:absolute;box-shadow:0 26px 50px rgba(0,0,0,.6);border-radius:4px}
 .book{height:476px;right:46px;top:62px;transform:rotate(4deg)}.solo .book{height:520px;right:150px;top:52px}
 .art{width:400px;max-height:460px;object-fit:contain;right:52px;top:78px;border-radius:18px;transform:rotate(3deg)}.solo .art{width:540px;right:64px;top:315px;max-height:500px;transform:translateY(-50%) rotate(3deg)}
-.ph{position:absolute;width:326px;height:326px;border-radius:50%;padding:9px;background:${RING};box-shadow:0 22px 44px rgba(0,0,0,.6)}.ph img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:${d.pos||'50% 50%'};display:block}
+.ph{position:absolute;width:326px;height:326px;border-radius:50%;padding:9px;background:${d.ring||RING};box-shadow:0 22px 44px rgba(0,0,0,.6)}.ph img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:${d.pos||'50% 50%'};display:block}
 .duo .ph{left:540px;top:258px}.one .ph{width:480px;height:480px;right:76px;top:75px}
 .r{position:absolute;border-radius:50%;background:${RING};-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 9px),#000 calc(100% - 8px))}
 </style><body class="${d.photo&&pic?'duo':d.photo?'one':'solo'}">
