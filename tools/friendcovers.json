@@ -1,6 +1,6 @@
 [
- {"out":"friends/img/lucia-de-la-cal-cover.jpg","name":["Lucía","De La Cal"],"photo":"friends/img/lucia.jpg","book":"friends/img/live.jpg","glow":"#0f5a63"},
- {"out":"friends/img/katie-alyx-cover.jpg","name":["Katie","Alyx"],"photo":"friends/img/katie.jpg","book":"friends/img/reality.jpg","glow":"#5a5226"},
- {"out":"friends/img/cb-mason-cover.jpg","name":["CB","Mason"],"photo":"friends/img/cb.jpg","book":"friends/img/shattered.jpg","glow":"#1a5560"},
- {"out":"friends/img/michael-g-williams-cover.jpg","name":["Michael G.","Williams"],"photo":"friends/img/michael.jpg","book":"friends/img/fall.jpg","glow":"#54607a"}
+ {"out": "friends/img/lucia-de-la-cal-cover.jpg", "name": ["Lucía", "De La Cal"], "photo": "friends/img/lucia.jpg", "book": "friends/img/live.jpg", "glow": "#0f5a63", "line": ["Author of LIVE"]},
+ {"out": "friends/img/katie-alyx-cover.jpg", "name": ["Katie", "Alyx"], "photo": "friends/img/katie.jpg", "book": "friends/img/reality.jpg", "glow": "#5a5226", "line": ["Author of Reality"]},
+ {"out": "friends/img/cb-mason-cover.jpg", "name": ["CB", "Mason"], "photo": "friends/img/cb.jpg", "book": "friends/img/shattered.jpg", "glow": "#1a5560", "line": ["Author of the", "Forged series"]},
+ {"out": "friends/img/michael-g-williams-cover.jpg", "name": ["Michael G.", "Williams"], "photo": "friends/img/michael.jpg", "book": "friends/img/fall.jpg", "glow": "#54607a", "line": ["Author of", "A Fall in Autumn"]}
 ]

@@ -1,8 +1,10 @@
-// Marvyn's branded cover picture (1200x630), one per person: their name, their photo in the rainbow ring, their book cover.
+// Marvyn's branded cover picture (1200x630), one per person: their name, a short line about them, their photo in the rainbow ring, their book cover.
+// Marvyn's name stays off it, because the page already has it on top (his call, Dec 26, 2026).
 // node tools/friend_covers.js [list.json]      default list: tools/friendcovers.json   (needs Playwright)
 // Each entry:
 //   out    where to save the .jpg
 //   name   lines of the name; the last line gets the gradient. Long names shrink to fit.
+//   line   one or two short lines under the name, such as ["Author of","LIVE"] (optional)
 //   photo  square photo for the ring (optional)      pos  CSS object-position if the crop needs a nudge (optional)
 //   book   upright book cover (optional)             art  square or wide show art or logo, used in place of a book (optional)
 //   glow   a dark color taken from the cover, for the light behind it (optional)
@@ -16,9 +18,9 @@ const html=d=>{const pic=d.book||d.art,has=d.photo||pic;return `<!doctype html><
 @font-face{font-family:F;src:url(${uri('tools/fonts/fraunces-latin-600-normal.woff','font/woff')})}
 *{box-sizing:border-box;margin:0}body{width:1200px;height:630px;position:relative;overflow:hidden;background:radial-gradient(760px 560px at 940px 250px,${d.glow||'#462862'},transparent 75%),radial-gradient(900px 700px at 620px 60px,#462862,transparent 70%),#16121f}
 .grain{position:absolute;inset:0;opacity:.16;mix-blend-mode:overlay}
-.n{position:absolute;left:64px;top:0;height:560px;width:${!has?640:d.photo&&pic?450:520}px;display:flex;flex-direction:column;justify-content:center;font:600 112px/1.06 F;color:#fbefd8;white-space:nowrap}
-.n span{width:max-content;padding-bottom:.12em;margin-bottom:-.12em}.n span:last-child{background:linear-gradient(90deg,#c9a7e8,#e8a3c3 55%,#f3b37a);-webkit-background-clip:text;color:transparent}
-.wm{position:absolute;left:64px;bottom:42px;width:240px}
+.n{position:absolute;left:64px;top:0;height:630px;width:${!has?640:d.photo&&pic?450:520}px;display:flex;flex-direction:column;justify-content:center;font:600 112px/1.06 F;color:#fbefd8;white-space:nowrap}
+.n>span{width:max-content;padding-bottom:.12em;margin-bottom:-.12em}.n>span:last-of-type{background:linear-gradient(90deg,#c9a7e8,#e8a3c3 55%,#f3b37a);-webkit-background-clip:text;color:transparent}
+.n p{margin-top:26px;font-size:44px;line-height:1.2;color:#fbefd8}
 .pic{position:absolute;box-shadow:0 26px 50px rgba(0,0,0,.6);border-radius:4px}
 .book{height:476px;right:46px;top:62px;transform:rotate(4deg)}.solo .book{height:520px;right:150px;top:52px}
 .art{width:400px;max-height:460px;object-fit:contain;right:52px;top:78px;border-radius:18px;transform:rotate(3deg)}.solo .art{width:540px;right:64px;top:315px;max-height:500px;transform:translateY(-50%) rotate(3deg)}
@@ -29,8 +31,8 @@ const html=d=>{const pic=d.book||d.art,has=d.photo||pic;return `<!doctype html><
 ${has?'':[620,450,290,140].map((s,i)=>`<i class=r style="width:${s}px;height:${s}px;left:${930-s/2}px;top:${315-s/2}px;opacity:${[.35,.55,.8,1][i]}"></i>`).join('')}
 ${d.book?`<img class="pic book" src="${uri(d.book)}">`:d.art?`<img class="pic art" src="${uri(d.art)}">`:''}${d.photo?`<div class=ph><img src="${uri(d.photo)}"></div>`:''}
 <svg class=grain width=1200 height=630><filter id=g><feTurbulence type=fractalNoise baseFrequency=.9 numOctaves=2 seed=3 /><feColorMatrix type=saturate values=0 /></filter><rect width=1200 height=630 filter=url(#g) /></svg>
-<div class=n>${d.name.map(l=>`<span>${esc(l)}</span>`).join('')}</div><img class=wm src="${uri('friends/img/wordmark.svg')}"></body>`};
+<div class=n>${d.name.map(l=>`<span>${esc(l)}</span>`).join('')}${d.line?`<p>${d.line.map(esc).join('<br>')}</p>`:''}</div></body>`};
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1200,height:630}});
 for(const d of list){await p.setContent(html(d));await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));
- const n=document.querySelector('.n');let s=112;while(s>40&&(n.scrollWidth>n.clientWidth||[...n.children].reduce((a,c)=>a+c.offsetHeight,0)>470))n.style.fontSize=--s+'px'});
+ const n=document.querySelector('.n');let s=112;while(s>40&&(n.scrollWidth>n.clientWidth||[...n.children].reduce((a,c)=>a+c.offsetHeight,0)>500))n.style.fontSize=--s+'px'});
  fs.mkdirSync(path.dirname(P(d.out)),{recursive:true});await p.screenshot({path:P(d.out),type:'jpeg',quality:90});console.log(d.out)}await b.close()})();
