@@ -9,4 +9,4 @@ CSS='''/*bks*/.bks{display:flex;align-items:center;gap:12px;max-width:440px;marg
 '''
 def block(root,landing=False):
     line='The Monster on TV is out March 9, 2027.' if landing else 'Two new books, coming soon. Be the first to know.'
-    return f'''<!--bks--><a class="bks" href="{root}about/"><span class="cv2"><img src="{root}images/purple-south-cover.jpg" alt="The Purple South" width="38" height="57" loading="lazy"><img src="{root}images/the-monster-on-tv-cover.jpg" alt="The Monster on TV" width="38" height="57" loading="lazy"></span><span><b>The Purple South &amp; The Monster on TV</b><small>{line}</small></span></a><!--/bks-->'''
+    return f'''<!--bks--><a class="bks" href="{root}about/"><span class="cv2"><img src="{root}images/purple-south-cover-small.jpg" alt="The Purple South" width="38" height="57" loading="lazy"><img src="{root}images/the-monster-on-tv-cover-small.jpg" alt="The Monster on TV" width="38" height="57" loading="lazy"></span><span><b>The Purple South &amp; The Monster on TV</b><small>{line}</small></span></a><!--/bks-->'''

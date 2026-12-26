@@ -205,7 +205,7 @@ def subtabs(root, cur):
     href = lambda p: root + (p[:-10] if p.endswith('/index.html') else p)
     li = ''.join(f'<a href="{href(p)}"{" aria-current=page" if p == cur else ""}>{n}</a>' for p, n in MONSTER)
     return (f'<nav class="mm-sub" aria-label="The Monster on TV"><a class="cv" href="{root}the-monster-on-tv/" aria-label="The Monster on TV">'
-            f'<img src="{root}images/the-monster-on-tv-cover.jpg" alt="" width="32" height="51"></a>{li}</nav>')
+            f'<img src="{root}images/the-monster-on-tv-cover-small.jpg" alt="" width="32" height="51"></a>{li}</nav>')
 
 def row(x, root):
     return (f'<a class="mm-r" href="{root}{x["p"]}"><img src="{root}{thumb(x["i"])}" alt="" loading="lazy" width="720" height="378">'

@@ -1,11 +1,15 @@
 """Builds images/share.jpg (the link preview) from images/profile.webp and both cover images.
-Run after changing any of them:  python3 tools/make_share_image.py"""
+Run after changing any of them:  python3 tools/make_share_image.py
+Also builds the small covers (images/*-cover-small.jpg) that the menu, book strip and chips use. They stay under 200 pixels
+wide on purpose: Threads and Facebook ignore pictures that small, so a shared link is less likely to show a book cover by mistake."""
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import numpy as np
 import os
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R=ROOT+"/images/"; FD=ROOT+"/tools/fonts/"
 FR=lambda s: ImageFont.truetype(FD+"fraunces-latin-600-normal.woff", s)
 W,H=1200,630
+for n in ("the-monster-on-tv","purple-south"):
+    c=Image.open(R+n+"-cover.jpg").convert("RGB"); c.resize((180,round(c.height*180/c.width)),Image.LANCZOS).save(R+n+"-cover-small.jpg",quality=92,subsampling=0)
 yy,xx=np.mgrid[0:H,0:W]
 r=np.sqrt(((xx-930)/700)**2+((yy-180)/520)**2)
 base=np.array([22,18,31],float); glow=np.array([70,40,98],float)
