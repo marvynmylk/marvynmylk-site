@@ -72,6 +72,14 @@ div.champ{margin:18px 0 0;padding:26px 18px;border-radius:24px;text-align:center
 .vc table{width:auto;font-size:14.5px}.vc td,.vc th{white-space:nowrap}.vc tr th:first-child{position:sticky;left:0;background:#2a2338;font-weight:700;max-width:128px;overflow:hidden;text-overflow:ellipsis}.vc td.c{color:#f3b37a;font-weight:700}.vc td.k{color:#bdb4c7}.vc td.x{background:rgba(212,31,85,.28);color:#ffd5dc}.vc td.no{background:rgba(0,0,0,.22)}
 .odd .alt{width:100%}.bar{display:grid;grid-template-columns:minmax(0,118px) 1fr 52px;gap:10px;align-items:center;margin:0 0 8px;font-size:15.5px}.bar span{overflow-wrap:anywhere;line-height:1.2}.bar i{display:block}.bar u{display:block;height:20px;border-radius:4px;background:#c9a7e8}.bar b{text-align:right;font-variant-numeric:tabular-nums}
 .cap{font-size:14.5px;color:var(--muted)}
+.casts{display:grid;gap:8px;margin:0 0 16px}.casts button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:10px 16px;border:0;border-radius:14px;background:#f3b37a;color:#1b1530;font:800 24px/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;text-align:left;cursor:pointer}.casts span{font:700 16px Karla,sans-serif;text-transform:none}
+#sim .own{margin:0 0 8px;font-size:17px}
+.champ .acts button{flex:1 1 100%}
+.shot{margin:14px 0 0}.shot img{display:block;width:100%;max-width:340px;margin:0 auto;border-radius:14px}.shot p{margin:8px 0 0;font-size:15.5px}
+.saved{margin:14px 0 0;padding:20px 18px;border-radius:24px;border:1px solid #d41f55;background:radial-gradient(120% 90% at 0 0,rgba(212,31,85,.28),var(--ink-2) 70%)}
+.saved .bk{display:flex;gap:16px;align-items:center}.saved .bk img{flex:none;width:96px;height:auto;border-radius:6px;box-shadow:0 14px 30px -12px #000}
+.saved h2{margin:0 0 8px;font-size:25px;overflow-wrap:anywhere}.saved p{margin:0;font-size:16.5px;line-height:1.45}
+.saved form{display:grid;gap:8px;margin:18px 0 0}.saved label{font-weight:700}.saved input{width:100%;min-height:50px;padding:12px 15px;border-radius:14px;border:1px solid rgba(251,239,216,.3);background:#16121f;color:#fbefd8;font:500 17px Karla,sans-serif}.saved .say{font-weight:700;color:#e8a3c3}.saved .say:empty{display:none}
 
 .join{position:relative;margin:36px 0 0;padding:22px 20px 20px;border-radius:22px;background:radial-gradient(120% 90% at 50% 0%,rgba(150,90,220,.28),rgba(31,26,43,0) 70%),#1f1a2b;border:1px solid rgba(201,167,232,.28);text-align:center;overflow:hidden}
 .join img{width:76px;height:76px;border-radius:50%;border:3px solid #e8a3c3;display:block;margin:0 auto 14px}
@@ -197,7 +205,7 @@ div.champ{margin:18px 0 0;padding:26px 18px;border-radius:24px;text-align:center
 <main>
 <article>
 <h1>Big Brother and Survivor <b>simulator</b></h1>
-<p class="lede">Type in your friends and pick house or island. Watch a whole season until somebody wins. It's free, fan-made and not connected to either show.</p>
+<p class="lede">Pick a cast and watch a whole season until somebody wins. It's free, fan-made and not connected to either show.</p>
 <section id="sim" aria-label="Season simulator"><div class="pad"><h2>Who's on the show?</h2><p>The simulator needs JavaScript turned on.</p></div></section>
 <div id="eps"></div><div id="end"></div>
 <p class="cap">Free, no sign-up. Everything runs in your browser.</p>
@@ -355,8 +363,8 @@ return{eps:eps,order:order,win:win,score:sc,P:P,hist:hist,jury:fv,fin:F,teams:st
 window.season=season;
 })();
 (function(){
-var el=document.getElementById('sim'),out=document.getElementById('eps'),end=document.getElementById('end'),S,st={n:[],f:'house',t:1,s:''},shown=0,
-SAMPLE='Dracula, Elizabeth Bennet, Sherlock Holmes, Medusa, Jay Gatsby, Lady Macbeth, Robin Hood, Captain Ahab, Cleopatra, Scrooge, Dorothy Gale, The Creature';
+var CASTS=[['Famous villains','Dracula, Captain Hook, Medusa, The Queen of Hearts, Mr. Hyde, Lady Macbeth, Long John Silver, The Big Bad Wolf, Professor Moriarty, Scrooge, Captain Ahab, The Evil Stepmother'],['Fairy tale people','Cinderella, Pinocchio, Goldilocks, Snow White, Rapunzel, Hansel, Gretel, Jack, Red Riding Hood, The Frog Prince, Rumpelstiltskin, Humpty Dumpty'],['Old book legends','Dracula, Elizabeth Bennet, Sherlock Holmes, Medusa, Jay Gatsby, Lady Macbeth, Robin Hood, Captain Ahab, Cleopatra, Scrooge, Dorothy Gale, The Creature']];
+var el=document.getElementById('sim'),out=document.getElementById('eps'),end=document.getElementById('end'),S,st={n:[],f:'house',t:1,s:''},shown=0;
 function $(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function parse(v){var seen={};return v.split(/[\n,;|]+/).map(function(x){return x.trim().replace(/\s+/g,' ').slice(0,28)}).filter(function(x){var k=x.toLowerCase();if(!x||seen[k])return false;return seen[k]=1})}
 function seed(){var a='abcdefghjkmnpqrstuvwxyz23456789',s='';for(var i=0;i<6;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
@@ -372,15 +380,17 @@ function fill(p,t){t.split(/(\{\d+\})/).forEach(function(x){var m=/^\{(\d+)\}$/.
 function btn(t,c,f){var b=$('button',c,t);b.type='button';b.addEventListener('click',f);return b}
 function setup(msg){
  out.innerHTML='';end.innerHTML='';el.innerHTML='';shown=0;
- var p=$('div','pad');p.appendChild($('h2','','Who\'s on the show?'));
- var ta=$('textarea');ta.rows=5;ta.id='cast';ta.placeholder='Six to twenty names, with commas';ta.setAttribute('aria-label','Your cast, with commas');ta.autocomplete='off';ta.value=st.n.join(', ');p.appendChild(ta);
+ var p=$('div','pad');p.appendChild($('h2','','Tap a cast to start'));
+ var cs=$('div','casts');CASTS.forEach(function(c){var b=btn(c[0],'',function(){st.n=parse(c[1]);st.s=seed();start()});b.appendChild($('span','','Play'));cs.appendChild(b)});p.appendChild(cs);
+ p.appendChild($('p','own','Or put your own friends in.'));
+ var ta=$('textarea');ta.rows=3;ta.id='cast';ta.placeholder='Six to twenty names, with commas';ta.setAttribute('aria-label','Your cast, with commas');ta.autocomplete='off';ta.value=st.n.join(', ');p.appendChild(ta);
  var c=$('p','cnt');c.setAttribute('role','status');p.appendChild(c);
  var fm=$('div','fm');[['house','House','A captain puts two people on the block. Everybody else votes.'],['island','Island','Two teams, then a merge. Everybody votes. One hidden idol.']].forEach(function(f){var b=btn('','',function(){st.f=f[0];[].forEach.call(fm.children,function(x){x.setAttribute('aria-pressed',x===b)})});b.appendChild($('strong','',f[1]));b.appendChild($('span','',f[2]));b.setAttribute('aria-pressed',st.f===f[0]);fm.appendChild(b)});p.appendChild(fm);
  var tw=$('label','tw'),ck=$('input');ck.type='checkbox';ck.checked=!!st.t;ck.addEventListener('change',function(){st.t=ck.checked?1:0});tw.appendChild(ck);tw.appendChild($('span','','Add twists: a double vote night, and one person comes back'));p.appendChild(tw);
  var go=btn('Start the season','main',function(){st.n=parse(ta.value);st.s=seed();start()});
  function chk(){var n=parse(ta.value).length;go.disabled=n<6||n>20;c.textContent=n===0?'':n<6?n+' so far. Add '+(6-n)+' more.':n>20?n+' names. The house only holds 20.':n+' players.'}
  ta.addEventListener('input',chk);
- var b=$('div','bot');b.appendChild(go);b.appendChild(btn('Fill it with people from old books','alt',function(){ta.value=SAMPLE;chk()}));p.appendChild(b);el.appendChild(p);chk();if(msg)ta.focus()}
+ var b=$('div','bot');b.appendChild(go);p.appendChild(b);el.appendChild(p);chk();if(msg)ta.focus()}
 function wall(){var w=document.getElementById('wall');if(!w)return;var left=shown?(S.eps[shown-1].left||S.fin):st.n.map(function(_,i){return i}),last=shown===S.eps.length;w.innerHTML='';st.n.forEach(function(x,i){var d=$('div',(left.indexOf(i)<0?'gone':'')+(last&&i===S.win?' won':''));d.appendChild(face(i));d.appendChild($('span','',x));w.appendChild(d)});
  document.getElementById('lft').textContent=last?st.n[S.win]+' won.':left.length+' left'}
 function start(sent){
@@ -403,12 +413,31 @@ function say(b,t){var o=b.textContent;b.textContent=t;setTimeout(function(){b.te
 function copy(t,b){function old(){var a=$('textarea');a.value=t;document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();say(b,ok?'Copied':'Copy blocked by your browser')}if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){say(b,'Copied')},old);else old()}
 function md(x){return x.replace(/([\\*_\[\]~`^|])/g,'\\$1')}
 function reddit(){var n=st.n.map(md);return'**'+n[S.win]+' won, '+S.score+'**\n\n|Place|Player|Competitions won|Votes against|\n|:-|:-|:-|:-|\n'+S.order.map(function(i,k){return'|'+ord(k+1)+'|'+n[i]+'|'+S.P[i].w+'|'+S.P[i].v+'|'}).join('\n')+'\n\n[Watch this exact season]('+link()+')'}
+function poster(){var c=$('canvas');c.width=1080;c.height=1350;var x=c.getContext('2d'),F=function(s){return'800 '+s+'px "Barlow Condensed",Impact,sans-serif'},W=st.n[S.win].toUpperCase();
+ var g=x.createRadialGradient(540,300,60,540,420,1000);g.addColorStop(0,'#7a4a1e');g.addColorStop(1,'#1b1530');x.fillStyle=g;x.fillRect(0,0,1080,1350);x.textAlign='center';x.textBaseline='middle';
+ function dot(i,cx,cy,rad,on){x.beginPath();x.arc(cx,cy,rad,0,7);x.fillStyle=on?'hsl('+Math.round(i*360/st.n.length+12)+',52%,40%)':'#4a4458';x.fill();if(on){x.lineWidth=16;x.strokeStyle='#f3b37a';x.stroke()}x.fillStyle=on?'#fff':'#cfc7da';x.font=F(rad*.85);x.fillText(ini(st.n[i]),cx,cy+rad*.05)}
+ dot(S.win,540,290,170,1);
+ var z=190;x.font=F(z);while(x.measureText(W).width>980&&z>60){z-=4;x.font=F(z)}x.fillStyle='#fbefd8';x.fillText(W,540,590);
+ x.font=F(92);x.fillStyle='#f3b37a';x.fillText('WON THE SEASON, '+S.score.toUpperCase(),540,730);
+ var o=S.order.slice(1),per=o.length>12?10:o.length>6?Math.ceil(o.length/2):o.length,rd=o.length>12?40:56;
+ o.forEach(function(i,k){var row=Math.floor(k/per),m=Math.min(per,o.length-row*per),gap=rd*2+20;dot(i,540+(k%per-(m-1)/2)*gap,880+row*gap,rd,0)});
+ x.font=F(64);x.fillStyle='#fbefd8';x.beginPath();x.roundRect(170,1180,740,110,55);x.fill();x.fillStyle='#1b1530';x.fillText('marvynmylk.com/simulator',540,1238);return c}
+function saved(){var d=$('section','saved'),k=$('div','bk'),im=$('img');im.src='../images/the-monster-on-tv-cover.jpg';im.alt='The Monster on TV cover';im.width=96;im.height=153;k.appendChild(im);var t=$('div');t.appendChild($('h2','',st.n[S.win]+' won. But would America have saved them?'));t.appendChild($('p','','In my novel, eight players are on a flying saucer, and America votes on who stays.'));var a=$('a','go','See The Monster on TV');a.href='../the-monster-on-tv/';t.appendChild(a);k.appendChild(t);d.appendChild(k);
+ var real=document.querySelector('form.signup');if(!real)return d;
+ var f=$('form'),l=$('label','','Want to know the day it\'s out?'),i=$('input'),b=$('button','main','Tell me'),say=$('p','say');l.htmlFor=i.id='winmail';i.type='email';i.required=true;i.placeholder='Your email';i.autocomplete='email';b.type='submit';say.setAttribute('role','status');[l,i,b,say].forEach(function(e){f.appendChild(e)});
+ /* sends the page's one real sign-up form, tagged so these can be counted */
+ f.addEventListener('submit',function(e){e.preventDefault();var sp=real.querySelector('[name="signup-spot"]'),was=sp&&sp.value,main=real.parentNode.querySelector('.st'),mb=real.querySelector('button[type=submit]');if(mb.disabled)return;b.disabled=true;if(sp)sp.value='simulator-winner';real.querySelector('[name=email]').value=i.value;
+  var o=new MutationObserver(function(){say.textContent=main.textContent;if(/^Adding/.test(main.textContent))return;o.disconnect();b.disabled=false;if(sp)sp.value=was;if(/^You/.test(main.textContent)){l.remove();i.remove();b.remove()}});o.observe(main,{childList:true,characterData:true,subtree:true});real.requestSubmit()});
+ d.appendChild(f);return d}
 function finish(){end.innerHTML='';
  var w=$('div','champ');w.appendChild(face(S.win));w.appendChild($('h2','',st.n[S.win]+' wins'));w.appendChild($('p','','The jury voted '+S.score+'. '+S.P[S.win].w+(S.P[S.win].w===1?' competition won, ':' competitions won, ')+S.P[S.win].v+(S.P[S.win].v===1?' vote':' votes')+' against all season.'));
  var a=$('div','acts');
- a.appendChild(btn('Send this season','main',function(){var b=this,u=link(),t=st.n[S.win]+' won. See how it happened.';t='Watch what happened to this cast.';if(navigator.share)navigator.share({title:'Reality show simulator',text:t,url:u}).catch(function(){});else copy(u,b)}));
+ a.appendChild(btn('Post the winner','main',function(){var c=poster(),nm=st.n[S.win];c.toBlob(function(bl){function show(){var o=w.querySelector('.shot');if(o)o.remove();o=$('div','shot');var im=$('img');im.src=c.toDataURL('image/jpeg',.92);im.alt=nm+' won the season, '+S.score;o.appendChild(im);o.appendChild($('p','','Press and hold the picture to save it.'));w.appendChild(o);o.scrollIntoView({block:'center'})}
+  var f=null;try{f=new File([bl],'season-winner.png',{type:'image/png'})}catch(e){}
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(function(e){if(e.name!=='AbortError')show()});else show()},'image/png')}));
+ a.appendChild(btn('Send this season','alt',function(){var b=this,u=link(),t=st.n[S.win]+' won. See how it happened.';t='Watch what happened to this cast.';if(navigator.share)navigator.share({title:'Big Brother and Survivor simulator',text:t,url:u}).catch(function(){});else copy(u,b)}));
  a.appendChild(btn('Copy the results for Reddit','alt',function(){copy(reddit(),this)}));
- a.appendChild(btn('Same cast, new season','alt',function(){st.s=seed();start()}));w.appendChild(a);end.appendChild(w);
+ a.appendChild(btn('Same cast, new season','alt',function(){st.s=seed();start()}));w.appendChild(a);end.appendChild(w);end.appendChild(saved());
  end.appendChild($('h2','','How everybody finished'));
  var t=$('div','tb'),tt=$('table'),h=$('tr');['','Player','Wins','Votes against'].forEach(function(x){h.appendChild($('th','',x))});tt.appendChild(h);S.order.forEach(function(i,k){var r=$('tr');r.appendChild($('td','',ord(k+1)));r.appendChild($('td','',st.n[i]));r.appendChild($('td','',S.P[i].w));r.appendChild($('td','',S.P[i].v));tt.appendChild(r)});t.appendChild(tt);end.appendChild(t);
  end.appendChild($('h2','','Who voted for who'));end.appendChild($('p','cap','Swipe the chart sideways.'));
