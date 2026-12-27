@@ -433,6 +433,18 @@ th{position:sticky;top:0;background:var(--ink-2);color:var(--muted);font-size:13
 .sitefoot .smap a:hover{color:#e8a3c3}
 @media (min-width:700px){.sitefoot .smap{grid-template-columns:repeat(4,1fr)}}
 /*/foot*/
+/*remind*/.rmd{margin:0 0 22px;padding:20px 18px 18px;border-radius:22px;background:linear-gradient(160deg,#ffe27a,#ffd23f 60%,#f9c22e);color:#1a1430}
+.rmd h2{margin:0 0 6px;font:600 24px/1.15 "Fraunces",Georgia,serif;color:#1a1430}
+.rmd p{margin:0;font-size:16px;line-height:1.45;color:#3b2f10}
+.rmd .f{display:grid;gap:8px;margin:14px 0 0}
+.rmd input{width:100%;min-width:0;padding:14px 15px;border-radius:14px;border:2px solid rgba(26,20,48,.35);background:#fffaf0;color:#1a1430;font:600 17px Karla,sans-serif}
+.rmd input::placeholder{color:#6f6040}
+.rmd input:focus-visible,.rmd button:focus-visible{outline:3px solid #1a1430;outline-offset:2px}
+.rmd button{padding:15px 22px;border:0;border-radius:14px;background:#1a1430;color:#ffe27a;font:800 17px Karla,sans-serif;cursor:pointer}
+.rmd button:disabled{opacity:.6}
+.rmd .fn{margin:10px 0 0;font-size:14px}
+.rmd .rs{margin:10px 0 0;font-weight:700;color:#7a1f2b}.rmd .rs:empty{display:none}
+@media(min-width:560px){.rmd .f{grid-template-columns:1fr auto}}/*/remind*/
 </style>
 </head>
 <body>
@@ -445,6 +457,7 @@ th{position:sticky;top:0;background:var(--ink-2);color:var(--muted);font-size:13
 <article>
 <h1>Alabama election dates <span>2027 and 2028.</span></h1>
 <div class="nx" id="nx" aria-live="polite"><small>Next statewide election</small><div class="cd"><div><b id="cdd">–</b><span>days</span></div><div><b id="cdh">–</b><span>hours</span></div><div><b id="cdm">–</b><span>min</span></div></div><h2 id="nxt">2028 primary</h2><p id="nxd">Tuesday, March 7, 2028</p></div>
+<section class="rmd" id="remind" aria-labelledby="rmd-h"><h2 id="rmd-h">Want a reminder before you vote?</h2><p>I'll email you before each statewide election, plus new maps and news about my books.</p><div class="f"><input type="email" id="rmd-e" placeholder="Your email" autocomplete="email" aria-label="Email address"><button type="button" id="rmd-b">Remind me</button></div><p class="rs" role="status"></p><p class="fn">Free. No spam. I'll never sell your email.</p></section>
 <div class="answer"><b class="k">Short answer</b><p>Alabama's next statewide election is the <b>2028 primary on Tuesday, March 7, 2028</b>, followed by a runoff on April 4 and the general election on <b>Tuesday, November 7, 2028</b>. There are no statewide elections in 2027, but four cities vote on August 24, 2027.</p></div>
 <h2>Every date, in order</h2>
 <ol class="tl"><li class="loc" data-d="2027-08-24"><time datetime="2027-08-24">Tuesday, August 24, 2027</time><h3>City elections</h3><p class="w">Montgomery, Mountain Brook, Scottsboro and Talladega</p><p>Only in those cities. Check with your city clerk for others.</p>
@@ -568,5 +581,15 @@ if(!AUTO||ls('mm_signed')||ls('mm_sheet')||seen.length<2)return;  // when on: on
 var done=false;function chk(){if(done)return;var y=window.scrollY+innerHeight,h=document.documentElement.scrollHeight;var j=document.getElementById('join');
 if(j&&j.getBoundingClientRect().top<innerHeight)return;if(y/h>.4){done=true;open('auto')}}
 addEventListener('scroll',chk,{passive:true});addEventListener('scroll',function(){var j=document.getElementById('join');if(j&&sh.classList.contains('up')&&j.getBoundingClientRect().top<innerHeight*.8)sh.classList.remove('up')},{passive:true});setTimeout(chk,12000)})();</script><!--/tsjs-->
+<script>/*remind: sends the page's one book-news form*/(function(){var box=document.getElementById('remind'),f=document.querySelector('form.signup');if(!box||!f)return;
+var e=document.getElementById('rmd-e'),b=document.getElementById('rmd-b'),st=box.querySelector('.rs');
+e.addEventListener('keydown',function(v){if(v.key==='Enter'){v.preventDefault();b.click()}});
+b.addEventListener('click',async function(){if(!e.value||!e.checkValidity()){st.textContent='Add a full email address so I can reach you.';e.focus();return}
+var d=new FormData(f);d.set('email',e.value);d.set('signup-spot','top:'+f.querySelector('[name=signup-spot]').value);
+b.disabled=true;st.textContent='Sending…';
+try{var r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(d).toString()});if(!r.ok)throw 0;
+try{localStorage.setItem('mm_signed','1');window.goatcounter&&window.goatcounter.count({path:'signup-top',title:'signup-top',event:true})}catch(x){}
+box.querySelector('.f').hidden=true;box.querySelector('.f').style.display='none';box.querySelector('.fn').hidden=true;box.querySelector('h2').textContent="You're in.";box.querySelector('p').textContent="I'll email you before the next statewide election.";st.textContent=''}
+catch(x){st.textContent='Something went wrong. Please try again.';b.disabled=false}})})();</script>
 </body>
 </html>
