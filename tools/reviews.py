@@ -62,7 +62,7 @@ g|That said, if this ever comes out as a movie or series, <mark>I'd absolutely w
 dict(slug='fairy-tale', title='Fairy Tale', author='Stephen King', stars=4,
   seo="Fairy Tale review: my first Stephen King novel",
   desc="Marvyn Mylk's 4-star review of Fairy Tale by Stephen King: a strong first third, side quests of side quests, and an ending that landed.",
-  og='Fairy Tale: Harry Potter-level potential.',
+  og='Fairy Tale: a world with room for many more books.',
   when='I finished it <b>Dec 12, 2025</b>',
   yes="You want a big, imaginative story with an ending that lands. It's a good first Stephen King.",
   no="You want it tight. Some parts didn't need to be included, and it's very dense at times.",
@@ -75,8 +75,7 @@ y|As the story went on, there were moments where it felt like we were in <mark>a
 y|Those parts didn't ruin the experience, but they did pull me slightly out of the main story, like, okay Stephen, we get it, you have ideas.
 g|What really worked for me was the message toward the end and how King wrapped everything up. I know he sometimes gets a bad rap for his endings, but this one landed for me. It felt <mark>thoughtful, intentional, and satisfying.</mark>
 p|Visually, this book is fantastic. The images were so clear in my head that I could easily see this as a TV series or a multi-season adaptation.
-p|There's enough here that it could have been several books.
-PULL p|With a little trimming and tightening, this world had <b>Harry Potter-level potential.</b>
+PULL p|With a little trimming and tightening, this world <b>has potential to have many more books.</b>
 g|I don't think I'll reread this one, but I'm glad I experienced it. It also made me want to read more Stephen King.
 y|It's probably a little odd that my first King fiction wasn't straight horror, but now I'm excited to see what else he has to offer."""),
 
