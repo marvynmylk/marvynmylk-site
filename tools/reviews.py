@@ -13,6 +13,7 @@ import os, re, sys, json, html
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COL = {'g': '#4fd089', 'p': '#e8a3c3', 'r': '#ef3b45', 'c': '#f08a8a', 'y': '#e9c46a', 'b': '#7aa7e8'}
 PUBLISHED = '2026-12-27'
+REAL_COVERS = {'the-housemaid'}   # slugs whose images/books/<slug>.jpg is the real cover, not a title card
 
 BOOKS = [
 dict(slug='the-housemaid', title='The Housemaid', author='Freida McFadden', stars=2,
@@ -47,10 +48,10 @@ dict(slug='red-rising', title='Red Rising', author='Pierce Brown', stars=2,
   yes="You love a huge sci-fi world. The first 20 percent is so good I was ready to give it five stars.",
   no="You get lost when lots of new names and ideas come fast. Around halfway I was reading chapter summaries.",
   blurb='My 2-star review.',
-  TEXT="""g|I really loved Red Rising when I first started reading it on Kindle on my phone. I loved it so much that I actually went to Barnes & Noble to buy the paperback so I could keep reading.
+  TEXT="""g|I really loved Red Rising when I first started reading it on Kindle on my phone.
+PULL g|I loved it so much that I went to Barnes & Noble <b>to buy the paperback so I could keep reading.</b>
 g|At first, I was completely hooked. It was captivating, intense, and <mark>I was fully invested.</mark>
-c|But the book expanded far faster than I could keep up with as a reader.
-PULL c|It felt like <b>an entire franchise crammed into a single novel.</b>
+c|But the book expanded far faster than I could keep up with as a reader. It felt like <mark>an entire franchise crammed into a single novel.</mark>
 c|There were so many new names, characters, and concepts introduced so quickly that I started getting really lost.
 y|This is technically a DNF for me. Around the halfway point I had to start reading chapter summaries just to understand what was happening.
 y|I'd read one chapter, then read a summary for the next, going back and forth, until eventually <mark>I was mostly just reading summaries.</mark> Even then, I still struggled to fully grasp everything.
@@ -61,7 +62,7 @@ g|That said, if this ever comes out as a movie or series, <mark>I'd absolutely w
 dict(slug='fairy-tale', title='Fairy Tale', author='Stephen King', stars=4,
   seo="Fairy Tale review: my first Stephen King novel",
   desc="Marvyn Mylk's 4-star review of Fairy Tale by Stephen King: a strong first third, side quests of side quests, and an ending that landed.",
-  og='Fairy Tale: okay Stephen, we get it.',
+  og='Fairy Tale: Harry Potter-level potential.',
   when='I finished it <b>Dec 12, 2025</b>',
   yes="You want a big, imaginative story with an ending that lands. It's a good first Stephen King.",
   no="You want it tight. Some parts didn't need to be included, and it's very dense at times.",
@@ -71,18 +72,18 @@ p|This was actually my first Stephen King fiction novel. I've read On Writing, b
 g|It's a strong, imaginative story, even when it starts to wander a bit.
 g|The first third of the book is easily the strongest for me. That section really hooked me, and I loved the main character.
 y|As the story went on, there were moments where it felt like we were in <mark>a side quest of a side quest of a side quest.</mark>
-y|Those parts didn't ruin the experience, but they did pull me slightly out of the main story.
-PULL y|Like, okay Stephen, <b>we get it, you have ideas.</b>
+y|Those parts didn't ruin the experience, but they did pull me slightly out of the main story, like, okay Stephen, we get it, you have ideas.
 g|What really worked for me was the message toward the end and how King wrapped everything up. I know he sometimes gets a bad rap for his endings, but this one landed for me. It felt <mark>thoughtful, intentional, and satisfying.</mark>
 p|Visually, this book is fantastic. The images were so clear in my head that I could easily see this as a TV series or a multi-season adaptation.
-p|There's enough here that it could have been several books. With a little trimming and tightening, this world had <mark>Harry Potter-level potential.</mark>
+p|There's enough here that it could have been several books.
+PULL p|With a little trimming and tightening, this world had <b>Harry Potter-level potential.</b>
 g|I don't think I'll reread this one, but I'm glad I experienced it. It also made me want to read more Stephen King.
 y|It's probably a little odd that my first King fiction wasn't straight horror, but now I'm excited to see what else he has to offer."""),
 
 dict(slug='the-grownup', title='The Grownup', author='Gillian Flynn', stars=3,
   seo="The Grownup review: read it, don't listen to it",
   desc="Marvyn Mylk's 3-star review of The Grownup by Gillian Flynn: stronger writing than Freida McFadden, and truly the worst audiobook he's ever listened to.",
-  og='The Grownup: the worst audiobook I ever heard.',
+  og="The Grownup: read it, don't listen to it.",
   when='I finished it <b>Jan 29, 2026</b><br>on audiobook',
   yes="You want a short Gillian Flynn story. The writing is stronger than Freida McFadden.",
   no="You were going to get the audiobook. Truly the worst one I've ever listened to.",
@@ -92,11 +93,12 @@ p|I've never read Flynn before, but I've seen Gone Girl and Sharp Objects, both 
 y|I do wish she'd release something new, though. This story was fine, but <mark>it left me wanting more.</mark>
 r|That said, the audiobook production was absolutely horrible. <mark>Truly the worst audiobook I've ever listened to.</mark>
 r|There were pronunciation issues, and when the narrator messed up, you could clearly hear her stop and fix it. None of it felt edited properly.
-r|You could hear every breath, pause, and random sound in a way that audiobooks usually smooth out.
-PULL r|It felt like <b>a school project.</b>
+r|You could hear every breath, pause, and random sound in a way that audiobooks usually smooth out. It felt like a school project.
 y|At one point, I swear the narrator even broke from the story and said something like, "Oh my God, this is so me." It might have technically been part of the text, but the fact that I wasn't sure says everything about how messy the production was. 🤣
 g|By about the halfway point, the story itself became enjoyable enough that the terrible audiobook started to <mark>almost amuse me instead of annoy me.</mark>
-g|So overall, I liked the story, but the audiobook seriously did it no favors. I'd absolutely read more Gillian Flynn. I just would not listen to this one again."""),
+g|So overall, I liked the story, but the audiobook seriously did it no favors.
+PULL g|I'd absolutely <b>read more Gillian Flynn.</b>
+g|I just would not listen to this one again."""),
 
 dict(slug='the-signal', title='The Signal', author='Eric Buchman', stars=5,
   seo="The Signal review: Paget Brewster is perfect",
@@ -212,7 +214,7 @@ def page(b):
           "itemReviewed": {"@type": "Book", "name": b['title'], "author": {"@type": "Person", "name": b['author']}},
           "reviewBody": first}
     s = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>', s, count=1, flags=re.S)
-    real = os.path.exists(os.path.join(R, f"images/books/{b['slug']}.jpg")) and not b.get('card')
+    real = b['slug'] in REAL_COVERS
     alt = f"Cover of {b['title']} by {b['author']}" if real else f"{b['title']} by {b['author']}"
     st = '★' * b['stars'] + (f'<span class="off">{"★" * (5 - b["stars"])}</span>' if b['stars'] < 5 else '')
     top = f'''<header class="bhero">
