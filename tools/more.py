@@ -136,6 +136,14 @@ BLURB = {   # one-liners for pages whose description runs long
     'the-monster-on-tv/pop.html': 'Every bubble has something inside.',
     'the-monster-on-tv/index.html': 'A reality show in orbit. America votes who stays.',
     'books/a-promised-land.html': 'My 5-star review.',
+    'books/the-housemaid.html': 'My 2-star review.',
+    'books/red-rising.html': 'My 2-star review.',
+    'books/fairy-tale.html': 'My 4-star review.',
+    'books/the-grownup.html': 'My 3-star review.',
+    'books/the-signal.html': 'My 5-star review.',
+    'books/the-coming-storm.html': 'My 4-star review.',
+    'books/the-greatest-minds-and-ideas-of-all-time.html': 'My 5-star review.',
+    'books/mindfulness-in-plain-english.html': 'My 5-star review.',
     'books/index.html': 'The Monster on TV and The Purple South.',
 }
 
@@ -155,7 +163,7 @@ def pages():
         s = _head(x['path']); book = x['path'].startswith(BOOKISH) or 'name="mm:ending" content="book"' in s
         c = cats(x['path'], book)
         e = dict(p=x['path'], t=x['t'], b=BLURB.get(x['path']) or blogrows.blurb(x), i=x['img'], c=c)
-        if not book or x['path'] == 'books/a-promised-land.html': e['pol'] = 1    # never shown on the book pages
+        if not book or x['path'] in ('books/a-promised-land.html', 'books/the-coming-storm.html'): e['pol'] = 1    # never shown on the book pages
         if x['path'].startswith('people/'):
             e['who'] = 1; m = re.match(r'(?:(?:Rep|Sen|Gov)\. )?(.+?(?<!Rep)(?<!Sen)(?<!Gov)\.)(\s|$)', html.unescape(x['k']))
             if m: e['b'] = m[1]
