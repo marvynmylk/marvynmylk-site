@@ -341,6 +341,7 @@ a:focus-visible{outline:3px solid #f3b37a;outline-offset:2px}
 .sp{flex:none;width:92px;height:140px;border-radius:5px 9px 9px 5px;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 50%,#000));box-shadow:inset 6px 0 0 rgba(0,0,0,.22),0 10px 22px -10px #000;padding:11px 7px 10px 13px;display:flex;flex-direction:column;justify-content:space-between}
 .sp b{font:800 17px/1.03 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;color:#fff}.sp i{font:700 11.5px/1.2 Karla,sans-serif;color:#fff}
 .sp.me{background:#06070d url(../images/the-monster-on-tv-cover.jpg) center/cover;box-shadow:0 10px 22px -10px #000}
+.cv{flex:none;align-self:flex-start;width:92px;height:auto;border-radius:4px;box-shadow:0 10px 22px -10px #000}
 .tx{min-width:0}.tx h3{margin:0 0 2px;font:600 22px/1.2 Fraunces,Georgia,serif}.tx p{margin:0 0 9px;font-size:16.5px;line-height:1.5}.tx .au{font-size:15px;color:var(--muted)}.tx p:last-child{margin:0}
 .bd{display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(251,239,216,.09);color:var(--muted);font:700 13.5px Karla,sans-serif!important}.bd.read{background:rgba(243,179,122,.2);color:#f3b37a}.bd.me{background:#d41f55;color:#fff}
 .pick{margin:0;padding:0;list-style:none}.pick li{padding:11px 0;border-top:1px solid var(--line);font-size:17.5px;line-height:1.45}.pick b{color:var(--hot)}
@@ -358,17 +359,22 @@ slug = lambda t: ''.join(c if c.isalnum() else '-' for c in t.lower().replace("'
 typo = lambda s: s.replace("'", '’')
 def build(i, P):
     heads = ''.join(f'<th scope="col">{c}</th>' for c in P['cols'])
-    rows = cards = ''
+    rows = cards = ''; got = 0; kind = P.get('kind')
     for t, a, y, c, bd, dots, what, why, small in P['books']:
         assert set(dots.split()) <= set(P['cols']), t
         me = bd == 'me'; stars = bd.startswith('★')
         rows += f'<tr><th scope="row"><a href="#{slug(t)}">{e(typo(t))}</a></th>' + ''.join('<td>' + ('<i></i><span class="v">Yes</span>' if k in dots.split() else '<span class="v">No</span>') + '</td>' for k in P['cols']) + '</tr>'
         wide = max(map(len, t.split())); long = 12.5 if wide > 11 else 14.5 if wide > 8 else 0
         sp = '<div class="sp me" role="img" aria-label="The Monster on TV cover"></div>' if me else f'<div class="sp" style="--c:{c}" aria-hidden="true"><b{f" style=font-size:{long}px" if long else ""}>{e(typo(t))}</b><i>{e(a.split(",")[0])}</i></div>'
+        cv = f'images/covers/books/{slug(t)}.jpg'
+        if kind and not me and os.path.exists(os.path.join(R, cv)):   # real cover (tools/bookcovers.py) instead of the drawn spine
+            from PIL import Image
+            iw, ih = Image.open(os.path.join(R, cv)).size; got += 1
+            sp = f'<img class="cv" src="../{cv}" width="{iw}" height="{ih}" alt="{e(typo(t))} cover" loading="lazy">'
         badge = '<p class="bd me">Full disclosure: I wrote this one</p>' if me else f'<p class="bd read">I read it: {bd}</p>' if stars else f'<p class="bd">{typo(bd)}</p>'
         link = '<p><a href="../the-monster-on-tv/">More about The Monster on TV</a></p>' if me else ''
         cards += f'<article class="bk" id="{slug(t)}">{sp}<div class="tx">{badge}<h3>{e(typo(t))}</h3><p class="au">{e(a)}, {y}</p><p>{typo(what)}</p><p><b>Why it fits:</b> {typo(why)}</p><p class="au">{typo(small)}</p>{link}</div></article>\n'
-    H = P.get('h') or 'Books like ' + P['m']; kind = P.get('kind'); n = len(P['books']); url = 'https://marvynmylk.com/articles/' + P['f']
+    H = P.get('h') or 'Books like ' + P['m']; n = len(P['books']); url = 'https://marvynmylk.com/articles/' + P['f']
     ld = [{'@context': 'https://schema.org', '@type': 'ItemList', 'name': H, 'description': P['desc'], 'numberOfItems': n, 'itemListElement': [{'@type': 'ListItem', 'position': k + 1, 'item': dict({'@type': 'Book', 'name': b[0], 'author': {'@type': 'Person', 'name': b[1].split(',')[0]}, 'datePublished': '2027-03-09' if b[4] == 'me' else str(b[2]), 'description': b[6].replace('’', "'")}, **({'url': 'https://marvynmylk.com/the-monster-on-tv/', 'genre': ['Science fiction', 'Thriller']} if b[4] == 'me' else {}))} for k, b in enumerate(P['books'])]},
           {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in P['qs']]}]
     ld = ''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + '</script>\n' for x in ld)
@@ -413,7 +419,7 @@ def build(i, P):
 <ul class="pick">{''.join(f'<li><b>{e(a)}:</b> {e(typo(b))}</li>' for a, b in P['one'])}</ul>
 {P.get('more', '')}<h2>Questions people ask</h2><div class="faq">{''.join(f'<details><summary>{e(typo(q))}</summary><p>{e(typo(a))}</p></details>' for q, a in P['qs'])}</div>
 <p style="margin-top:28px">{'I made these for movies too' if kind == 'series' else 'I made more of these' if kind else 'I made these for other movies too'}: {lk[0]}, {lk[1]} and {lk[2]}.</p>
-<div class="fineprint"><p class="fine">Checked {P.get('checked', CHECKED)}. Release dates can move. The Monster on TV is my own novel and isn’t out until March 9, 2027. Details come from {', '.join(f'<a href="{u}" target="_blank" rel="noopener">{t}</a>' for u, t in P['src'])} and the publishers. This page isn’t connected to {P.get('conn', 'the movie or its studio')}.</p></div>
+<div class="fineprint"><p class="fine">Checked {P.get('checked', CHECKED)}. Release dates can move. The Monster on TV is my own novel and isn’t out until March 9, 2027. Details come from {', '.join(f'<a href="{u}" target="_blank" rel="noopener">{t}</a>' for u, t in P['src'])} and the publishers. {'Book covers come from <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a>. ' if got else ''}This page isn’t connected to {P.get('conn', 'the movie or its studio')}.</p></div>
 </article>
 </main>
 <script data-goatcounter="https://marvynmylk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
