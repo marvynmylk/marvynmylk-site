@@ -105,6 +105,7 @@ BLURB = {   # one-liners for pages whose description runs long
     'articles/books-like-k-pop-the-debut.html': 'A TV contest, a crowd, and nine books about both.',
     'articles/books-like-sunrise-on-the-reaping.html': 'You saw the movie. Here’s what to read now.',
     'articles/books-like-children-of-blood-and-bone.html': 'Eight books about being feared for how you were born.',
+    'articles/books-like-dungeon-crawler-carl.html': 'A deadly show, aliens and jokes. Nine to read next.',
     'articles/books-like-not-alone-movie.html': 'Aliens, love stories and one for the kids.',
     'articles/books-like-the-hunger-games-for-adults.html': 'For people who read it in school and still miss it.',
     'articles/space-books-for-people-who-dont-read-sci-fi.html': 'Sorted by what you already like.',

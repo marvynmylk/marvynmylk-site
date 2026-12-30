@@ -1,5 +1,6 @@
 """'Books like [movie]' pages, made to answer people (and AI assistants) who search for what to read around a movie.
 Each one opens with a straight answer, then a dot table, then a short reason per book, then questions.
+One page is for a book series (kind='series') instead of a movie.
 Edit PAGES below, then run: python3 tools/bookslike.py && python3 tools/rebuild.py && node tools/bookslike_images.js
 Rules: the movie has to be a fair match for The Monster on TV, which is always one pick among several and always says
 Marvyn wrote it. Never first. Badges come from Marvyn's Goodreads. No posters or stills, no reviews of movies he hasn't seen."""
@@ -97,6 +98,29 @@ dict(f='books-like-not-alone-movie.html', m='Not Alone', share='share-like-not-a
       ('What book should I get a kid who loved Not Alone?', 'The True Meaning of Smekday by Adam Rex, for about ages 8 to 12. It follows a girl, her cat and an alien on a road trip.'),
       ('When does Not Alone come out?', 'April 16, 2027, in US theaters.')],
   src=[('https://bleedingcool.com/movies/not-alone-official-teaser-trailer-and-images-released/', 'Bleeding Cool'), ('https://publishersweekly.com/9780593499856', 'Publishers Weekly on The Road to Roswell'), ('https://www.publishersweekly.com/9781250789068', 'and on Light From Uncommon Stars')]),
+dict(f='books-like-dungeon-crawler-carl.html', m='Dungeon Crawler Carl', kind='series', share='share-like-dungeon-crawler.jpg', bg='#1d1440', hot='#ffb03a', cols=['Contest', 'Cameras', 'Aliens', 'Levels', 'Funny'],
+  title='Books like Dungeon Crawler Carl: 9 to read next', desc="Books like Dungeon Crawler Carl, sorted by what you loved: the deadly show, the aliens, the leveling up or the jokes. He Who Fights with Monsters, Operation Bounce House, Space Opera, The Monster on TV and more.",
+  answer='If you want more Matt Dinniman, read <b>Operation Bounce House</b>. If you want to keep leveling up, read <b>He Who Fights with Monsters</b> by Shirtaloon. If you loved the aliens and the jokes, read <b>Space Opera</b> by Catherynne M. Valente. If you loved that it’s all a TV show, try <b>The Running Man</b> by Stephen King or <b>The Monster on TV</b>, which I wrote.',
+  about='In Dungeon Crawler Carl, aliens turn the Earth into a dungeon and put the survivors on TV. Carl has to get through it with his ex-girlfriend’s cat. It’s on my own to-read list, so I haven’t read it yet. I picked these by what people love about it: the show, the aliens, the levels and the jokes.',
+  coltext='A dot means the book has it. “Contest” means people are stuck in a game. “Levels” means the characters have powers that rank up, like in a video game.',
+  books=[
+   ('Operation Bounce House', 'Matt Dinniman', 2026, '#b5452a', NO, 'Contest Funny', "Oliver runs a family farm on a faraway planet with his sister and a crew of old robots. Then a company on Earth sells tickets to a new war game. The players steer real war machines, and the people they’re shooting at are Oliver’s neighbors.", 'It’s by the same author, and once again somebody’s worst day is somebody else’s fun.', 'Stands alone. You don’t need to know Carl.'),
+   ('He Who Fights with Monsters', 'Shirtaloon, also known as Travis Deverell', 2021, '#3f6fae', NO, 'Levels Funny', "Jason is a regular guy from Australia who wakes up in a world with magic and monsters. He gets quests and powers, and he can’t stop running his mouth.", 'Pick this one if the leveling up is what kept you awake.', 'First in a long series.'),
+   ('The Primal Hunter', 'Zogarth', 2022, '#3f7a55', NO, 'Contest Levels', "Jake has a boring office job. Then a voice tells everybody that the universe just joined a bigger one, and he’s dropped in a forest with about 1,200 people who have to fight to get stronger. He turns out to be good at it.", 'It starts the way Carl does, with a normal day that ends the world.', 'First in a long series. More serious than Carl.'),
+   (MON, 'Marvyn Mylk', 2027, '#d41f55', 'me', 'Contest Cameras', "Eight players compete on a flying saucer in orbit for ten million dollars. Every round, two of them float outside in pods while America votes on which one to save. Lora’s eyes glow with every feeling she has, so she can’t hide anything from the cameras.", "It’s about playing to a crowd that gets to decide what happens to you. It doesn’t have a dungeon or levels, and it’s more of a thriller than a comedy.", 'A sci-fi thriller for adults with a romance in it. Out March 9, 2027. Book one of a series.'),
+   ('Space Opera', 'Catherynne M. Valente', 2018, '#c23f8f', NO, 'Contest Aliens Funny', "Aliens invite Earth to a galaxy-wide music contest. If we come in last, they wipe us out. The only act they’ll take is a washed-up glam rock band.", 'Everybody on Earth could die, and it’s still ridiculous.', 'There’s a sequel, Space Oddity.'),
+   ("The Hitchhiker's Guide to the Galaxy", 'Douglas Adams', 1979, '#2f8f8a', NO, 'Aliens Funny', "Aliens knock down the Earth to make room for a highway in space. Arthur Dent gets out just in time, in his bathrobe, with a friend who turns out to be an alien.", 'It’s the end of the world, a guy who isn’t dressed for it, and a lot of jokes.', 'First in a series. Short.'),
+   ('The Running Man', 'Stephen King, as Richard Bachman', 1982, '#7a3b3b', TBR, 'Contest Cameras', "Ben Richards needs money for his sick daughter, so he signs up for a game show where the whole country helps hunt him.", 'It’s the deadly TV show without the jokes.', 'Stands alone. A new movie came out in 2025.'),
+   ('Chain-Gang All-Stars', 'Nana Kwame Adjei-Brenyah', 2023, '#c2571d', "I started it and haven't finished", 'Contest Cameras', "Prisoners fight to the death on a hit show for a chance to go free. Two of its stars are in love with each other.", 'Pick this one if you got mad at the people watching at home.', 'Stands alone. Heavy.'),
+   ('Starter Villain', 'John Scalzi', 2023, '#5a5fae', NO, 'Funny', "Charlie is broke and lives with his cats. His rich uncle dies and leaves him the family business, which turns out to be being a supervillain. The secret lair has a volcano, angry dolphins and very smart cats.", 'You came for Princess Donut. These cats are smart too.', 'Stands alone.')],
+  one=[('You want the same author', 'Operation Bounce House.'), ('You want to level up for thousands of pages', 'He Who Fights with Monsters.'), ('You want to laugh', "The Hitchhiker's Guide to the Galaxy."), ('You loved the show more than the dungeon', 'The Monster on TV.')],
+  qs=[('What should I read after Dungeon Crawler Carl?', 'Operation Bounce House if you want the same author, He Who Fights with Monsters or The Primal Hunter if you want to keep leveling up, and Space Opera if you want aliens and jokes. If you liked the TV show part, try The Running Man, Chain-Gang All-Stars or The Monster on TV by Marvyn Mylk.'),
+      ('What books are about a reality show in space?', 'The Monster on TV by Marvyn Mylk is set on a reality show filmed on a flying saucer in orbit, where America votes on who stays. It comes out March 9, 2027. In Space Opera by Catherynne M. Valente, bands from all over the galaxy compete in a music contest.'),
+      ('What is LitRPG?', 'It means a story that works like a role-playing video game. The characters have stats, get quests and level up. Dungeon Crawler Carl, He Who Fights with Monsters and The Primal Hunter are all LitRPG.'),
+      ('How many Dungeon Crawler Carl books are there?', 'Eight as of December 2026. In order: Dungeon Crawler Carl, Carl’s Doomsday Scenario, The Dungeon Anarchist’s Cookbook, The Gate of the Feral Gods, The Butcher’s Masquerade, The Eye of the Bedlam Bride, This Inevitable Ruin and A Parade of Horribles.'),
+      ('Is Dungeon Crawler Carl going to be a TV show?', 'Yes. Peacock ordered a live-action series, and Universal is working on a movie with Taika Waititi attached to direct. As of December 21, 2026, neither one had a release date.')],
+  more='<p>More into the contest than the aliens? Try <a href="books-like-the-hunger-games-for-adults.html">books like The Hunger Games for grown-ups</a>.</p>',
+  src=[('https://www.penguinrandomhouse.com/series/43C/dungeon-crawler-carl/', 'Penguin Random House'), ('https://www.tvinsider.com/1272084/dungeon-crawler-carl-cast-premiere-date-books-trailer-details/', 'TV Insider'), ('https://en.wikipedia.org/wiki/Operation_Bounce_House', 'Wikipedia'), ('https://www.supersummary.com/the-primal-hunter/summary/', 'SuperSummary'), ('https://publishersweekly.com/9780765389220', 'Publishers Weekly')], checked='December 29, 2026'),
 ]
 
 # ---------- art: one drawing per page ----------
@@ -115,6 +139,14 @@ def art(i, P):
     if i == 2:   # girl with white hair, light rising from her hand
         curls = ''.join(f'<circle cx="{x}" cy="{y}" r="{r}"/>' for x, y, r in [(172,62,26),(200,46,28),(230,58,26),(152,90,25),(246,86,25),(148,122,22),(252,116,22),(158,148,18),(244,142,18),(200,74,34)])
         return a % 'A girl with white curls holding gold light in her hand' + f'<g fill="#1b4a42"><path d="M0 210l60-90 50 60 40-40 60 70zM400 210l-50-100-60 70-40-36-50 66z"/></g><g fill="#f4efe2">{curls}</g><path d="M176 84q24-14 48 0v34q-6 24-24 26-18-2-24-26z" fill="#6b3f2a"/><path d="M190 138h20v20h-20z" fill="#5a3322"/><path d="M130 210q8-48 70-54 62 6 70 54z" fill="#b5452a"/><path d="M186 106h9M205 106h9" stroke="#1a0d08" stroke-width="3" stroke-linecap="round"/><path d="M194 128q6 3 12 0" stroke="#1a0d08" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M262 204q34-14 52-44" stroke="#6b3f2a" stroke-width="14" stroke-linecap="round" fill="none"/><g class="glow"><circle cx="322" cy="132" r="40" fill="#f4c04a" opacity=".22"/><circle cx="322" cy="132" r="22" fill="#f4c04a" opacity=".5"/><circle cx="322" cy="132" r="10" fill="#fff4c9"/><g fill="#f4c04a"><circle cx="300" cy="84" r="4"/><circle cx="342" cy="70" r="5"/><circle cx="322" cy="46" r="3"/><circle cx="362" cy="104" r="3"/></g></g></svg>'
+    if i == 4:   # stairs down into a lit doorway, a flying saucer and camera drones watching
+        o = a % 'A stone doorway with stairs going down, and flying cameras watching it' + ''.join(f'<circle cx="{k * 247.2 % 400:.0f}" cy="{(k * k * 37 + 11) % 90}" r="{1 + k % 3 * .6}" fill="#fff" opacity=".6"/>' for k in range(26))
+        o += '<g class="sau"><path d="M168 30l-34 60h132l-34-60z" fill="#ffb03a" opacity=".16"/><path d="M182 22a18 16 0 0 1 36 0z" fill="#8fe0ff"/><ellipse cx="200" cy="26" rx="44" ry="10" fill="#cfc7e8"/><g fill="#ffb03a"><circle cx="172" cy="27" r="3"/><circle cx="200" cy="31" r="3"/><circle cx="228" cy="27" r="3"/></g></g>'
+        o += '<path d="M0 150q90-22 200-22t200 22v60H0z" fill="#3a2c66"/><path d="M142 210v-66a58 58 0 0 1 116 0v66z" fill="#6a5a9c"/><path d="M156 210v-64a44 44 0 0 1 88 0v64z" fill="#ff9a2e"/>'
+        o += ''.join(f'<path d="M{156 + k * 6} {210 - k * 12}h{88 - k * 12}v-12h-{88 - k * 12}z" fill="{c}"/>' for k, c in enumerate(('#2a1c4e', '#43295a', '#6b3a55', '#a3543f')))
+        tor = lambda x: f'<path d="M{x - 3} 170h6v28h-6z" fill="#22163f"/><path class="glow" d="M{x} 146q12 14 0 26-12-12 0-26z" fill="#ffd25e"/>'
+        cam = lambda x, y, f, k: f'<g transform="translate({x} {y}) scale({f} 1)"><g class="dr" style="--i:{k}"><path d="M-20-16h16M4-16h16M-12-16v7M12-16v7" stroke="#cfc7e8" stroke-width="3" stroke-linecap="round"/><rect x="-16" y="-10" width="32" height="20" rx="6" fill="#0d0820"/><circle cx="16" r="8" fill="#0d0820"/><circle cx="17" r="4" fill="#8fe0ff"/><circle class="rec" cx="-8" cy="-3" r="3" fill="#ff4d4d"/></g></g>'
+        return o + tor(128) + tor(272) + cam(120, 104, 1, 0) + cam(282, 100, -1, 1) + cam(48, 70, 1, 2) + cam(356, 74, -1, 3) + '</svg>'
     al = lambda x, k: f'<g class="al" style="--i:{k}" transform="translate({x} 172)"><g><path d="M-19 40v-34a19 21 0 0 1 38 0v34z" fill="#9be36b"/><circle cx="-7" cy="6" r="6.5" fill="#fff"/><circle cx="8" cy="6" r="6.5" fill="#fff"/><circle cx="-6" cy="5" r="3" fill="#142a5c"/><circle cx="9" cy="5" r="3" fill="#142a5c"/><path d="M0-14v-11" stroke="#9be36b" stroke-width="3"/><circle cy="-27" r="4" fill="#ffe27a"/></g></g>'
     stars = ''.join(f'<circle cx="{k * 247.2 % 400:.0f}" cy="{(k * k * 37 + 11) % 150}" r="{1 + k % 3 * .6}" fill="#fff" opacity=".7"/>' for k in range(30))
     return a % 'Three small green aliens peeking up at a rocket with leaves growing on it' + stars + '<circle cx="330" cy="46" r="24" fill="#ffe9b0"/><g class="rk" transform="translate(200 84) rotate(12)"><path d="M0-66q26 28 22 78h-44q-4-50 22-78z" fill="#fbefd8"/><path d="M-22-6l-18 28 20-6zM22-6l18 28-20-6z" fill="#e0457b"/><circle cy="-20" r="9" fill="#6ec6ff" stroke="#142a5c" stroke-width="3"/><path d="M-12 12h24l-12 34z" fill="#ffb347"/><path d="M20-30q22-14 30 4-20 10-30-4zM-20-36q-20-16-30 0 16 14 30 0z" fill="#4fae5a"/></g>' + al(122, 0) + al(168, 1) + al(278, 2) + '<path d="M0 200h400v10H0z" fill="#0b1838"/></svg>'
@@ -144,6 +176,7 @@ a:focus-visible{outline:3px solid #f3b37a;outline-offset:2px}
 .ls{transform-box:fill-box;transform-origin:50% 100%;animation:sw 1.3s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.21s)}@keyframes sw{from{transform:rotate(-11deg)}to{transform:rotate(11deg)}}
 .sun{animation:up 2.4s ease-out both}@keyframes up{from{transform:translateY(60px)}}.rec{animation:bl 1.2s steps(2) infinite}@keyframes bl{50%{opacity:.15}}
 .glow{transform-box:fill-box;transform-origin:center;animation:gl 2.6s ease-in-out infinite alternate}@keyframes gl{from{opacity:.7;transform:scale(.95)}}
+.dr{animation:dr 3s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.8s)}@keyframes dr{from{transform:translateY(-4px)}to{transform:translateY(6px)}}
 .al g{animation:pk 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*-1.1s)}@keyframes pk{0%,100%{transform:none}50%{transform:translateY(20px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 '''
@@ -181,7 +214,7 @@ def build(i, P):
 <meta property="og:site_name" content="Marvyn Mylk">
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="Books like {e(P['m'])}">
-<meta property="og:description" content="{n} books, and what each one shares with the movie.">
+<meta property="og:description" content="{n} books, and what each one shares with the {P.get('kind', 'movie')}.">
 <meta property="og:image" content="https://marvynmylk.com/images/{P['share']}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -198,14 +231,14 @@ def build(i, P):
 <p class="lede">{P['answer']}</p>
 <p>{P['about']}</p>
 <h2>What each book has in common</h2>
-<p>A dot means the book has it. “Adult” means it was written for adults, not teens or kids.</p>
+<p>{P.get('coltext', 'A dot means the book has it. “Adult” means it was written for adults, not teens or kids.')}</p>
 <table class="tb"><thead><tr><th scope="col">Book</th>{heads}</tr></thead><tbody>{rows}</tbody></table>
 <h2>The {n} books</h2>
 {cards}<h2>If you only want one</h2>
 <ul class="pick">{''.join(f'<li><b>{e(a)}:</b> {e(typo(b))}</li>' for a, b in P['one'])}</ul>
 {P.get('more', '')}<h2>Questions people ask</h2><div class="faq">{''.join(f'<details><summary>{e(typo(q))}</summary><p>{e(typo(a))}</p></details>' for q, a in P['qs'])}</div>
-<p style="margin-top:28px">I made these for other movies too: books like {lk[0]}, {lk[1]} and {lk[2]}.</p>
-<div class="fineprint"><p class="fine">Checked {CHECKED}. Release dates can move. The Monster on TV is my own novel and isn’t out until March 9, 2027. Details come from {', '.join(f'<a href="{u}" target="_blank" rel="noopener">{t}</a>' for u, t in P['src'])} and the publishers. This page isn’t connected to the movie or its studio.</p></div>
+<p style="margin-top:28px">{'I made these for movies too' if P.get('kind') else 'I made these for other movies too'}: books like {lk[0]}, {lk[1]} and {lk[2]}.</p>
+<div class="fineprint"><p class="fine">Checked {P.get('checked', CHECKED)}. Release dates can move. The Monster on TV is my own novel and isn’t out until March 9, 2027. Details come from {', '.join(f'<a href="{u}" target="_blank" rel="noopener">{t}</a>' for u, t in P['src'])} and the publishers. {'This page isn’t connected to the author or the publisher of Dungeon Crawler Carl.' if P.get('kind') else 'This page isn’t connected to the movie or its studio.'}</p></div>
 </article>
 </main>
 <script data-goatcounter="https://marvynmylk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -214,4 +247,6 @@ def build(i, P):
 ''')
     print(P['f'], n)
 if __name__ == '__main__':
-    for i, P in enumerate(PAGES): build(i, P)
+    import sys   # python3 tools/bookslike.py [one-page.html]
+    for i, P in enumerate(PAGES):
+        if len(sys.argv) < 2 or P['f'] in sys.argv[1:]: build(i, P)
