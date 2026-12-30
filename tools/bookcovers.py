@@ -1,6 +1,7 @@
 """Small book covers for the 'books like' pages, from Open Library (covers.openlibrary.org).
 tools/bookcovers.json maps a title to its Open Library cover id. Run: python3 tools/bookcovers.py, then tools/bookslike.py.
 Only fetches covers we don't have yet. Saved 190 pixels wide so social sites don't pick one as a link's picture.
+The Hunger Games uses images/covers/hunger-games.jpg, made smaller. Pick English editions with a clean scan.
 A book without a file here keeps its drawn spine."""
 import io, json, os, urllib.request
 from PIL import Image
