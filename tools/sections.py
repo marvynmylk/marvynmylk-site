@@ -24,7 +24,8 @@ SHELVES = {
         ('Read it instead', [A+'books-for-reality-tv-fans.html', A+'book-club-books-for-reality-tv-fans.html']),
         ('More', None)],
     'books': [
-        ('Find your next one', [A+'what-book-should-i-give-a-friend.html', A+'books-like-the-hunger-games-for-adults.html', A+'books-like-dungeon-crawler-carl.html', A+'space-books-for-people-who-dont-read-sci-fi.html', A+'books-for-reality-tv-fans.html', A+'books-for-anyone-who-grew-up-different.html', A+'novels-set-in-huntsville-alabama.html', 'books/a-promised-land.html']),
+        ('Find your next one', [A+'what-book-should-i-give-a-friend.html', A+'space-books-for-people-who-dont-read-sci-fi.html', A+'books-for-reality-tv-fans.html', A+'books-for-anyone-who-grew-up-different.html', A+'novels-set-in-huntsville-alabama.html', 'books/a-promised-land.html']),
+        ('Books like your favorite', [A+'books-like-1984.html', A+'dystopian-romance-books.html', A+'books-like-divergent.html', A+'books-like-red-rising.html', A+'books-like-the-giver.html', A+'books-like-the-handmaids-tale.html', A+'books-like-dungeon-crawler-carl.html', A+'books-like-the-hunger-games-for-adults.html']),
         ('Books like the movies', [A+'books-like-k-pop-the-debut.html', A+'books-like-sunrise-on-the-reaping.html', A+'books-like-children-of-blood-and-bone.html', A+'books-like-not-alone-movie.html']),
         ('Read it with people', [A+'how-to-host-a-book-swap-party.html', A+'book-club-books-for-reality-tv-fans.html', M+'book-club.html', A+'school-books-you-really-read.html']),
         ('Write your own', ['no-takebacks/index.html', A+'how-to-finish-writing-a-book.html', A+'have-your-own-gravity.html']),
