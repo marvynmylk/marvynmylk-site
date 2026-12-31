@@ -5,6 +5,7 @@ season.js must never change what an old link plays: shared links hold only the n
 Edit PAGES, then: python3 tools/simpages.py && node tools/simtest.js && node tools/sim_images.js, then more.py and page_end.py on each page.
 The chart numbers come from tools/simtest.js (10,000 seasons each). Fan pages: never use a show's logo, photos or lines from an episode."""
 import os, re, json, html, hashlib
+from simart import ART
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = R + '/articles/'; e = html.escape
 HUB = 'reality-show-simulator.html'
 V = hashlib.md5(b''.join(open(A+'sim/'+f, 'rb').read() for f in ('season.js', 'traitors.js', 'sim.js'))).hexdigest()[:8]
@@ -27,7 +28,7 @@ dict(f=HUB, share='share-season-sim.jpg', name='Reality show simulator', h1='Rea
        REPLAY, ('How many people can I put in?', 'Six to twenty. Twelve to sixteen gives you the longest stretch where alliances matter.'), PRIV, FORUM],
   fine='A fan-made simulator. Not connected to Big Brother, Survivor, The Traitors or any network that airs them. The drama is made up, so go easy if you use real people.'),
 
-dict(f='big-brother-simulator.html', share='share-sim-big-brother.jpg', name='Big Brother simulator', h1='Big Brother <b>simulator</b>', date='2026-12-31', card=('Big Brother', 'Head of Household, the veto and a jury.', '#5b8cff'),
+dict(f='big-brother-simulator.html', share='share-sim-big-brother.jpg', name='Big Brother simulator', h1='Big Brother <b>simulator</b>', date='2026-12-31', card='Somebody’s bed is already empty.',
   title='Big Brother simulator: free, with your own cast',
   desc='Free Big Brother simulator. Type in 6 to 20 houseguests and watch a full season: Head of Household, nominations, the veto, evictions and a jury vote. Fan-made, no sign-up.',
   og='Put your own cast in the house. See who the jury picks.',
@@ -47,7 +48,7 @@ dict(f='big-brother-simulator.html', share='share-sim-big-brother.jpg', name='Bi
        REPLAY, PRIV, FORUM],
   fine='A fan-made simulator. Not connected to Big Brother, CBS or anybody who makes the show. The drama is made up, so go easy if you use real people.'),
 
-dict(f='survivor-simulator.html', share='share-sim-survivor.jpg', name='Survivor simulator', h1='Survivor <b>simulator</b>', date='2026-12-31', card=('Survivor', 'Two teams, a merge and a hidden idol.', '#f3934a'),
+dict(f='survivor-simulator.html', share='share-sim-survivor.jpg', name='Survivor simulator', h1='Survivor <b>simulator</b>', date='2026-12-31', card='One of these torches just went out.',
   title='Survivor simulator: free, with your own cast',
   desc='Free Survivor simulator. Type in 6 to 20 castaways and watch a full season: two tribes, a merge, immunity, a hidden idol, tribal councils and a final jury vote. Fan-made, no sign-up.',
   og='Put your own cast on the island. See who gets voted out.',
@@ -68,7 +69,7 @@ dict(f='survivor-simulator.html', share='share-sim-survivor.jpg', name='Survivor
        REPLAY, PRIV, FORUM],
   fine='A fan-made simulator. Not connected to Survivor, CBS or anybody who makes the show. The drama is made up, so go easy if you use real people.'),
 
-dict(f='traitors-simulator.html', share='share-sim-traitors.jpg', name='Traitors simulator', h1='Traitors <b>simulator</b>', date='2026-12-31', card=('Traitors', 'Murders, a round table and a pot of money.', '#e85d6c'),
+dict(f='traitors-simulator.html', share='share-sim-traitors.jpg', name='Traitors simulator', h1='Traitors <b>simulator</b>', date='2026-12-31', card='Two of these people did it. Good luck.',
   title='Traitors simulator: free, with your own cast',
   desc='Free Traitors simulator. Type in 6 to 20 names and watch a full season: secret Traitors, murders at night, missions, shields, round table banishments and a finale. Fan-made, no sign-up.',
   og="Put your own cast in the castle. Find out who's lying.",
@@ -94,13 +95,14 @@ dict(f='traitors-simulator.html', share='share-sim-traitors.jpg', name='Traitors
 ROWS = json.load(open(R+'/tools/simnumbers.json'))
 XCSS = """/*sim*/.ep .secret{color:#ffb3bb;padding-left:12px;border-left:3px solid #e2485a}.ep .champ2{margin:14px 0 4px;padding:12px 14px;border-radius:12px;background:rgba(243,179,122,.2);color:#ffe7cf;font-weight:700}
 .wall .tr .fc,.fc.tr{box-shadow:0 0 0 3px #ff5a68}.wall .won.tr .fc{box-shadow:0 0 0 4px #f3b37a,0 0 0 7px #ff5a68}.tb td.tt{color:#ff8a94;font-weight:700}.faces{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}.champ .many .fc{width:60px;height:60px;font-size:26px}.tw[hidden]{display:none}@media(min-width:560px){#sim .fm{grid-template-columns:repeat(3,1fr)}}
-.games{display:grid;gap:10px;margin:0 0 8px}.games a{display:block;padding:16px 18px;border-radius:16px;background:var(--ink-2);border:1px solid var(--line);border-left:6px solid var(--g);color:var(--cream);text-decoration:none}.games b{display:block;font:800 26px/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin-bottom:4px}.games span{font-size:16px;color:#d9cfe6}
+.shows{display:grid;gap:26px;margin:20px -20px 12px}.shows a{display:block;color:var(--cream);text-decoration:none}.shows svg{display:block;width:100%;height:auto}.shows b{display:block;padding:12px 20px 0;font:800 clamp(38px,10.5vw,56px)/.92 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase}.shows span{display:block;padding:5px 20px 0;font-size:18px;line-height:1.35;color:#e9e0d0}.shows a:hover b{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+@media(min-width:680px){.shows{margin:20px 0 12px}.shows svg{border-radius:6px}.shows b,.shows span{padding-left:0;padding-right:0}}
 .figs{margin:16px 0 10px;padding:18px 16px 12px;border-radius:18px;background:var(--ink-2);border:1px solid var(--line)}.figs u{background:var(--grad)}.figs .bar:last-child{margin-bottom:4px}/*/sim*/"""
 def main(p):
     o = ['<article>', f'<h1>{p["h1"]}</h1>', f'<p class="lede">{e(p["lede"],0)}</p>',
      '<section id="sim" aria-label="Season simulator"><div class="pad"><h2>Who\'s on the show?</h2><p>The simulator needs JavaScript turned on.</p></div></section>',
      '<div id="eps"></div><div id="end"></div>', '<p class="cap">Free, no sign-up. Everything runs in your browser.</p>']
-    links = lambda ps: '<div class="games">'+''.join(f'<a href="{q["f"]}" style="--g:{q["card"][2]}"><b>{q["name"]}</b><span>{q["card"][1]}</span></a>' for q in ps)+'</div>'
+    links = lambda ps: '<div class="shows">'+''.join(f'<a href="{q["f"]}">{ART[q["f"]]()}<b>{q["name"]}</b><span>{q["card"]}</span></a>' for q in ps)+'</div>'
     if p['f'] == HUB: o += ['<h2>Just want one show?</h2>', links(PAGES[1:])]
     o += [f'<h2>{p["sh"]}</h2>', f'<p>{e(p["sp"],0)}</p>', '<ol class="steps">'+''.join(f'<li class="rv"><h3>{a}</h3><p>{e(b,0)}</p></li>' for a, b in p['steps'])+'</ol>']
     if 'chart' in p:
