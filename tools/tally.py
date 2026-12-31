@@ -41,7 +41,7 @@ SHOWS = ["Survivor", "Big Brother", "The Traitors", "The Amazing Race", "The Cha
 ROAD, SLAB, TYPE, COND = 'Overpass:ital,wght@0,400;0,700;0,800;1,400', 'Zilla+Slab:wght@500;700&family=Nanum+Pen+Script', 'Courier+Prime:wght@400;700&family=Nanum+Pen+Script', ''
 PAGES = [
  dict(file='alabama-counties-you-have-been-to.html', short='counties', key='alabama-counties', font=ROAD, cls='roadmap',
-  title="Alabama county map: mark the counties you've been to", og="How many Alabama counties have you been to?", ogd="Mark them on a road map. There are 67.",
+  title="How many Alabama counties have you been to? Mark your map", og="How many Alabama counties have you been to?", ogd="Mark them on a road map. There are 67.",
   desc="A road map of all 67 Alabama counties with highways, cities and rivers. Tap the ones you've been to and save your map.",
   h1="How many Alabama counties have you been to?", lede="Tap the ones you've been to. Zoom in to see more towns.",
   T=dict(title='Alabama counties', map=True, second='Lived there', secondCounts=True, secondSay='I’ve lived in #.', say='I’ve been to # of Alabama’s 67 counties.', askBack='How many have you been to?',
