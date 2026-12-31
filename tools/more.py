@@ -73,6 +73,7 @@ MONSTER = [
     ('the-monster-on-tv/would-america-save-you.html', 'Would America save you?'),
     ('the-monster-on-tv/pop.html', 'Pop a bubble'),
     ('the-monster-on-tv/book-club.html', 'Book club'),
+    ('the-monster-on-tv/press.html', 'Press kit'),
     ('articles/signed-copy-giveaway.html', 'Win a signed copy'),
 ]
 BOOKISH = ('books/', 'the-monster-on-tv/', 'no-takebacks/')
