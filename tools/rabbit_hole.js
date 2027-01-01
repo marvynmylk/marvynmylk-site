@@ -15,7 +15,7 @@ const mystery=(x,y,w)=>`<g opacity=".92">${put(A.person('you',{hair:'buzz'}).rep
 const pod=(x,inner,cls)=>`<g class="${cls}"><rect x="${x}" y="150" width="196" height="258" rx="34" fill="#9fd0ff" fill-opacity=".1"/><svg x="${x}" y="150" width="196" height="258"><g class="fl">${inner}</g></svg><rect class="rim" x="${x}" y="150" width="196" height="258" rx="34" fill="none" stroke-width="7"/><path d="M${x+24} 250V190Q${x+24} 174 ${x+42} 174" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".5"/></g>`;
 
 const STOPS=[
- {k:'show',href:'reality-check.html',h:'How do you vote someone off a spaceship?',p:'Two players float outside the glass. America gets 24 hours to save one.',go:'Tour the ship',
+ {k:'show',href:'reality-check.html',h:'How do you vote someone off a spaceship?',p:'America gets 24 hours to save one of two players. Then they float outside the glass to find out.',go:'Tour the ship',
   art:scene('ext','<g class="pdl"><rect x="-17" y="-22" width="34" height="44" rx="9" fill="#2a1020" stroke="#ff2d45" stroke-width="5"/><circle cy="-5" r="6" fill="#fbefd8"/><rect x="-6" y="2" width="12" height="13" rx="5" fill="#fbefd8"/></g>')},
  {k:'eyes',href:'novus.html',h:'Why do her eyes glow?',p:"Every feeling Lora has shows up in her eyes. She's about to be on live TV.",go:'Look closer',
   art:scene('space',live(who('lora','A',-10,70,620,{eye:'green'})))},
