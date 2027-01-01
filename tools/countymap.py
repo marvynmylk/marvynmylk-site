@@ -224,6 +224,7 @@ I.appendChild(el('h2','',n+' County'));I.appendChild(el('p','',(d[1]?'County sea
 I.appendChild(el('p',d[4],(d[4]==='R'?'Tommy Tuberville':'Doug Jones')+' won it by '+d[5]+' points in 2026.'));if(d[6]){var a=el('a','','See every '+n+' County race');a.href='../'+d[6];I.appendChild(a)}});
 var f=document.querySelector('.fnd'),r=document.querySelectorAll('.tw tbody tr');f.addEventListener('input',function(){var q=f.value.trim().toLowerCase();r.forEach(function(x){x.hidden=q&&(/^\\d+$/.test(q)?x.dataset.q.split(' ').pop()!==q:x.dataset.q.indexOf(q)<0)})})})();</script>'''.replace('__D__', json.dumps(DATA, separators=(',', ':')))
 s = open(R+'/articles/who-represents-your-alabama-county.html').read()
+s = re.sub(r'<!--finder-->.*?<!--/finder-->|<!--finderjs-->.*?<!--/finderjs-->|\n?/\*finder\*/.*?/\*/finder\*/', '', s, flags=re.S)   # leave out the lawmaker page's own district finder
 def sub(p, n, s): 
     s2, k = re.subn(p, lambda m: n, s, count=1, flags=re.S); assert k, p; return s2
 s = sub(r'<title>.*?</title>', f'<title>{title} | Marvyn Mylk</title>', s); s = sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">', s)
