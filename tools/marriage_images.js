@@ -13,7 +13,7 @@ const tie=`<div style="display:grid;gap:26px"><div style="display:flex;gap:6px;h
 const ban=`<div><div style="width:720px;display:grid;grid-template-columns:repeat(11,1fr);gap:16px 20px">${[...Array(77)].map((_,i)=>`<i style="aspect-ratio:1;border-radius:50%;background:${i>74?P.red:'#56619a'}"></i>`).join('')}</div><p style="font:700 34px/1.35 Karla;color:#fff;margin-top:26px">75 voted for the ban. The 2 in red voted against it.</p></div>`;
 const pic=`<img style="width:470px;height:470px;object-fit:cover;object-position:50% 0;border-radius:24px" src="data:image/jpeg;base64,${fs.readFileSync(R+'/images/south-not-lost-cause.jpg').toString('base64')}">`;
 const C={
- words:['pink','ink',`<h1>It's three little words.</h1>`,lic(52,-1.5),`<p class="s">That's what a new Tennessee bill would add to the marriage license law. Here's how to help stop it.</p>`],
+ words:['pink','ink',`<h1 style="font-size:132px">Tennessee could let people ignore your marriage.</h1>`,lic(38,-1.5),`<p class="s">A new bill says people don't have to recognize a gay couple's marriage. Here's how to help stop it.</p>`],
  cousin:['ink','gold',`<h1 style="font-size:132px">He voted against banning cousin marriage.</h1>`,ban,`<p class="s" style="color:#fff">Now Tennessee Rep. Gino Bulso has filed a bill that says people don't have to recognize a gay couple's marriage.</p>`],
  count:['red','#fff','',bubble,`<p class="s">A new Tennessee bill says any person or business could tell a gay couple that.</p>`],
  again:['gold','ink',`<h1>It got stopped once. Let's do it again.</h1>`,tie,`<p class="s">Tennessee's 2026 marriage bill never became law. Now there's a new one.</p>`],
@@ -22,6 +22,6 @@ const C={
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1200,height:630}});
 const fonts='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@400;700&family=Fraunces:wght@600&family=Karla:wght@500;700&display=block">';
 const shot=async(h,f,w,ht)=>{await p.setViewportSize({width:w,height:ht});await p.setContent(fonts+'<style>'+CSS+'</style>'+h,{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);console.log(f,await p.evaluate(()=>[...document.fonts].filter(x=>x.status=='loaded').length,),await p.evaluate(()=>document.documentElement.scrollHeight));await p.screenshot({path:f,type:'jpeg',quality:88})};
-await shot(`<div style="width:1200px;height:630px;background:${P.pink};color:${P.ink};padding:46px 60px;display:flex;flex-direction:column;justify-content:space-between"><h1 style="font-size:128px;white-space:nowrap">Three little words</h1>${lic(43,-1)}</div>`,R+'/images/share-tn-marriage.jpg',1200,630);
+await shot(`<div style="width:1200px;height:630px;background:${P.pink};color:${P.ink};padding:46px 60px;display:flex;flex-direction:column;justify-content:space-between"><h1 style="font-size:156px;margin:auto 0">Tennessee could let people <span style="color:${P.red}">ignore</span> your marriage</h1></div>`,R+'/images/share-tn-marriage.jpg',1200,630);
 if(out){fs.mkdirSync(out,{recursive:true});for(const k in C){const [bg,fg,a,m,z]=C[k];await shot(`<div class="c" style="background:${P[bg]};color:${P[fg]||fg}">${a}${m}${z}</div>`,`${out}/post-${k}.jpg`,1080,1350)}}
 await b.close()})();
