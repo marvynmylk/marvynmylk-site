@@ -57,7 +57,7 @@ def showcase(by):
 <div class="tx"><h2>The Monster on TV</h2><p>Some people are born with eyes that glow with whatever they're feeling. Lora is one of them, and she goes on the biggest reality show in America.</p><p class="mood" aria-live="polite">Tap the cover. Watch her eyes.</p><p class="when">Out March 9, 2027.</p><div class="bt"><a href="../the-monster-on-tv/">Go inside the book</a><button type="button" data-open="monster">Tap through the story</button></div></div></div>
 <h3>Inside The Monster on TV</h3><div class="tr">{inside}</div></section>
 <section class="mm-bk pur"><div class="top"><span class="b3"><span class="b3in"><img src="../images/purple-south-cover.jpg" alt="The Purple South by Marvyn Mylk" width="520" height="830"></span></span>
-<div class="tx"><h2>The Purple South</h2><p>They say your vote doesn't matter down here. States flip all the time. This book shows how.</p><p class="when">Coming soon.</p><div class="bt"><a href="../books/#purple">See the book</a></div></div></div></section>'''
+<div class="tx"><h2>The Purple South</h2><p>They say your vote doesn't matter down here. States flip all the time. This book shows how.</p><p class="when">Fall 2027.</p><div class="bt"><a href="../books/#purple">See the book</a></div></div></div></section>'''
 
 def build(k, n, u, d, c, ink):
     P = more.all_pages(); by = {x['p']: x for x in P}; used = set(); out = ''
