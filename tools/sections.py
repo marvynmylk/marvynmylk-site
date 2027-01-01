@@ -14,7 +14,7 @@ SHELVES = {
         ('Change how we vote', ['guides/want-early-voting-do-this.html', 'guides/early-voting-in-alabama.html']),
         ('More numbers', None)],
     'know': [
-        ('Voting, and running', ['guides/how-to-vote-in-alabama.html', 'guides/early-voting-in-alabama.html', 'guides/alabama-election-dates-2027-2028.html', A+'who-represents-your-alabama-county.html', A+'how-to-run-for-office-in-alabama.html']),
+        ('Voting, and running', ['guides/how-to-vote-in-alabama.html', 'guides/early-voting-in-alabama.html', 'guides/alabama-election-dates-2027-2028.html', A+'who-represents-your-alabama-county.html', A+'alabama-county-map.html', A+'how-to-run-for-office-in-alabama.html']),
         ('Health insurance', [A+'alabama-small-business-health-insurance-options.html', A+'alabama-universal-healthcare-small-business.html', A+'universal-healthcare-small-business.html']),
         ('Family', None)],
     'reality': [
