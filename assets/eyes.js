@@ -1,10 +1,10 @@
 /* The glowing eyes. Everything is drawn live by the phone's graphics chip: no photo, no video.
    window.MMEyes(canvas) makes a pair; the homepage opening and the sign-up pair are set up at the bottom.
-   Colors follow the book: pink attraction, soft red anxiety, red anger, blue grief, yellow fear, green excitement.
-   Purple is saved for the book, so never add it here.
+   The colors are never explained: no "pink means this" anywhere on the site (Marvyn's rule). They drift and the words come from the book.
+   Purple is saved for the book, so never add it, and never fade between pink or red and blue (that passes through purple): change those behind shut lids.
    Safety: a blink goes dark once, at most every 1.8 seconds, and never with reduced motion on. */
 (function(){
-var COLOR={anxiety:[1,.30,.24],pink:[1,.16,.50],fear:[1,.67,.05],anger:[1,.035,.02],grief:[.10,.36,1],excitement:[.12,1,.36]};
+var COLOR={ember:[1,.30,.24],orange:[1,.36,.04],pink:[1,.16,.50],gold:[1,.67,.05],red:[1,.035,.02],blue:[.10,.36,1],green:[.12,1,.36]};
 var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 var VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
@@ -112,7 +112,9 @@ void main(){
  vec2 w=q-c;float d=length(w);
  vec3 air=C*(.34*exp(-d*3.1)+.10*exp(-d*1.25))+hot*.50*exp(-d*13.);
  air+=C*.16*exp(-abs(w.y)*34.)*exp(-abs(w.x)*2.1);
- col+=air*I*vis*mix(1.5,1.,S);
+ float sm=S>.002?.45+1.15*fb(p*1.15+vec2(T*.035,-T*.06)+fb(p*.8-T*.03)*1.6):1.;
+ col+=air*I*vis*mix(1.5,1.,S)*mix(1.,sm,smoothstep(.15,1.2,d));
+ col+=C*.045*sm*S*I*(.3+.7*vis)*smoothstep(4.5,.3,length(p*vec2(.7,1.)));
  col+=C*.07*exp(-d*2.2)*I*(1.-vis)*S;
  col=1.-exp(-col*1.55);
  col*=K;
@@ -134,14 +136,14 @@ function MMEyes(cv,opt){
  gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'a');gl.vertexAttribPointer(gl.getAttribLocation(pr,'a'),2,gl.FLOAT,false,0,0);
  var U={};'R V C G T O P B I S K'.split(' ').forEach(function(k){U[k]=gl.getUniformLocation(pr,k)});
  var q=1,E={gl:gl,w:0,h:0,
-  now:{c:COLOR.anxiety.slice(),gx:0,gy:0,o:0,p:1,b:0,i:0,s:1,x:.5,y:.5,z:.25},
-  to:{c:COLOR.anxiety.slice(),gx:0,gy:0,o:0,p:1,b:0,i:0,s:1,x:.5,y:.5,z:.25},   // x,y: 0..1 from top left; z: half the gap between pupils, in CSS pixels
+  now:{c:COLOR.ember.slice(),gx:0,gy:0,o:0,p:1,b:0,i:0,s:1,x:.5,y:.5,z:.25},
+  to:{c:COLOR.ember.slice(),gx:0,gy:0,o:0,p:1,b:0,i:0,s:1,x:.5,y:.5,z:.25},   // x,y: 0..1 from top left; z: half the gap between pupils, in CSS pixels
   lid:1,black:1,
   size:function(){var d=Math.min(devicePixelRatio||1,1.75)*q;E.w=cv.clientWidth;E.h=cv.clientHeight;cv.width=Math.max(1,Math.round(E.w*d));cv.height=Math.max(1,Math.round(E.h*d));E.d=d},
   softer:function(){if(q>.5){q-=.17;E.size()}},
   draw:function(t){var n=E.now;gl.viewport(0,0,cv.width,cv.height);
    gl.uniform2f(U.R,cv.width,cv.height);gl.uniform3f(U.V,n.x*cv.width,(1-n.y)*cv.height,Math.max(1,n.z*E.d));
-   gl.uniform3f(U.C,n.c[0],n.c[1],n.c[2]);gl.uniform2f(U.G,n.gx,n.gy);gl.uniform1f(U.T,still?1:t%10);
+   gl.uniform3f(U.C,n.c[0],n.c[1],n.c[2]);gl.uniform2f(U.G,n.gx,n.gy);gl.uniform1f(U.T,still?1:t%900);
    gl.uniform1f(U.O,Math.max(0,n.o*E.lid));gl.uniform1f(U.P,n.p);gl.uniform1f(U.B,n.b);gl.uniform1f(U.I,n.i);gl.uniform1f(U.S,n.s);gl.uniform1f(U.K,E.black);
    gl.drawArrays(gl.TRIANGLES,0,3)},
   step:function(dt,rate){var k=still?1:1-Math.exp(-dt*(rate||6)),g=still?1:1-Math.exp(-dt*11),n=E.now,t=E.to;
@@ -156,25 +158,30 @@ var px=null,py=null,lastMove=-1e9;
 function seen(e){var t=e.touches?e.touches[0]:e;if(!t)return;px=t.clientX;py=t.clientY;lastMove=performance.now()}
 addEventListener('pointermove',seen,{passive:true});addEventListener('pointerdown',seen,{passive:true});
 addEventListener('touchstart',seen,{passive:true});addEventListener('touchmove',seen,{passive:true});
-var MOOD={ // how the face carries each feeling: lids, pupils, brow, brightness
- anxiety:{o:.92,p:1,b:0,i:.95},pink:{o:.84,p:1.45,b:-.15,i:1.05},fear:{o:1.16,p:.72,b:-.5,i:1.3},anger:{o:.64,p:.9,b:.95,i:1.2},excitement:{o:1.05,p:1.25,b:-.35,i:1.05},closed:{o:0,p:1,b:0,i:.7}};
-function wear(E,name){var m=MOOD[name];E.to.c=(COLOR[name]||COLOR.anxiety).slice();E.to.o=m.o;E.to.p=m.p;E.to.b=m.b;E.to.i=m.i}
+var FACE={ // what the face is doing: lids, pupils, brow, brightness
+ calm:{o:.9,p:1,b:0,i:.95},low:{o:.7,p:1,b:.35,i:.9},wide:{o:1.16,p:.72,b:-.5,i:1.15},soft:{o:.84,p:1.4,b:-.15,i:1.05},hard:{o:.62,p:.9,b:.95,i:1.25},shut:{o:0,p:1,b:0,i:.75}};
+function wear(E,face,color){var m=FACE[face];if(color)E.to.c=(COLOR[color]||COLOR.ember).slice();E.to.o=m.o;E.to.p=m.p;E.to.b=m.b;E.to.i=m.i}
+function snap(E){var n=E.now,m=E.to;n.c=m.c.slice();n.p=m.p;n.b=m.b;n.o=m.o;n.i=m.i}
+/* words come up out of the dark one at a time */
+function split(el){var i=0;el.innerHTML=el.textContent.trim().split(/\s+/).map(function(w){return '<span style="--n:'+(i++)+'">'+w+'</span>'}).join(' ')}
 
 function opening(){
- var sec=document.getElementById('eyes');if(!sec)return;
- /* someone who has already seen it gets the short version: the eyes open, then the book */
- try{if(!sec.hasAttribute('data-always')){if(localStorage.getItem('mm-eyes')){sec.classList.add('short');[].slice.call(sec.querySelectorAll('.ey-say')).slice(1).forEach(function(l){l.remove()})}else localStorage.setItem('mm-eyes','1')}}catch(e){}
- var tip=sec.querySelector('.ey-tip');if(tip){if(still)tip.textContent='';else if(matchMedia('(hover:hover) and (pointer:fine)').matches)tip.textContent='Move your mouse and they\u2019ll follow.'}
+ var sec=document.getElementById('eyes');if(!sec||!sec.classList.contains('ey'))return;
+ /* someone who has already seen it gets the short version: one look, then the book */
+ try{if(!sec.hasAttribute('data-always')){if(localStorage.getItem('mm-eyes')){sec.classList.add('short');[].slice.call(sec.querySelectorAll('.ey-say')).slice(1,-1).forEach(function(l){l.remove()})}else localStorage.setItem('mm-eyes','1')}}catch(e){}
  var stage=sec.querySelector('.ey-stage'),cv=sec.querySelector('canvas'),lines=[].slice.call(sec.querySelectorAll('.ey-say')),
-  book=sec.querySelector('.ey-book'),cover=sec.querySelector('.ey-cover'),moods=lines.map(function(l){return l.dataset.mood}),N=lines.length;
+  book=sec.querySelector('.ey-book'),cover=sec.querySelector('.ey-cover'),N=lines.length,
+  B=lines.map(function(l){var c=l.dataset.colors.split(' ');return{face:l.dataset.face,c:c,z:+l.dataset.near,one:l.hasAttribute('data-one')}});
  var E=MMEyes(cv);if(!E){sec.classList.add('flat');return}
- sec.classList.add('live');
- var cur=-1,want=0,born=performance.now(),prev=born,on=true,blinkAt=-1e9,swapped=true,slow=0,frames=0,idle={x:0,y:0,t:0},small=0,dart={x:0,y:0,t:0};
- var BL=560,SHUT=150,HOLD=130;       // one blink, in milliseconds
- function show(i){cur=i;lines.forEach(function(l,j){l.classList.toggle('on',j===i)});sec.classList.toggle('at-book',i===N);
-  book.toggleAttribute('inert',i!==N);if(i<N)wear(E,moods[i]);else{wear(E,'pink');E.to.o=1}}
- function place(){E.size();var w=E.w,h=E.h;base.z=Math.min(w*.285,h*.25,270);base.x=.5;base.y=w>h?.40:.37}
- var base={x:.5,y:.4,z:100};
+ lines.forEach(split);sec.classList.add('live');
+ var cur=-1,want=0,born=performance.now(),prev=born,on=true,blinkAt=-1e9,since=born,swapped=true,slow=0,frames=0,idle={x:0,y:0,t:0},dart={x:0,y:0,t:0},near=0,found=0;
+ var SHUT=170,HOLD=300,BL=900;       // one blink, in milliseconds: shut, dark, slowly open
+ var base={y:.4,z:100};
+ function place(){E.size();var w=E.w,h=E.h;base.z=Math.min(w*.285,h*.25,270);base.y=w>h?.40:.36}
+ function show(i){cur=i;since=performance.now();lines.forEach(function(l,j){l.classList.toggle('on',j===i)});sec.classList.toggle('at-book',i===N);
+  book.toggleAttribute('inert',i!==N);
+  if(i<N){wear(E,B[i].face,B[i].c[0]);var c=COLOR[B[i].c[0]].map(function(v){return Math.round(70+v*185)});stage.style.setProperty('--eye','rgb('+c+')');near=B[i].z}
+  else{wear(E,'soft','pink');E.to.o=1;found=still?1:0}}
  function coverEyes(){var r=cover.getBoundingClientRect(),s=stage.getBoundingClientRect();
   return{x:(r.left-s.left+r.width*.378)/E.w,y:(r.top-s.top+r.height*.4197)/E.h,z:r.width*.068}}
  function prog(){var r=sec.getBoundingClientRect(),run=r.height-innerHeight;return run>0?Math.max(0,Math.min(1,-r.top/run)):0}
@@ -188,33 +195,67 @@ function opening(){
   if(!on||document.hidden){run=false;if(on)setTimeout(function(){requestAnimationFrame(tick)},300);return}
   var dt=Math.min(.05,(t-prev)/1000),raw=t-prev;prev=t;frames++;
   if(frames>20&&frames<400){if(raw>30)slow++;else slow=Math.max(0,slow-.5);if(slow>14){E.softer();slow=0}}
-  want=Math.min(N,Math.floor(prog()*(N+.55)));
-  var age=(t-born)/1000;
+  var pr=prog()*(N+.55);want=Math.min(N,Math.floor(pr));
+  var age=(t-born)/1000,held=(t-since)/1000;
   if(cur<0&&(still||age>.1||want>0)){show(want);if(!still&&want===0){E.now.o=0;E.now.i=0}}
   if(cur>=0&&want!==cur&&swapped){if(!blink(t))show(want)}
-  /* blink: shut, go dark, change, open */
+  /* a blink: shut, dark, and when she opens them she is closer */
   var b=t-blinkAt;E.lid=1;E.black=1;
   if(b<BL){var a=b<SHUT?b/SHUT:b<SHUT+HOLD?1:1-(b-SHUT-HOLD)/(BL-SHUT-HOLD);a=a*a*(3-2*a);E.lid=1-a;E.black=1-a;
-   if(!swapped&&b>=SHUT){swapped=true;if(want!==cur){show(want);var n=E.now,m=E.to;n.c=m.c.slice();n.p=m.p;n.b=m.b;n.o=m.o;n.i=m.i}}}
-  else swapped=true;
+   }
+  if(!swapped&&b>=SHUT){swapped=true;if(want!==cur){show(want);snap(E)}}   // outside the blink, so a very slow phone still moves on
   stage.style.setProperty('--k',E.black.toFixed(3));
-  /* first look: closed and glowing, a peek, then open */
-  if(!still&&cur===0&&want===0&&age<3.2){var d=E.to;d.i=age<.3?0:.8;d.o=age<1.3?0:age<1.75?.34:age<2.0?.06:.92;if(age>2)d.i=.95}
+  /* first look: light through shut lids, a peek, then open */
+  if(!still&&cur===0&&want===0&&age<4){var d=E.to;d.i=age<.3?0:.85;d.o=age<1.7?0:age<2.2?.34:age<2.5?.06:B[0]&&FACE[B[0].face].o;if(age>2.5)d.i=1}
+  /* the color never sits still */
+  if(!still&&cur<N&&B[cur]&&B[cur].c[1]){var m=.5-.5*Math.cos(held*.62),A=COLOR[B[cur].c[0]],Z=COLOR[B[cur].c[1]];E.to.c=A.map(function(v,j){return v+(Z[j]-v)*m})}
+  /* how close: a jump at every blink, and a slow creep while you read */
+  var n=E.now,one=cur<N&&B[cur]&&B[cur].one;
+  if(cur<N){var z=base.z*near*(still?1:1+.07*(1-Math.exp(-held*.16))+.06*Math.max(0,pr-cur));n.z=z;n.y=base.y;n.x=one?.5-z/E.w:.5;n.s=1;cover.style.opacity=0}
   /* where they look */
-  var ex=E.now.x*E.w,ey=E.now.y*E.h,fol=t-lastMove<2600&&px!==null&&!still;
+  var ex=n.x*E.w+(one?n.z:0),ey=n.y*E.h,fol=t-lastMove<2600&&px!==null&&!still;
   if(fol){var r=stage.getBoundingClientRect(),dx=px-r.left-ex,dy=py-r.top-ey;E.to.gx=Math.max(-1,Math.min(1,dx/(E.w*.42)));E.to.gy=Math.max(-1.1,Math.min(1,-dy/(E.h*.36)))}
-  else if(!still){if(t>idle.t){var c=Math.random();idle.x=c<.55?0:(Math.random()-.5)*1.3;idle.y=c<.55?-.05:(Math.random()-.5)*.8;idle.t=t+900+Math.random()*1900}
+  else if(!still){if(t>idle.t){var q=Math.random();idle.x=q<.6?0:(Math.random()-.5)*1.1;idle.y=q<.6?-.05:-Math.random()*.7;idle.t=t+1300+Math.random()*2600}
    E.to.gx=idle.x;E.to.gy=idle.y}
-  if(!still&&moods[cur]==='fear'){if(t>dart.t){dart.x=(Math.random()-.5)*.3;dart.y=(Math.random()-.5)*.16;dart.t=t+110+Math.random()*260}E.to.gx+=dart.x;E.to.gy+=dart.y}
-  E.step(dt,cur===0&&age<3.3?9:6);
-  if(!still&&cur<N)E.now.i+=Math.sin(t/620)*.0035;
-  /* at the end the eyes shrink into the cover's own eyes */
-  var aim=cur===N?1:0;small+=(aim-small)*(still?1:1-Math.exp(-dt*(aim?3.1:9)));if(Math.abs(aim-small)<.002)small=aim;
-  var ce=coverEyes(),m2=small*small*(3-2*small),n2=E.now;
-  n2.x=base.x+(ce.x-base.x)*m2;n2.y=base.y+(ce.y-base.y)*m2;n2.z=base.z*Math.pow(ce.z/base.z,m2);n2.s=1-Math.min(1,small*1.25);
-  cover.style.opacity=Math.max(0,(small-.72)/.28);
+  if(!still&&cur<N&&B[cur]&&B[cur].face==='wide'){if(t>dart.t){dart.x=(Math.random()-.5)*.26;dart.y=(Math.random()-.5)*.14;dart.t=t+120+Math.random()*300}E.to.gx+=dart.x;E.to.gy+=dart.y}
+  E.step(dt,cur===0&&age<4?8:3.2);
+  if(!still&&cur<N)n.i+=(Math.sin(t/910)+Math.sin(t/370)*.5)*.0045;
+  /* the end: two small lights in the dark, and then the cover they belong to */
+  if(cur===N){found=Math.min(1,found+(still?1:dt/2.3));var ce=coverEyes();n.x=ce.x;n.y=ce.y;n.z=ce.z;n.s=0;var f=Math.max(0,Math.min(1,(found-.38)/.5));cover.style.opacity=f*f*(3-2*f)*E.black}
   E.draw(t/1000);
   requestAnimationFrame(loop)}
+}
+
+/* ---------- a dark room with her in it: any <div class="ey-room"> with a canvas, .ey-say lines and a hold button ---------- */
+var DRIFT=['ember','gold','red','pink','orange','blue','green'];
+function room(el){
+ var cv=el.querySelector('canvas'),lines=[].slice.call(el.querySelectorAll('.ey-say')),btn=el.querySelector('button'),br=[].slice.call(el.querySelectorAll('.ey-breath')),E=MMEyes(cv);
+ if(!E){cv.remove();lines[0].classList.add('on');if(btn)btn.remove();return}
+ lines.forEach(split);br.forEach(split);
+ var cur=0,on=false,run=false,prev=0,at=0,bt=-1e9,sw=true,hold=0,rel=-1e9;
+ function place(){E.size();E.now.x=.5;E.now.y=.34;E.now.z=Math.min(E.w*.27,E.h*.27,190)}place();addEventListener('resize',place);
+ function say(x){lines.concat(br).forEach(function(l){l.classList.toggle('on',l===x)})}
+ function next(){cur=(cur+1)%lines.length;say(lines[cur]);wear(E,['calm','low','wide','soft','hard'][cur%5],DRIFT[cur%DRIFT.length])}
+ say(lines[0]);wear(E,'calm','ember');
+ function go(t){if(t-bt<1500||hold)return;bt=t;sw=false;at=t}
+ el.addEventListener('click',function(e){if(!e.target.closest('button')){if(still){next();snap(E)}else go(performance.now())}});
+ if(btn){var dn=function(e){e.preventDefault();if(!hold){hold=performance.now();btn.classList.add('on')}},upp=function(){if(!hold)return;hold=0;rel=performance.now();at=rel;btn.classList.remove('on');say(lines[cur])};
+  btn.addEventListener('pointerdown',dn);addEventListener('pointerup',upp);addEventListener('pointercancel',upp);btn.addEventListener('contextmenu',function(e){e.preventDefault()});
+  btn.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter')dn(e)});btn.addEventListener('keyup',upp);btn.addEventListener('blur',upp)}
+ new IntersectionObserver(function(e){on=e[0].isIntersecting;if(on&&!run){run=true;prev=at=performance.now();requestAnimationFrame(loop)}},{threshold:.2}).observe(el);
+ function loop(t){if(!on||document.hidden){run=false;if(on)setTimeout(function(){if(!run){run=true;requestAnimationFrame(loop)}},300);return}
+  var dt=Math.min(.05,(t-prev)/1000);prev=t;
+  if(!still&&!hold&&t-at>6200)go(t);
+  var b=t-bt;E.lid=1;if(b<620&&!still){var a=b<170?b/170:b<270?1:1-(b-270)/350;E.lid=1-a*a*(3-2*a)}
+  if(!sw&&b>=170){sw=true;next();snap(E)}
+  var keep={o:E.to.o,i:E.to.i};
+  if(hold){var h=(t-hold)/1000;say(br[Math.floor(h/4)%2]);E.to.o=0;E.to.i=Math.max(.12,.8-h*.085)}
+  else if(t-rel<2600){E.to.o=Math.max(E.to.o,1);E.to.i=1.65}
+  var r=cv.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.34;
+  if(still){E.to.gx=E.to.gy=0}else if(px!==null&&t-lastMove<2600){E.to.gx=Math.max(-1,Math.min(1,(px-cx)/170));E.to.gy=Math.max(-1.1,Math.min(1,(cy-py)/260))}
+  else{E.to.gx=Math.sin(t/2900)*.3;E.to.gy=-.08}
+  E.step(dt,hold?2.2:4);E.to.o=keep.o;E.to.i=keep.i;
+  E.draw(t/1000);requestAnimationFrame(loop)}
 }
 
 /* ---------- the pair that peeks over the sign-up ---------- */
@@ -222,12 +263,12 @@ function peek(){
  var cv=document.querySelector('.ey-peek');if(!cv)return;var E=MMEyes(cv);if(!E){cv.remove();return}
  var form=document.querySelector('#join form.signup'),box=form&&form.querySelector('[name=email]'),note=form&&form.parentNode.querySelector('.note'),on=false,run=false,prev=0,nb=0,bt=-1e9,woke=0;
  function place(){E.size();E.now.x=.5;E.now.y=.66;E.now.z=Math.min(E.w*.19,66)}place();addEventListener('resize',place);
- wear(E,'closed');E.now.i=.7;
+ wear(E,'shut','ember');E.now.i=.7;
  new IntersectionObserver(function(e){on=e[0].isIntersecting;if(on){if(!woke)woke=performance.now();prev=performance.now();if(!run){run=true;requestAnimationFrame(loop)}}},{threshold:.5}).observe(cv);
  function loop(t){if(!on||document.hidden){run=false;if(on)setTimeout(function(){if(!run){run=true;requestAnimationFrame(loop)}},300);return}
   var dt=Math.min(.05,(t-prev)/1000);prev=t;
   var joy=note&&/You're in/.test(note.textContent),typing=box&&document.activeElement===box;
-  wear(E,t-woke<900&&!still?'closed':joy?'excitement':typing?'pink':'anxiety');
+  wear(E,t-woke<900&&!still?'shut':joy?'wide':typing?'soft':'calm',joy?'green':typing?'pink':'ember');
   if(!still&&t>nb){bt=t;nb=t+3200+Math.random()*3500}
   var b=(t-bt)/300;E.lid=b<1&&!still?Math.abs(1-2*b):1;      // lids only, no dark screen here
   var r=cv.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.6;
@@ -243,6 +284,6 @@ function ask(){document.querySelectorAll('[data-book-mail]').forEach(function(a)
  j.classList.add('for-book');j.querySelector('h2').innerHTML='Get an email <em>the day it\u2019s out.</em>';j.querySelector('h2+p').textContent='The Monster on TV comes out March 9, 2027. I\u2019ll let you know.';
  var s=f.querySelector('[name=signup-spot]');if(s)s.value='eyes';
  j.scrollIntoView({behavior:'auto',block:'start'})})})}
-function go(){opening();peek();ask()}
+function go(){opening();document.querySelectorAll('.ey-room').forEach(room);peek();ask()}
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go();
 })();

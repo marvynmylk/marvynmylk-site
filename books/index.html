@@ -51,15 +51,7 @@ h1{margin:0 0 10px;font:600 clamp(40px,11vw,64px)/1.02 Fraunces,Georgia,serif;co
 .kick{margin:0 0 6px;font:600 13px Cinzel,serif;letter-spacing:.3em;color:#ff8fa8;text-align:center}
 .space h2{margin:0 0 14px;text-align:center;font:600 clamp(32px,9vw,48px)/1.06 Cinzel,serif;color:var(--cream)}
 .space .pitch{text-align:center;font:400 21px/1.45 "EB Garamond",Georgia,serif;margin:0 auto 34px;max-width:30ch}
-.eyes{display:flex;justify-content:center;gap:70px;margin:20px 0 26px}
-.eyes i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#fff 0 20%,var(--eye) 36%,transparent 72%);box-shadow:0 0 24px 9px var(--eye),0 0 80px 26px color-mix(in srgb,var(--eye) 40%,transparent);transition:box-shadow .7s,background .7s;animation:pulse 3.4s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(.85);opacity:.8}}
-.feel{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.feel button{display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04);color:var(--ink);font:400 17px "EB Garamond",Georgia,serif;cursor:pointer;min-height:40px}
-.feel button i{width:11px;height:11px;border-radius:50%}
-.feel button[aria-pressed=true]{border-color:var(--cream);background:rgba(255,255,255,.12)}
-.fm{text-align:center;font:600 17px Cinzel,serif;color:var(--cream);min-height:1.6em;margin:14px 0 4px}
-.fs{text-align:center;font:italic 400 17px "EB Garamond",Georgia,serif;color:var(--muted);margin:0 0 40px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 34px}
 .tiles div{padding:18px 14px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);text-align:center}
 .tiles b{display:block;font:600 34px/1.05 Cinzel,serif;color:#fff}
@@ -242,18 +234,18 @@ h1{margin:0 0 10px;font:600 clamp(40px,11vw,64px)/1.02 Fraunces,Georgia,serif;co
 <div class="wrap">
 <h2 class="rv">The Monster on TV</h2>
 <p class="pitch rv">It's the 2090s, and some people are born with eyes that glow with whatever they're feeling. A lot of the country blames them for everything that's gone wrong. Lora is one of them, and she goes on the biggest reality show in America.</p>
-<div class="eyes rv" id="eyes" aria-hidden="true"><i></i><i></i></div>
-<div class="feel rv" role="group" aria-label="Pick a feeling">
-<button type="button" data-c="#ff8fcf" data-m="Pink means attraction."><i style="background:#ff8fcf"></i>Pink</button>
-<button type="button" data-c="#ff8a8a" data-m="Soft red means anxiety."><i style="background:#ff8a8a"></i>Soft red</button>
-<button type="button" data-c="#ff2d45" data-m="Red means anger."><i style="background:#ff2d45"></i>Red</button>
-<button type="button" data-c="#5aa9ff" data-m="Blue means grief."><i style="background:#5aa9ff"></i>Blue</button>
-<button type="button" data-c="#ffd84a" data-m="Yellow means fear."><i style="background:#ffd84a"></i>Yellow</button>
-<button type="button" data-c="#5fe08a" data-m="Green means excitement." aria-pressed="true"><i style="background:#5fe08a"></i>Green</button>
-</div>
-<p class="fm" id="fm" aria-live="polite">Green means excitement.</p>
+<!--eyes--><link rel="stylesheet" href="../assets/eyes.css"><script defer src="../assets/eyes.js"></script><!--/eyes-->
+<div class="ey-room"><canvas aria-hidden="true"></canvas>
+<!-- Lora's own lines, word for word from the final draft -->
+<p class="ey-say">I can’t let them see the light from my pupils.</p>
+<p class="ey-say">I can feel my eyes starting to warm like a freshly lit match behind my eyes.</p>
+<p class="ey-say">Don’t think about it. Don’t let your eyes glow.</p>
+<p class="ey-say">That thought just made it worse.</p>
+<p class="ey-say">They just got brighter and brighter.</p>
+<p class="ey-say">Bonus points if they were so bright you could see them through my eyelids.</p>
+<p class="ey-breath">In through your nose for four seconds.</p><p class="ey-breath">Out through your mouth for four seconds.</p>
+<button type="button">Hold to help her breathe</button></div>
 <a class="trl rv" href="https://www.youtube.com/watch?v=DdQD5gXxRo8" data-yt="DdQD5gXxRo8" aria-label="Play The Monster on TV book trailer"><img src="../images/monster-trailer.jpg" alt="The Monster on TV book trailer" width="1280" height="720" loading="lazy"><span class="pl"></span></a>
-<p class="fs">Tap a color. There's one more you'll have to read the book to find.</p>
 <div class="tiles rv"><div><b>8</b><span>players</span></div><div><b>1</b><span>flying saucer</span></div><div><b>$10M</b><span>prize</span></div><div><b>Live</b><span>America votes every round</span></div></div>
 <div class="cast rv">
 <div><em style="background:#5fe08a">L</em><p style="margin:0"><b>Lora</b><span>23, from Huntsville. A Novus girl who came to win anyway.</span></p></div>
@@ -297,9 +289,7 @@ h1{margin:0 0 10px;font:600 clamp(40px,11vw,64px)/1.02 Fraunces,Georgia,serif;co
 var ST={"TN": ["Tennessee", "1.7 million", "registered voters sat out the 2024 presidential election. That's 1 in 4."], "KY": ["Kentucky", "0.4%", "McConnell flipped it red by 0.4% in 1984. Beshear flipped it blue by 0.4% in 2019."], "AL": ["Alabama", "2017", "The \"model red state\" elected Democrat Doug Jones to the U.S. Senate."], "GA": ["Georgia", "11,779", "Abrams fell 54,723 votes short in 2018. Two years later, Biden won it by 11,779."], "NC": ["North Carolina", "4 of 5", "Democrats won four of the five governor races from 2008 to 2024, even in years Trump carried the state."], "TX": ["Texas", "1994", "In 2026, James Talarico became the first Democrat to win a statewide race in Texas since 1994."], "MS": ["Mississippi", "3.2%", "Gov. Tate Reeves won reelection in 2023 by just 3.2%, the closest governor's race there since 1999."], "FL": ["Florida", "3.9 million", "registered voters sat out the 2024 presidential election."], "LA": ["Louisiana", "~1 million", "registered voters sat out the 2024 presidential election."], "SC": ["South Carolina", "~1 million", "registered voters sat out the 2024 presidential election."]};
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.id==='map')e.target.classList.add('lit');if(e.target.classList.contains('count'))count();}})},{rootMargin:'0px 0px -12% 0px'});
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
-var eyes=document.getElementById('eyes'),fm=document.getElementById('fm');
-document.querySelectorAll('.feel button').forEach(function(b){if(!b.hasAttribute('aria-pressed'))b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){
- document.querySelectorAll('.feel button').forEach(function(o){o.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');eyes.style.setProperty('--eye',b.dataset.c);fm.textContent=b.dataset.m;})});
+
 function count(){var el=document.getElementById('cnt'),t0=null,N=21;function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1600);el.textContent=Math.round(N*(1-Math.pow(1-k,3)))+' million';if(k<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
 var story=document.getElementById('story');
 function pick(p){document.querySelectorAll('#map path').forEach(function(x){x.classList.toggle('sel',x===p)});var s=ST[p.dataset.k];
