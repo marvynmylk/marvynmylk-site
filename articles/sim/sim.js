@@ -28,29 +28,43 @@ function cast(v){var m=mem(),g;st.n=parse(v);g=guess(st.n);st.i=st.n.map(functio
 function face(i,c,v){v=v||st.i[i];var b=$('i','fc'+(c?' '+c:''));b.style.background=hue(i);if(IC.read(v).n)b.innerHTML=IC.svg(v);else b.textContent=ini(st.n[i]);return b}
 /* a name in the story: their icon, then the name in their own color, like the candidates on the election pages */
 function named(i,pic){var s=$('span','nm');if(pic){var w=$('span','nb');w.appendChild(face(i,'in'));s.appendChild(w)}var b=$('b','',st.n[i]),h=Math.round(i*360/st.n.length+12);b.style.backgroundImage='linear-gradient(90deg,hsl('+h+' 90% 72%),hsl('+h+' 90% 86%))';s.appendChild(b);return s}
-/* one person on the cast screen: swipe to change, tap to see every icon */
-function swiper(i,d){var t=$('div','swp'),ALL=IC.LIST.length,cur=IC.read(st.i[i]),lbl=function(){t.setAttribute('aria-label',st.n[i]+': '+IC.LIST[cur.n][0]+'. Press Enter to see every icon.')},save;
- t.tabIndex=0;t.setAttribute('role','button');for(var k=0;k<ALL;k++)t.appendChild($('div','sl'));
- /* only a person's own swipe changes a pick; if the browser moves the strip by itself (turning the phone), put it back */
- var live=0,idle;function on(){live=1;clearTimeout(idle);idle=setTimeout(function(){live=0},400)}['touchstart','touchmove','pointerdown','wheel'].forEach(function(x){t.addEventListener(x,on,{passive:true})});
- function near(n){for(var k=Math.max(0,n-3);k<=Math.min(ALL-1,n+3);k++){var c=t.children[k];if(!c.firstChild)c.appendChild(face(i,'',IC.code(k,cur.s,cur.h)))}}
- function go(n,soft){n=(n+ALL)%ALL;near(n);t.scrollTo({left:n*t.scrollWidth/ALL,behavior:soft&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'})}
- t.addEventListener('scroll',function(){if(!t.clientWidth)return;var n=Math.max(0,Math.min(ALL-1,Math.round(t.scrollLeft/(t.scrollWidth/ALL))));if(!live&&n!==cur.n)return go(cur.n);if(live)on();near(n);if(n===cur.n)return;cur.n=n;st.i[i]=IC.code(n,cur.s,cur.h);lbl();clearTimeout(save);save=setTimeout(function(){keepPics(i)},250)},{passive:true});
- t.addEventListener('click',function(){tray(i)});t.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tray(i)}else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();on();go(cur.n+(e.key==='ArrowLeft'?-1:1),1)}});
- function arr(x,k){var b=btn(x,'ar '+(k<0?'l':'r'),function(){on();go(cur.n+k,1)});b.tabIndex=-1;b.setAttribute('aria-hidden','true');return b}
- lbl();d.appendChild(t);d.appendChild(arr('\u2039',-1));d.appendChild(arr('\u203a',1));return function(){go(cur.n)}}
+/* the cast screen: tap a person, and a strip of icons opens under their row. Two rows of big icons, swiped sideways. */
+var KINDS=[['p','People'],['c','Characters'],['a','Animals'],['t','Things']],sel=-1;
+function dotsRow(nm,list,key,v,put){var r=$('div','dots');r.appendChild($('span','',nm));list.forEach(function(c,k){if(!c)return;var b=btn('','',function(){v[key]=k;put()});b.style.background=c;b.setAttribute('aria-label',nm+' '+k);b.setAttribute('aria-pressed',(key==='h'?(v.h||IC.LIST[v.n][3]||1):v.s)===k);r.appendChild(b)});return r}
+/* keep one thing still on the screen while the strip moves to another row */
+function hold(get,f){var y=get().getBoundingClientRect().top;f();scrollBy({top:get().getBoundingClientRect().top-y,behavior:'instant'})}
+function choose(i){sel=i;wall()}
+function strip(i){var P=$('div','pn'),v=IC.read(st.i[i]),top=$('div','pt'),tabs=$('div','ttab'),box=$('div','sb'),g=$('div','sg'),dy=$('div','ty'),bt=$('div','pf'),N=IC.LIST.length;
+ P.id='pn';P.setAttribute('role','group');P.setAttribute('aria-label','Icons for '+st.n[i]);
+ top.appendChild($('h3','',st.n[i]));top.appendChild(btn('See them all','all',function(){tray(i)}));
+ function col(){return g.children[2].offsetLeft-g.children[0].offsetLeft}
+ function first(k){for(var n=1;n<N;n++)if(IC.LIST[n][1]===k)return k==='p'?0:n}
+ function go(n,soft){g.scrollTo({left:Math.floor(n/2)*col(),behavior:soft&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'})}
+ function mark(){var n=Math.min(N-1,Math.round(g.scrollLeft/col())*2+1),k=g.scrollLeft+g.clientWidth>=g.scrollWidth-4?'t':IC.LIST[n][1];[].forEach.call(tabs.children,function(b,j){b.setAttribute('aria-pressed',KINDS[j][0]===k)})}
+ KINDS.forEach(function(x){tabs.appendChild(btn(x[1],'',function(){go(first(x[0]),1)}))});
+ IC.LIST.forEach(function(L,n){var b=btn('','',function(){v.n=n;put()});b.setAttribute('aria-label',L[0]);g.appendChild(b)});
+ function draw(){[].forEach.call(g.children,function(b,n){b.innerHTML='';b.appendChild(face(i,'',IC.code(n,v.s,v.h)));b.setAttribute('aria-pressed',n===v.n)})}
+ function dots(){dy.innerHTML='';if(IC.skin(v.n))dy.appendChild(dotsRow('Skin',IC.SKIN,'s',v,recolor));if(IC.hair(v.n))dy.appendChild(dotsRow('Hair',IC.HAIR,'h',v,recolor))}
+ function keep(){st.i[i]=IC.code(v.n,v.s,v.h);keepPics(i);var c=document.querySelectorAll('#wall .pk')[i];c.replaceChild(face(i),c.firstChild)}
+ function put(){[].forEach.call(g.children,function(b,n){b.setAttribute('aria-pressed',n===v.n)});keep();dots()}
+ function recolor(){draw();keep();dots()}
+ g.addEventListener('scroll',mark,{passive:true});box.appendChild(g);
+ [['\u2039','l',-1],['\u203a','r',1]].forEach(function(z){var b=btn(z[0],'ar '+z[1],function(){g.scrollBy({left:z[2]*col()*3,behavior:'smooth'})});b.setAttribute('aria-label',z[2]<0?'Icons to the left':'Icons to the right');box.appendChild(b)});
+ if(i<st.n.length-1)bt.appendChild(btn('Next person','alt',function(){hold(function(){return document.getElementById('pn')},function(){choose(i+1)})}));
+ bt.appendChild(btn('Close','lnk',function(){choose(-1);document.querySelectorAll('#wall .pk')[i].focus({preventScroll:true})}));
+ [top,tabs,box,dy,bt].forEach(function(x){P.appendChild(x)});draw();dots();
+ P.at=function(){go(Math.max(0,v.n-2));mark()};return P}
 function tray(i){var D=$('dialog','tray'),v=IC.read(st.i[i]),tab=IC.LIST[v.n][1],top=$('div','th'),tabs=$('div','ttab'),g=$('div','tg'),dy=$('div','ty'),bt=$('div','tf');if(tab==='x')tab='p';
  D.setAttribute('aria-label','Pick an icon');
  function set(n){v.n=n;put()}
  function put(){st.i[i]=IC.code(v.n,v.s,v.h);keepPics(i);draw()}
  function head2(){top.innerHTML='';top.appendChild(face(i));top.appendChild($('h3','',st.n[i]));var x=btn('\u00d7','x',function(){D.close()});x.setAttribute('aria-label','Close');top.appendChild(x)}
- function dotsRow(nm,list,key,show){var r=$('div','dots');r.appendChild($('span','',nm));list.forEach(function(c,k){if(!c)return;var b=btn('','',function(){v[key]=k;put()});b.style.background=c;b.setAttribute('aria-label',nm+' '+k);var now=key==='h'?(v.h||IC.LIST[v.n][3]||1):v.s;b.setAttribute('aria-pressed',now===k);r.appendChild(b)});if(show)dy.appendChild(r)}
- function draw(){head2();tabs.innerHTML='';[['p','People'],['c','Characters'],['a','Animals'],['t','Things']].forEach(function(x){var b=btn(x[1],'',function(){tab=x[0];draw();g.scrollTop=0});b.setAttribute('aria-pressed',tab===x[0]);tabs.appendChild(b)});
+ function draw(){head2();tabs.innerHTML='';KINDS.forEach(function(x){var b=btn(x[1],'',function(){tab=x[0];draw();g.scrollTop=0});b.setAttribute('aria-pressed',tab===x[0]);tabs.appendChild(b)});
   var y=g.scrollTop;g.innerHTML='';IC.LIST.forEach(function(L,n){if(L[1]!==tab&&!(n===0&&tab==='p'))return;var b=btn('','',function(){set(n)});b.setAttribute('aria-label',L[0]);b.setAttribute('aria-pressed',n===v.n);b.appendChild(face(i,'',IC.code(n,v.s,v.h)));g.appendChild(b)});g.scrollTop=y;
-  dy.innerHTML='';dotsRow('Skin',IC.SKIN,'s',IC.skin(v.n));dotsRow('Hair',IC.HAIR,'h',IC.hair(v.n))}
+  dy.innerHTML='';if(IC.skin(v.n))dy.appendChild(dotsRow('Skin',IC.SKIN,'s',v,put));if(IC.hair(v.n))dy.appendChild(dotsRow('Hair',IC.HAIR,'h',v,put))}
  if(st.n.length>1)bt.appendChild(btn('Next person','alt',function(){i=(i+1)%st.n.length;v=IC.read(st.i[i]);tab=IC.LIST[v.n][1];if(tab==='x')tab='p';draw();g.scrollTop=0}));
  bt.appendChild(btn('Done','main',function(){D.close()}));[top,tabs,g,dy,bt].forEach(function(x){D.appendChild(x)});
- D.addEventListener('click',function(e){if(e.target===D)D.close()});D.addEventListener('close',function(){D.remove();document.documentElement.classList.remove('tr-open');wall();var z=document.querySelectorAll('#wall .swp')[i];if(z)z.focus({preventScroll:true})});
+ D.addEventListener('click',function(e){if(e.target===D)D.close()});D.addEventListener('close',function(){D.remove();document.documentElement.classList.remove('tr-open');choose(i);var z=document.querySelectorAll('#wall .pk')[i];if(z){z.focus({preventScroll:true});z.scrollIntoView({block:'nearest'})}});
  document.body.appendChild(D);document.documentElement.classList.add('tr-open');draw();D.showModal()}
 function surprise(){var b=[];for(var k=1;k<IC.LIST.length;k++)b.push(k);st.i=st.n.map(function(){return IC.code(b.splice(Math.floor(Math.random()*b.length),1)[0],Math.floor(Math.random()*6),0)});keepPics();wall()}
 /* the icon shows the first time each name comes up in a line */
@@ -74,13 +88,14 @@ function setup(msg){
  var b=$('div','bot');b.appendChild(go);p.appendChild(b);el.appendChild(p);chk();if(msg)ta.focus()}
 /* a red ring marks a Traitor: during the season if the viewer asked to know, always at the end */
 function isT(e,i){return!!(tr()&&e&&e.tr&&e.tr[i]&&(st.k||e.no===S.eps.length))}
-function wall(){var w=document.getElementById('wall');if(!w)return;var left=shown?(S.eps[shown-1].left||S.fin):st.n.map(function(_,i){return i}),last=shown===S.eps.length;w.innerHTML='';w.className='wall'+(shown?'':' pick');var at=[];st.n.forEach(function(x,i){var d=$('div',(left.indexOf(i)<0?'gone':'')+(last&&wins().indexOf(i)>=0?' won':'')+(isT(shown?S.eps[shown-1]:null,i)?' tr':''));if(shown)d.appendChild(face(i));else at.push(swiper(i,d));d.appendChild($('span','',x));w.appendChild(d)});at.forEach(function(f){f()});
- document.getElementById('lft').textContent=(last?head()+' won.':shown?left.length+' left':'Swipe a face to change it. Tap it to see all '+(IC.LIST.length-1)+' icons.')+(tr()&&shown&&(st.k||last)?' A red ring means Traitor.':'')}
+function wall(){var w=document.getElementById('wall');if(!w)return;var left=shown?(S.eps[shown-1].left||S.fin):st.n.map(function(_,i){return i}),last=shown===S.eps.length;w.innerHTML='';w.className='wall'+(shown?'':' pick');st.n.forEach(function(x,i){var d=$('div',(left.indexOf(i)<0?'gone':'')+(last&&wins().indexOf(i)>=0?' won':'')+(isT(shown?S.eps[shown-1]:null,i)?' tr':''));var q=d;if(!shown){q=btn('','pk',function(){hold(function(){return document.querySelectorAll('#wall .pk')[i]},function(){choose(sel===i?-1:i)})});q.setAttribute('aria-expanded',sel===i);d.appendChild(q)}q.appendChild(face(i));q.appendChild($('span','',x));w.appendChild(d)});
+ if(!shown&&sel>=0){var cols=getComputedStyle(w).gridTemplateColumns.split(' ').length,pn=strip(sel),end2=Math.min(st.n.length,(Math.floor(sel/cols)+1)*cols);w.insertBefore(pn,w.children[end2]||null);pn.style.setProperty('--p',((sel%cols)+.5)/cols);pn.at()}
+ document.getElementById('lft').textContent=(last?head()+' won.':shown?left.length+' left':'Tap a person, then pick their icon.')+(tr()&&shown&&(st.k||last)?' A red ring means Traitor.':'')}
 function start(sent){
  S=run();shown=0;out.innerHTML='';end.innerHTML='';el.innerHTML='';
  try{history.replaceState(null,'',link().slice(location.origin.length))}catch(e){}
  var p=$('div','pad');p.appendChild($('h2','',sent?'You\'ve been sent a season':tr()?'Meet the cast':'Move-in day'));p.appendChild($('p','cnt')).id='lft';
- var w=$('div','wall');w.id='wall';p.appendChild(w);var b=$('div','bot');b.appendChild(btn('Play episode 1','main',next));b.appendChild(btn('Surprise me with icons','alt',surprise));b.appendChild(btn('Change the cast','lnk',function(){try{history.replaceState(null,'',location.pathname)}catch(e){}setup(1);el.scrollIntoView({block:'start'})}));p.appendChild(b);el.appendChild(p);wall();if(!sent)el.scrollIntoView({block:'start'})}
+ var w=$('div','wall');w.id='wall';p.appendChild(w);var b=$('div','bot');b.appendChild(btn('Play episode 1','main',next));b.appendChild(btn('Surprise me with icons','alt',surprise));b.appendChild(btn('Change the cast','lnk',function(){try{history.replaceState(null,'',location.pathname)}catch(e){}setup(1);el.scrollIntoView({block:'start'})}));p.appendChild(b);el.appendChild(p);sel=sent?-1:0;wall();if(!sent)el.scrollIntoView({block:'start'})}
 function card(e){var d=$('section','ep');d.tabIndex=-1;d.appendChild($('h3','',e.title));e.lines.forEach(function(l){var hide=l.s&&!st.k;if(hide&&!l.h)return;var x=$('p',hide?'':l.k);fill(x,hide?l.h:l.t);d.appendChild(x)});
  if(e.left&&e.no<S.eps.length){var f=$('div','row');f.setAttribute('aria-label',e.left.length+' left');e.left.forEach(function(i){f.appendChild(face(i,isT(e,i)?'tr':''))});e.out.forEach(function(i){f.appendChild(face(i,'gone'))});d.appendChild(f)}return d}
 function next(){step(1)}
