@@ -1,6 +1,6 @@
-/* The homepage opening: a dark room, two eyes, one line at a time, then the book. Pairs with assets/eyes.js */
-.ey{position:relative;height:560vh;height:560svh;margin-top:-66px;background:#000;color:#fbefd8}
-.ey-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000;--k:1}
+/* The homepage opening: a dark room, two eyes, one line at a time, then the book. It plays by itself in one screen. Pairs with assets/eyes.js */
+.ey{position:relative;height:100vh;height:100svh;margin-top:-66px;background:#000;color:#fbefd8}
+.ey-stage{position:relative;height:100vh;height:100svh;overflow:hidden;background:#000;--k:1}
 .ey canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ey-say,.ey-breath{position:absolute;left:0;right:0;top:60%;margin:0 auto;padding:0 26px;max-width:19em;text-align:center;visibility:hidden;
  font:600 clamp(31px,8.7vw,62px)/1.12 "Fraunces",Georgia,serif;letter-spacing:-.02em;text-wrap:balance;color:#fbefd8;text-shadow:0 2px 18px #000a,0 0 46px color-mix(in srgb,var(--eye,#ff6a50) 38%,transparent)}
@@ -9,7 +9,7 @@
 .ey-say.on span,.ey-breath.on span{animation:eysay 1s ease forwards;animation-delay:calc(.35s + var(--n)*.13s)}
 @keyframes eysay{to{opacity:1;filter:none;transform:none}}
 .ey-down{position:absolute;left:50%;bottom:calc(98px + env(safe-area-inset-bottom,0px));width:14px;height:14px;margin-left:-7px;border:solid #fbefd8;border-width:0 2px 2px 0;transform:rotate(45deg);opacity:0;transition:opacity .4s;animation:eydown 2.6s ease-in-out infinite}
-.ey-say:first-of-type.on~.ey-down{opacity:.75}
+.ey.live:not(.at-book) .ey-down{opacity:.75}
 @keyframes eydown{50%{translate:0 8px}}
 .ey-bar{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;
  padding:14px max(20px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));transition:opacity .4s}
@@ -32,7 +32,6 @@
  .ey-book{flex-direction:row;gap:64px;text-align:left}.ey-cover{height:min(74svh,680px)}.ey-book .go{justify-content:flex-start}.ey-book .out{font-size:22px}
 }
 @media(max-height:620px) and (min-aspect-ratio:1/1){.ey-book{flex-direction:row;gap:36px;text-align:left;padding-top:60px}.ey-cover{height:74svh}.ey-book .go{justify-content:flex-start}.ey-say{top:60%;font-size:27px;max-width:none}.ey-down{display:none}.ey-bar{padding-block:4px}}
-.ey.short{height:200vh;height:200svh}
 .ey+.hero{padding-top:78px}.ey+.hero .avatar{top:84px}
 /* no graphics chip, or no script: just the book */
 .ey.flat,.ey:not(.live){height:auto}.ey:not(.live) .ey-say,.ey:not(.live) canvas,.ey:not(.live) .ey-bar{display:none}

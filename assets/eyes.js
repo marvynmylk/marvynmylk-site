@@ -184,18 +184,19 @@ function opening(){
   else{wear(E,'soft','pink');E.to.o=1;found=still?1:0}}
  function coverEyes(){var r=cover.getBoundingClientRect(),s=stage.getBoundingClientRect();
   return{x:(r.left-s.left+r.width*.378)/E.w,y:(r.top-s.top+r.height*.4197)/E.h,z:r.width*.068}}
- function prog(){var r=sec.getBoundingClientRect(),run=r.height-innerHeight;return run>0?Math.max(0,Math.min(1,-r.top/run)):0}
+ /* it plays by itself, one line at a time, so nobody has to scroll for it. A tap moves it along. It waits while it is off screen. */
+ var HOLDS=lines.map(function(l){return +l.dataset.secs||3}),clock=0;
  function blink(t){if(still||t-blinkAt<1800)return false;blinkAt=t;swapped=false;return true}
  place();addEventListener('resize',place);
  new IntersectionObserver(function(e){on=e[0].isIntersecting;if(on){prev=performance.now();requestAnimationFrame(tick)}}).observe(stage);
- stage.addEventListener('click',function(e){if(!e.target.closest('a,button'))blink(performance.now())});
+ stage.addEventListener('click',function(e){if(e.target.closest('a,button')||cur<0||cur>=N||!swapped)return;var s=0;for(var i=0;i<=cur;i++)s+=HOLDS[i];clock=Math.max(clock,s)});
  var run=false;
  function tick(t){if(run)return;run=true;loop(t)}
  function loop(t){
   if(!on||document.hidden){run=false;if(on)setTimeout(function(){requestAnimationFrame(tick)},300);return}
   var dt=Math.min(.05,(t-prev)/1000),raw=t-prev;prev=t;frames++;
   if(frames>20&&frames<400){if(raw>30)slow++;else slow=Math.max(0,slow-.5);if(slow>14){E.softer();slow=0}}
-  var pr=prog()*(N+.55);want=Math.min(N,Math.floor(pr));
+  clock+=Math.min(raw,250)/1000;want=0;for(var s=0;want<N&&clock>=(s+=HOLDS[want]);)want++;if(still)want=N;
   var age=(t-born)/1000,held=(t-since)/1000;
   if(cur<0&&(still||age>.1||want>0)){show(want);if(!still&&want===0){E.now.o=0;E.now.i=0}}
   if(cur>=0&&want!==cur&&swapped){if(!blink(t))show(want)}
@@ -211,7 +212,7 @@ function opening(){
   if(!still&&cur<N&&B[cur]&&B[cur].c[1]){var m=.5-.5*Math.cos(held*.62),A=COLOR[B[cur].c[0]],Z=COLOR[B[cur].c[1]];E.to.c=A.map(function(v,j){return v+(Z[j]-v)*m})}
   /* how close: a jump at every blink, and a slow creep while you read */
   var n=E.now,one=cur<N&&B[cur]&&B[cur].one;
-  if(cur<N){var z=base.z*near*(still?1:1+.07*(1-Math.exp(-held*.16))+.06*Math.max(0,pr-cur));n.z=z;n.y=base.y;n.x=one?.5-z/E.w:.5;n.s=1;cover.style.opacity=0}
+  if(cur<N){var z=base.z*near*(still?1:1+.07*(1-Math.exp(-held*.16)));n.z=z;n.y=base.y;n.x=one?.5-z/E.w:.5;n.s=1;cover.style.opacity=0}
   /* where they look */
   var ex=n.x*E.w+(one?n.z:0),ey=n.y*E.h,fol=t-lastMove<2600&&px!==null&&!still;
   if(fol){var r=stage.getBoundingClientRect(),dx=px-r.left-ex,dy=py-r.top-ey;E.to.gx=Math.max(-1,Math.min(1,dx/(E.w*.42)));E.to.gy=Math.max(-1.1,Math.min(1,-dy/(E.h*.36)))}
