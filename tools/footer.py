@@ -1,5 +1,6 @@
 import sys
 import os
+import html
 SP=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,SP)
 W,H,D=open(SP+'/wordmark_path.txt').read().split(None,2)
 def mark(cls='wm'):
@@ -44,6 +45,9 @@ def columns():
             (cols[names[k]] if k else about).append((t,u))
     for k,n,u,*_ in more.SECTIONS:
         if u!='explore/': cols[n].insert(0,('All of '+n,u))
+    listed={(u.split('#')[0]+('index.html' if u.split('#')[0].endswith('/') else '')) for _,l in MAP for _,u in l}
+    for x in more.all_pages():   # a page nobody added to MAP still gets listed, under its own section
+        if x['p'] not in listed and x['p'] not in dict(more.MONSTER): cols[names[x['c'][0]]].append((html.escape(x['t']),x['p']))
     out=[]
     for n,links in cols.items():
         out.append((n,links))

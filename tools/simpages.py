@@ -2,7 +2,7 @@
 The hub, articles/reality-show-simulator.html, holds the styles and the page frame; the other three are copied from it.
 The season itself is in articles/sim/: season.js (house and island), traitors.js, sim.js (buttons, charts, pictures).
 season.js must never change what an old link plays: shared links hold only the names and a seed.
-Edit PAGES, then: python3 tools/simpages.py && node tools/simtest.js && node tools/sim_images.js, then more.py and page_end.py on each page.
+Edit PAGES, then: python3 tools/simpages.py && node tools/simtest.js, then more.py and page_end.py on each page.
 The chart numbers come from tools/simtest.js (10,000 seasons each). Fan pages: never use a show's logo, photos or lines from an episode."""
 import os, re, json, html, hashlib
 from simart import ART

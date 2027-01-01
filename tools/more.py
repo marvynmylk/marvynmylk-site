@@ -157,6 +157,11 @@ BLURB = {   # one-liners for pages whose description runs long
     'books/index.html': 'The Monster on TV and The Purple South.',
 }
 
+WORDS = {   # extra words the menu's search should find a page by, when its title and description don't say them
+    'guides/tennessee-marriage-bill-hb41.html': 'gay lgbt lgbtq same-sex wedding bulso tennessee hb41 house bill 41',
+    'the-monster-on-tv/novus.html': 'her eyes glowing eyes lora',
+}
+
 def _swing(path, blurb, s):
     """2024 and 2026 margins for a place: minus is Republican, plus is Democratic."""
     m = re.search(r'(Trump|Harris) (?:\+|by )(\d+)%? in 2024\. (Tuberville|Jones) (?:\+|by )(\d+)%? in 2026', blurb)
@@ -177,11 +182,12 @@ def pages():
         if x['path'].startswith('people/'):
             e['who'] = 1; m = re.match(r'(?:(?:Rep|Sen|Gov)\. )?(.+?(?<!Rep)(?<!Sen)(?<!Gov)\.)(\s|$)', html.unescape(x['k']))
             if m: e['b'] = m[1]
+        if x['path'] in QUIET: e['q'] = 1
         if x['pin']: e['pin'] = x['pin']
         sw = _swing(x['path'], x['b'], s)
         if sw: e['s'] = sw; e['n'] = S.PAGES.get(x['path'], {}).get('label', x['t']).replace(' turning blue?', '')
         if 'play' in c or x['path'].startswith('play/'): e['play'] = 1
-        e['k'] = html.unescape(x['k'])[:150]
+        e['k'] = html.unescape(x['k'])[:150] + (' ' + WORDS[x['path']] if x['path'] in WORDS else '')
         out.append((-A.get(x['path'], 9e12), -x['o'], x['path'], e))
     return [e for *_, e in sorted(out, key=lambda r: r[:3])]
 
@@ -224,6 +230,16 @@ def subtabs(root, cur):
     li = ''.join(f'<a href="{href(p)}"{" aria-current=page" if p == cur else ""}>{n}</a>' for p, n in MONSTER)
     return (f'<nav class="mm-sub" aria-label="The Monster on TV"><a class="cv" href="{root}the-monster-on-tv/" aria-label="The Monster on TV">'
             f'<img src="{root}images/the-monster-on-tv-cover-small.jpg" alt="" width="32" height="51"></a>{li}</nav>')
+
+QUIET = {'the-monster-on-tv/press.html'}   # never shown as "Just added"
+def newest(k='', n=8):
+    """The latest pages, newest first: everywhere, or in one section."""
+    return [x for x in all_pages() if x['p'] not in QUIET and 'who' not in x and (not k or k in x['c'])][:n]
+
+def new_strip(root):
+    """'Just added' on the home page, between the <!--new--> marks. page_end.py refills it on every build."""
+    c = ''.join(f'<a class="mm-card" href="{root}{x["p"]}"><span class="mm-pic"><img src="{root}{thumb(x["i"])}" alt="" width="720" height="378"></span><b>{html.escape(x["t"])}</b></a>' for x in newest())
+    return (f'<!--new--><section class="mm-new wrap" aria-labelledby="new-h"><div class="hd"><h2 id="new-h">Just added</h2><a href="{root}articles/">See all</a></div><div class="tr">{c}</div></section><!--/new-->')
 
 def row(x, root):
     return (f'<a class="mm-r" href="{root}{x["p"]}"><img src="{root}{thumb(x["i"])}" alt="" loading="lazy" width="720" height="378">'

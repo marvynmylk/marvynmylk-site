@@ -13,4 +13,6 @@ pages = [f for f in (os.path.relpath(os.path.join(d, x), R) for d, _, fs in os.w
 done = [(f, run('tools/page_end.py', f)) for f in pages]   # one at a time: every page is built by reading the others
 bad = [(f, r.stderr[-400:]) for f, r in done if r.returncode]
 print(len(done) - len(bad), 'pages rebuilt'); [print('FAILED', *b) for b in bad]
-print(ok(run('tools/sitemap.py'))); sys.exit(bool(bad))
+print(ok(run('tools/sitemap.py')))
+print(ok(run('tools/check.py')))   # stops with a list if any page can't be found or has no picture of its own
+sys.exit(bool(bad))

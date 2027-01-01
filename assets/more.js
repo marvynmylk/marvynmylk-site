@@ -220,7 +220,8 @@ document.querySelectorAll('.mm-sec').forEach(function (sec) {
   var g = sec.querySelector('[data-ask]'); if (g) { var q = MM.slides[k].filter(function (x) { return x.k !== 'big'; })[1]; if (q) g.appendChild(question(q, k)); else g.remove(); }
 });
 /* my books: they turn as you scroll or point at them, and Lora's eyes change when you tap her */
-var MOOD = [['#ff8fcf', 'Pink. She likes somebody.'], ['#5aa9ff', 'Blue. She’s grieving.'], ['#ffd84a', 'Yellow. She’s scared.'], ['#5fe08a', 'Green. She’s excited.'], ['#ff8a8a', 'Soft red. She’s anxious.'], ['#ff2d45', 'Red. She’s angry.']];
+/* lines from the book; the colors are never explained */
+var MOOD = [['#ff8a4a', 'Don’t let them see.'], ['#ff8fcf', 'My eyes get warmer.'], ['#ffd84a', 'The more I think about it, the worse it will get.'], ['#5aa9ff', 'I can’t stand it when people can see it.'], ['#5fe08a', 'Don’t think about it. Don’t let your eyes glow.'], ['#ff2d45', 'They just got brighter and brighter.']];
 var bks = document.querySelectorAll('.mm-bk');
 bks.forEach(function (bk) {
   var b = bk.querySelector('.b3'), n = 0;
@@ -249,6 +250,11 @@ if (mb && nav && nav.querySelector('.mm-menu')) {
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) set(false); });
   var ly = scrollY; addEventListener('scroll', function () { var y = scrollY; mb.classList.toggle('hide', y > ly && y > 120); ly = y; }, { passive: true });
+  /* the latest pages, right under the search box. They come from more-data.js, so a new page shows up here on its own. */
+  var calmPage = document.querySelector('meta[name="mm:ending"][content="book"],meta[name="mm:ending"][content="reader"]');
+  var fresh = PAGES.filter(function (p) { return !p.q && !p.who && !(calmPage && p.pol); }).slice(0, 6);
+  nav.querySelector('.mm-rest').insertAdjacentHTML('afterbegin', '<div class="mm-new in"><div class="hd"><h2>Just added</h2></div><div class="tr">' + fresh.map(function (p) {
+    return '<a class="mm-card" href="' + url(p) + '"><span class="mm-pic"><img src="' + thumb(p) + '" alt="" loading="lazy" width="720" height="378"></span><b>' + esc(p.t) + '</b></a>'; }).join('') + '</div></div>');
   var inp = nav.querySelector('input'), found = nav.querySelector('.mm-found'), rest = nav.querySelector('.mm-rest');
   inp.addEventListener('input', function () {
     var v = inp.value.trim().toLowerCase(); rest.hidden = !!v; found.hidden = !v; if (!v) return;

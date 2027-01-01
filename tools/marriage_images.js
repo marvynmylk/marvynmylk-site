@@ -1,5 +1,5 @@
-// Link preview for guides/tennessee-marriage-bill-hb41.html, plus one picture per opening line to post.
-// Usage: node tools/marriage_images.js [folder for the post pictures]
+// One picture per opening line of guides/tennessee-marriage-bill-hb41.html, to post. Its link preview is in tools/thumbs.js.
+// Usage: node tools/marriage_images.js <folder for the post pictures>
 const {chromium}=require('playwright'),path=require('path'),fs=require('fs');
 const R=path.join(__dirname,'..'),out=process.argv[2];
 const P={pink:'#ffb3cf',ink:'#131c46',red:'#d3173a',gold:'#ffcf3a',sky:'#a9d3ff'};
@@ -20,6 +20,5 @@ const C={
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1200,height:630}});
 const fonts='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@400;700&family=Fraunces:wght@600&family=Karla:wght@500;700&display=block">';
 const shot=async(h,f,w,ht)=>{await p.setViewportSize({width:w,height:ht});await p.setContent(fonts+'<style>'+CSS+'</style>'+h,{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);console.log(f,await p.evaluate(()=>[...document.fonts].filter(x=>x.status=='loaded').length,),await p.evaluate(()=>document.documentElement.scrollHeight));await p.screenshot({path:f,type:'jpeg',quality:88})};
-await shot(`<div style="width:1200px;height:630px;background:${P.pink};color:${P.ink};padding:46px 60px;display:flex;flex-direction:column;justify-content:space-between"><h1 style="font-size:156px;margin:auto 0">Tennessee could let people <span style="color:${P.red}">ignore</span> your marriage</h1></div>`,R+'/images/share-tn-marriage.jpg',1200,630);
 if(out){fs.mkdirSync(out,{recursive:true});for(const k in C){const [bg,fg,a,m,z]=C[k];await shot(`<div class="c" style="background:${P[bg]};color:${P[fg]||fg}">${a}${m}${z}</div>`,`${out}/post-${k}.jpg`,1080,1350)}}
 await b.close()})();
