@@ -1,6 +1,6 @@
 """The four simulator pages: the hub (all three games) and one page each for Big Brother, Survivor and The Traitors.
 The hub, articles/reality-show-simulator.html, holds the styles and the page frame; the other three are copied from it.
-The season itself is in articles/sim/: season.js (house and island), traitors.js, sim.js (buttons, charts, pictures).
+The season itself is in articles/sim/: season.js (house and island), traitors.js, icons.js (the icons people swipe through), sim.js (buttons, charts, pictures).
 season.js must never change what an old link plays: shared links hold only the names and a seed.
 Edit PAGES, then: python3 tools/simpages.py && node tools/simtest.js, then more.py and page_end.py on each page.
 The chart numbers come from tools/simtest.js (10,000 seasons each). Fan pages: never use a show's logo, photos or lines from an episode."""
@@ -8,9 +8,10 @@ import os, re, json, html, hashlib
 from simart import ART
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = R + '/articles/'; e = html.escape
 HUB = 'reality-show-simulator.html'
-V = hashlib.md5(b''.join(open(A+'sim/'+f, 'rb').read() for f in ('season.js', 'traitors.js', 'sim.js'))).hexdigest()[:8]
+V = hashlib.md5(b''.join(open(A+'sim/'+f, 'rb').read() for f in ('season.js', 'traitors.js', 'icons.js', 'sim.js'))).hexdigest()[:8]
 REPLAY = ('Can I replay a season or send it to someone?', 'Yes. The link holds the cast and the season, so anyone who opens it sees the exact same episodes and the same winner.')
-PRIV = ('Are the names I type sent anywhere?', 'No. The season runs in your browser. The names are only in the link, and the link only goes where you send it.')
+PRIV = ('Are the names I type sent anywhere?', 'No. The season runs in your browser. The names and icons are only in the link, and the link only goes where you send it. Your own phone or computer remembers the icon you gave each name, so you don\'t have to pick it again.')
+ICONS = ('Can I change the pictures of the people?', 'Yes. After you pick a cast, swipe a face to change it, or tap it to see every icon: people, characters, animals and things. People can have any skin and hair color. The icons stay with them all season, and anyone you send the season to sees them too.')
 FORUM = ('Can I use the results in a fan season or a forum game?', "Yes, for anything. Copy the results for Reddit and you get a table that's ready to paste.")
 JURY = [('They talk', "Players get close or get on each other's nerves. That changes how they feel, and it sticks."), ('They team up', 'People who like each other start alliances. Allies protect each other, most of the time.')]
 PAGES = [
@@ -25,7 +26,7 @@ dict(f=HUB, share='share-season-sim.jpg', name='Reality show simulator', h1='Rea
   kith='Good casts to try', kit=[('Your group chat', 'Send the link before you tell them who won.'), ('The office', "Everybody already knows who'd win. Check."), ('One book', 'Put a whole novel in there and see who the author got wrong.'), ('All winners', 'Fill it with winners from your favorite show.'), ('All villains', 'Nobody has a good time.'), ('Your D&D party', 'Add the shopkeeper. The shopkeeper does well.')],
   faq=[('Is this a Big Brother, Survivor or Traitors simulator?', "All three. Big Brother style has one person in power and two people in danger while the rest vote. Survivor style has teams, a merge, immunity and a hidden idol. Traitors style has secret Traitors, murders and a round table. It's a fan page and it isn't connected to any of the shows."),
        ('Is the winner random?', 'Partly. Each player gets hidden skills and opinions of everybody else. Then friendships, fights, alliances and competitions change them. Luck decides close calls. At the end you can run the same cast 1,000 times to see who usually wins.'),
-       REPLAY, ('How many people can I put in?', 'Six to twenty. Twelve to sixteen gives you the longest stretch where alliances matter.'), PRIV, FORUM],
+       ICONS, REPLAY, ('How many people can I put in?', 'Six to twenty. Twelve to sixteen gives you the longest stretch where alliances matter.'), PRIV, FORUM],
   fine='A fan-made simulator. Not connected to Big Brother, Survivor, The Traitors or any network that airs them. The drama is made up, so go easy if you use real people.'),
 
 dict(f='big-brother-simulator.html', share='share-sim-big-brother.jpg', name='Big Brother simulator', h1='Big Brother <b>simulator</b>', date='2026-12-31', card='Somebody’s bed is already empty.',
@@ -45,7 +46,7 @@ dict(f='big-brother-simulator.html', share='share-sim-big-brother.jpg', name='Bi
   faq=[('How do I use the Big Brother simulator?', 'Type 6 to 20 names with commas between them and tap Start the season. Each tap plays one episode, or you can skip to the end. At the end you get the full voting chart.'),
        ('Does it follow the real rules?', "It follows the classic week: Head of Household, two nominations, a veto, a live vote and a jury at the end. It skips the have-nots and the newer twists. You can turn on a double eviction and a player coming back."),
        ('Is the winner random?', 'Partly. Each houseguest gets hidden skills and opinions of everybody else, and those change as the season goes. Luck decides close calls. You can run the same cast 1,000 times to see who usually wins.'),
-       REPLAY, PRIV, FORUM],
+       ICONS, REPLAY, PRIV, FORUM],
   fine='A fan-made simulator. Not connected to Big Brother, CBS or anybody who makes the show. The drama is made up, so go easy if you use real people.'),
 
 dict(f='survivor-simulator.html', share='share-sim-survivor.jpg', name='Survivor simulator', h1='Survivor <b>simulator</b>', date='2026-12-31', card='One of these torches just went out.',
@@ -66,7 +67,7 @@ dict(f='survivor-simulator.html', share='share-sim-survivor.jpg', name='Survivor
        ('Does it have a merge and idols?', 'Yes. Casts of eight or more start in two teams and merge when a little more than half are left. There’s one hidden idol, and whoever finds it can play it at a vote.'),
        ('What happens when a vote ties?', 'They vote again, and only the tied people can get votes. If it ties twice, they draw rocks.'),
        ('Is the winner random?', 'Partly. Each castaway gets hidden skills and opinions of everybody else, and those change as the season goes. Luck decides close calls. You can run the same cast 1,000 times to see who usually wins.'),
-       REPLAY, PRIV, FORUM],
+       ICONS, REPLAY, PRIV, FORUM],
   fine='A fan-made simulator. Not connected to Survivor, CBS or anybody who makes the show. The drama is made up, so go easy if you use real people.'),
 
 dict(f='traitors-simulator.html', share='share-sim-traitors.jpg', name='Traitors simulator', h1='Traitors <b>simulator</b>', date='2026-12-31', card='Two of these people did it. Good luck.',
@@ -88,7 +89,7 @@ dict(f='traitors-simulator.html', share='share-sim-traitors.jpg', name='Traitors
        ('Can I pick the Traitors?', "No, they're chosen by luck when the season starts. If you run the same cast 1,000 times at the end, the first Traitors stay the same."),
        ('What happens if every Traitor is caught?', 'If there are still more than five people, a letter goes to somebody’s room and the game gets a new Traitor. Later than that, the Faithfuls have won and they split the money.'),
        ('When does the new season of The Traitors start?', 'Season 5 of the US show starts January 14, 2027, on Peacock.'),
-       REPLAY, PRIV, FORUM],
+       ICONS, REPLAY, PRIV, FORUM],
   fine='A fan-made simulator. Not connected to The Traitors, Peacock, NBCUniversal or anybody who makes the show. The drama is made up, so go easy if you use real people.'),
 ]
 # from: node tools/simtest.js 10000
@@ -97,7 +98,18 @@ XCSS = """/*sim*/.ep .secret{color:#ffb3bb;padding-left:12px;border-left:3px sol
 .wall .tr .fc,.fc.tr{box-shadow:0 0 0 3px #ff5a68}.wall .won.tr .fc{box-shadow:0 0 0 4px #f3b37a,0 0 0 7px #ff5a68}.tb td.tt{color:#ff8a94;font-weight:700}.faces{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}.champ .many .fc{width:60px;height:60px;font-size:26px}.tw[hidden]{display:none}@media(min-width:560px){#sim .fm{grid-template-columns:repeat(3,1fr)}}
 .shows{display:grid;gap:26px;margin:20px -20px 12px}.shows a{display:block;color:var(--cream);text-decoration:none}.shows svg{display:block;width:100%;height:auto}.shows b{display:block;padding:12px 20px 0;font:800 clamp(38px,10.5vw,56px)/.92 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase}.shows span{display:block;padding:5px 20px 0;font-size:18px;line-height:1.35;color:#e9e0d0}.shows a:hover b{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
 @media(min-width:680px){.shows{margin:20px 0 12px}.shows svg{border-radius:6px}.shows b,.shows span{padding-left:0;padding-right:0}}
-.figs{margin:16px 0 10px;padding:18px 16px 12px;border-radius:18px;background:var(--ink-2);border:1px solid var(--line)}.figs u{background:var(--grad)}.figs .bar:last-child{margin-bottom:4px}/*/sim*/"""
+.figs{margin:16px 0 10px;padding:18px 16px 12px;border-radius:18px;background:var(--ink-2);border:1px solid var(--line)}.figs u{background:var(--grad)}.figs .bar:last-child{margin-bottom:4px}.fc{overflow:hidden}.fc svg{display:block;width:100%;height:100%}.gone .fc svg,.fc.gone svg{filter:grayscale(1);opacity:.6}
+.wall.pick{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 4px}@media(min-width:560px){.wall.pick{grid-template-columns:repeat(4,minmax(0,1fr))}}.wall.pick>div{position:relative}
+.swp{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;cursor:pointer;border-radius:16px;padding:4px 0;-webkit-tap-highlight-color:transparent;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}.swp::-webkit-scrollbar{display:none}.swp:focus-visible,.tray button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.swp .sl{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:normal;min-height:78px}.swp .fc{width:78px;height:78px;font-size:33px}.wall.pick>div:first-child .sl .fc{animation:nudge 1.1s ease-in-out .7s 2}@keyframes nudge{40%{transform:translateX(-26px)}}
+.ar{position:absolute;top:4px;height:78px;width:22px;padding:0;border:0;background:none;color:var(--cream);font:700 26px/1 Karla,sans-serif;opacity:.75;cursor:pointer}.ar.l{left:-7px}.ar.r{right:-7px}@media(pointer:coarse){.ar{pointer-events:none}}
+.nm b{font-weight:700;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}.nb{white-space:nowrap}.fc.in{display:inline-grid;width:1.6em;height:1.6em;margin:0 .3em 0 0;vertical-align:-.45em;font-size:1em}.fc.in:not(:has(svg)){font-size:.68em;width:2.35em;height:2.35em;vertical-align:-.72em}.tb td.nw{white-space:nowrap}#end .tb:not(.vc) td,#end .tb:not(.vc) th{padding:10px 7px}.vc tr th:first-child{max-width:150px}.odd .bar{grid-template-columns:minmax(0,132px) 1fr 52px}
+html.tr-open{overflow:hidden}.tray{position:fixed;inset:auto 0 0 0;width:100%;max-width:520px;margin:0 auto;padding:16px 16px calc(14px + env(safe-area-inset-bottom,0px));border:0;border-radius:24px 24px 0 0;background:#221b33;color:var(--cream);box-shadow:0 -20px 60px #000}.tray::backdrop{background:rgba(8,5,14,.66)}.tray[open]{display:flex;flex-direction:column;height:min(88vh,640px);height:min(88dvh,640px);animation:up .3s both}
+.th{display:flex;align-items:center;gap:14px}.th .fc{width:64px;height:64px;margin:0;flex:none;font-size:27px}.th h3{flex:1;min-width:0;margin:0;font:800 32px/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;overflow-wrap:anywhere}.th .x{width:44px;height:44px;border:0;border-radius:50%;background:rgba(251,239,216,.1);color:var(--cream);font:400 26px/1 Karla,sans-serif;cursor:pointer}
+.ttab{display:grid;grid-template-columns:repeat(4,auto);gap:6px;margin:14px 0 10px}.ttab button{min-height:44px;padding:0 4px;border:0;border-radius:12px;background:rgba(251,239,216,.08);color:var(--cream);font:700 15px Karla,sans-serif;cursor:pointer}.ttab button[aria-pressed=true]{background:#f3b37a;color:#1b1530}
+.tg{display:grid;grid-template-columns:repeat(5,1fr);align-content:start;gap:8px 4px;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 0}.tg button{padding:4px;border:0;background:none;cursor:pointer;border-radius:50%;justify-self:center}.tg .fc{width:54px;height:54px}.tg button[aria-pressed=true] .fc{box-shadow:0 0 0 4px #f3b37a}
+.dots{display:flex;align-items:center;gap:2px;min-height:40px}.dots span{width:44px;font-size:15px;color:#d9cfe6}.dots button{width:30px;height:30px;padding:0;border:3px solid #221b33;border-radius:50%;cursor:pointer;box-shadow:0 0 0 1px rgba(251,239,216,.35)}.dots button[aria-pressed=true]{box-shadow:0 0 0 3px #f3b37a}.tf{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-top:8px}
+/*/sim*/"""
 def main(p):
     o = ['<article>', f'<h1>{p["h1"]}</h1>', f'<p class="lede">{e(p["lede"],0)}</p>',
      '<section id="sim" aria-label="Season simulator"><div class="pad"><h2>Who\'s on the show?</h2><p>The simulator needs JavaScript turned on.</p></div></section>',
@@ -115,7 +127,7 @@ def main(p):
     return '\n'.join(o)+'\n'
 def ld(p, url):
     img = 'https://marvynmylk.com/images/'+p['share']
-    a = {"@context": "https://schema.org", "@type": "WebApplication", "name": p['name'], "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": url, "description": p['desc'], "datePublished": p['date'], "dateModified": "2026-12-31", "image": img, "author": {"@type": "Person", "name": "Marvyn Mylk", "url": "https://marvynmylk.com/about/"}, "mainEntityOfPage": url}
+    a = {"@context": "https://schema.org", "@type": "WebApplication", "name": p['name'], "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": url, "description": p['desc'], "datePublished": p['date'], "dateModified": "2027-01-01", "image": img, "author": {"@type": "Person", "name": "Marvyn Mylk", "url": "https://marvynmylk.com/about/"}, "mainEntityOfPage": url}
     b = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": t}} for q, t in p['faq']]}
     return ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (a, b))
 src = open(A+HUB).read()
@@ -134,6 +146,6 @@ for p in PAGES:
     s = sub(r'<article>.*?(?=<!--storymap-->)', main(p), s)
     s = sub(r'name="signup-spot" value="[^"]*"', f'name="signup-spot" value="{p["f"][:-5]}"', s)
     s = sub(r'<div class="fineprint">.*?</div>', f'<div class="fineprint"><p class="fine">{e(p["fine"],0)}</p></div>', s)
-    js = f'<!--simjs--><script>window.SIM={json.dumps(p["cfg"], ensure_ascii=False)}</script>'+''.join(f'<script src="sim/{f}.js?v={V}"></script>' for f in ('season', 'traitors', 'sim'))+'<!--/simjs-->'
+    js = f'<!--simjs--><script>window.SIM={json.dumps(p["cfg"], ensure_ascii=False)}</script>'+''.join(f'<script src="sim/{f}.js?v={V}"></script>' for f in ('season', 'traitors', 'icons', 'sim'))+'<!--/simjs-->'
     s = sub(r'<!--simjs-->.*?<!--/simjs-->' if '<!--simjs-->' in s else r'<script>\n\(function\(\)\{\n/\* One full reality show season.*?</script>', js, s)
     open(A+p['f'], 'w').write(s); print(p['f'], len(s))
