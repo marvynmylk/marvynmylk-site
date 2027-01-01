@@ -154,7 +154,7 @@ BLURB = {   # one-liners for pages whose description runs long
     'the-monster-on-tv/pop.html': 'Every bubble has something inside.',
     'the-monster-on-tv/index.html': 'A reality show in orbit. America votes who stays.',
     'books/a-promised-land.html': 'My 5-star review.',
-    'books/index.html': 'The Monster on TV is out March 9. The Purple South is coming too.',
+    'books/index.html': 'The Monster on TV and The Purple South.',
 }
 
 WORDS = {   # extra words the menu's search should find a page by, when its title and description don't say them
