@@ -18,7 +18,7 @@ rel: {'lora-jonah':3,'lora-ruby':2.5,'trianna-howie':3,'ruby-alan':1.5,'kelly-tr
 scenes: {
 lora: [
  {at:'living',t:'Lora is on the floor with her eyes shut. \u201cIf I open them, promise you won\u2019t stare?\u201d', c:[
-  ['\u201cPromise. What color are we talking?\u201d',2,2,'She laughs and opens them. Green. \u201cThat one\u2019s excitement. Don\u2019t get used to it.\u201d',{eye:'green'}],
+  ['\u201cPromise. What color are we talking?\u201d',2,2,'She laughs and opens them. Green. \u201cDon\u2019t get used to it.\u201d',{eye:'green'}],
   ['\u201cStaring is kind of the whole show.\u201d',-1,1,'\u201cWow. Okay.\u201d A soft red glow leaks through her lashes anyway.',{eye:'soft'}],
   ['Close your eyes too.',2,3,'The two of you sit there, blind and giggling, on live TV.',{eye:'green'}]]},
  {t:'\u201cSomebody on this ship told me I was safe,\u201d Lora says. \u201cThen I found out they told everybody that.\u201d', c:[

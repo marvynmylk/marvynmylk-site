@@ -225,6 +225,7 @@ I.appendChild(el('p',d[4],(d[4]==='R'?'Tommy Tuberville':'Doug Jones')+' won it 
 var f=document.querySelector('.fnd'),r=document.querySelectorAll('.tw tbody tr');f.addEventListener('input',function(){var q=f.value.trim().toLowerCase();r.forEach(function(x){x.hidden=q&&(/^\\d+$/.test(q)?x.dataset.q.split(' ').pop()!==q:x.dataset.q.indexOf(q)<0)})})})();</script>'''.replace('__D__', json.dumps(DATA, separators=(',', ':')))
 s = open(R+'/articles/who-represents-your-alabama-county.html').read()
 s = re.sub(r'<!--finder-->.*?<!--/finder-->|<!--finderjs-->.*?<!--/finderjs-->|\n?/\*finder\*/.*?/\*/finder\*/', '', s, flags=re.S)   # leave out the lawmaker page's own district finder
+s = re.sub(r'<div class="fineprint"><p class="fine">.*?</p></div>', lambda m: '<div class="fineprint"><p class="fine">County lines from the U.S. Census Bureau. Roads and rivers from Natural Earth. Towns from GeoNames. Population is the Census Bureau’s 2025 estimate. Votes are from county results for the 2026 governor’s race. Checked December 31, 2026. For exact boundaries, use your county’s own maps.</p></div>', s, flags=re.S)
 def sub(p, n, s): 
     s2, k = re.subn(p, lambda m: n, s, count=1, flags=re.S); assert k, p; return s2
 s = sub(r'<title>.*?</title>', f'<title>{title} | Marvyn Mylk</title>', s); s = sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">', s)

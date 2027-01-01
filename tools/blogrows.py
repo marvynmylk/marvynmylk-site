@@ -1,25 +1,28 @@
 """The A Better Argument blog page (articles/index.html): the hero slides and story rows.
-Built from every page on the site (tools/stories.py), newest first by the date each page was
-first committed (pages not committed yet count as newest). page_end.py fills the
+Built from every page on the site (tools/stories.py), newest first by the dates in
+tools/added.json. page_end.py fills the
 <!--blogrows--> ... <!--/blogrows--> block on articles/index.html every run, so new pages
 show up on the blog automatically after the usual rebuild."""
-import os, re, html, subprocess, time
+import os, re, html, json, time
 import stories as S
 
 HERO_N, NEW_N = 3, 10
+DATES = os.path.join(S.T, 'added.json')
 def added():
-    try:
-        out = subprocess.run(['git', '-C', S.R, 'log', '--diff-filter=A', '--name-only', '--format=@%at'],
-                             capture_output=True, text=True).stdout
-    except Exception:
-        out = ''
-    d, t = {}, 0
-    for line in out.splitlines():          # newest commit first, so the last time we see a path is when it was added
-        if line.startswith('@'): t = int(line[1:])
-        elif line.strip(): d[line.strip()] = t
+    """When each page was added (seconds). Kept in tools/added.json, newest first. A page not listed yet gets the current time the
+    first time this runs, so a new page goes straight to the top of every "Just added" list. To bring a page back to the top
+    (a big update, or a held page that finally goes live), delete its line in that file and rebuild."""
+    d = json.load(open(DATES)) if os.path.exists(DATES) else {}
+    have = {x['path'] for x in S.ALL}; new = sorted(have - set(d))
+    if new or set(d) - have:
+        for i, p in enumerate(new): d[p] = int(time.time()) - i
+        d = dict(sorted(((p, t) for p, t in d.items() if p in have), key=lambda r: -r[1]))
+        json.dump(d, open(DATES, 'w'), indent=0)
     return d
 
 def blurb(x):
+    import more
+    if x['path'] in more.BLURB: return more.BLURB[x['path']]
     if x['b']: return x['b']
     k = x['k'].strip()
     m = re.match(r'(.+?[.!?])(\s|$)', k)

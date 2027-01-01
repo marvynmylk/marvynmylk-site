@@ -1,5 +1,5 @@
 /* Section tabs, menu, tap-through stories and the 'Keep going' feed. Built by tools/more.py, used on every page. */
-.mm-tabs,.mm-more,.mm-play,.mm-menu,.mm-sec{--ink:#16121f;--paper:#fbefd8;--soft:#bdb4c7;--big:"Barlow Condensed","Arial Narrow",sans-serif;--ser:"Fraunces",Georgia,serif;--txt:Karla,"Helvetica Neue",Arial,sans-serif;--dem:#5b8cff;--rep:#ff5a67}
+.mm-tabs,.mm-more,.mm-play,.mm-menu,.mm-sec,.mm-new{--ink:#16121f;--paper:#fbefd8;--soft:#bdb4c7;--big:"Barlow Condensed","Arial Narrow",sans-serif;--ser:"Fraunces",Georgia,serif;--txt:Karla,"Helvetica Neue",Arial,sans-serif;--dem:#5b8cff;--rep:#ff5a67}
 .mm-tabs *,.mm-more *,.mm-play *,.mm-menu *,.mm-sec *{box-sizing:border-box}
 
 /* tabs across the top */
@@ -211,3 +211,20 @@ html{overflow-x:clip}
 .b3in .ey.r{left:44.6%;top:41.6%}
 @media(min-width:760px){.mm-bk .top{grid-template-columns:auto 1fr;gap:70px;align-items:center}.mm-bk .b3{width:290px}.mm-bk.pur .top{grid-template-columns:1fr auto}.mm-bk.pur .b3{order:2}}
 @media(prefers-reduced-motion:reduce){.b3in{transition:none}}
+
+/* just added: the latest pages, on the home page and in the menu */
+.mm-new{color:var(--paper);font:16px/1.4 var(--txt)}.mm-new *{box-sizing:border-box}
+.mm-new .hd{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 14px}
+.mm-new h2{margin:0;font:600 30px/1.1 var(--ser);color:var(--paper);text-align:left}
+.mm-new .hd a{color:var(--soft);font:700 15px var(--txt);text-underline-offset:4px;padding:10px 0}
+.mm-new .tr{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 20px;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}
+.mm-new .tr::-webkit-scrollbar{display:none}
+.mm-new .mm-card{flex:0 0 min(68vw,280px);scroll-snap-align:start;color:inherit;text-decoration:none}
+.mm-new .mm-card b{font-size:19px;margin:10px 0 0}
+.mm-new.wrap{padding-block:40px 0}
+.mm-new.in{margin:20px 0 4px}.mm-new.in h2{font-size:21px}.mm-new.in .hd{margin-bottom:10px}
+.mm-new.in .tr{margin:0 -22px;padding:0 22px 4px;gap:11px}
+.mm-new.in .mm-card{flex-basis:168px}.mm-new.in .mm-card b{font-size:15.5px;margin-top:7px}.mm-new.in .mm-pic{border-radius:11px}
+.mm-new a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.mm-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.mm-chips a{padding:11px 15px;border-radius:12px;background:#2b2438;color:var(--paper);font:700 15px/1.2 var(--txt);text-decoration:none}

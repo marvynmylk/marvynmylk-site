@@ -8,7 +8,7 @@ The Monster on TV is a sci-fi thriller with a reality-show competition at its ce
 
 - [The Monster on TV](https://marvynmylk.com/the-monster-on-tv/): the book, the show, the Novus and the players, with an FAQ
 - [Characters](https://marvynmylk.com/the-monster-on-tv/characters.html): Lora, Jonah, host Nete Charles and the Reality Check cast
-- [What is a Novus?](https://marvynmylk.com/the-monster-on-tv/novus.html): the glowing eyes and what each color means
+- [What is a Novus?](https://marvynmylk.com/the-monster-on-tv/novus.html): people born with eyes that glow with whatever they're feeling
 - [Reality Check](https://marvynmylk.com/the-monster-on-tv/reality-check.html): how the show inside the book works
 - [Book club guide](https://marvynmylk.com/the-monster-on-tv/book-club.html): ten spoiler-free discussion questions
 - [Would America save you?](https://marvynmylk.com/the-monster-on-tv/would-america-save-you.html): a five-choice elimination game
@@ -71,7 +71,7 @@ The Monster on TV is a sci-fi thriller with a reality-show competition at its ce
 - [Is Alabama turning blue?](https://marvynmylk.com/articles/is-alabama-turning-blue.html)
 - [Did your county move left in 2026?](https://marvynmylk.com/articles/did-your-county-move-left-alabama-2026.html)
 - [Alabama 2026 governor results by county](https://marvynmylk.com/articles/alabama-2026-governor-results-by-county-data.html): all 67 counties, free CSV
-- [Who represents your Alabama county](https://marvynmylk.com/articles/who-represents-your-alabama-county.html): all 140 members of the 2027 Alabama Legislature by county, free CSV
+- [Who is my Alabama state representative?](https://marvynmylk.com/articles/who-represents-your-alabama-county.html): find your state House and Senate district by town or location, with district maps to print, all 140 members of the 2027 Legislature by county and a free CSV
 - [How to vote in Alabama](https://marvynmylk.com/guides/how-to-vote-in-alabama.html)
 - [Alabama election dates 2027 and 2028](https://marvynmylk.com/guides/alabama-election-dates-2027-2028.html)
 - [How to run for office in Alabama](https://marvynmylk.com/articles/how-to-run-for-office-in-alabama.html)

@@ -39,6 +39,6 @@ ${d.book?`<img class="pic book" src="${uri(d.book)}">`:d.art?`<img class="pic ar
 <svg class=grain width=1200 height=630><filter id=g><feTurbulence type=fractalNoise baseFrequency=.9 numOctaves=2 seed=3 /><feColorMatrix type=saturate values=0 /></filter><rect width=1200 height=630 filter=url(#g) /></svg>
 <div class=n>${d.name.map(l=>`<span>${esc(l)}</span>`).join('')}${d.line?`<p>${d.line.map(esc).join('<br>')}</p>`:''}</div></body>`};
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1200,height:630}});
-for(const d of list){await p.setContent(html(d));await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));
+for(const d of list){if(d.thumbs)continue; /* drawn by tools/thumbs.js */await p.setContent(html(d));await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));
  const n=document.querySelector('.n');let s=112;while(s>40&&(n.scrollWidth>n.clientWidth||[...n.children].reduce((a,c)=>a+c.offsetHeight,0)>500))n.style.fontSize=--s+'px'});
  fs.mkdirSync(path.dirname(P(d.out)),{recursive:true});await p.screenshot({path:P(d.out),type:'jpeg',quality:90});console.log(d.out)}await b.close()})();

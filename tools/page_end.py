@@ -35,6 +35,7 @@ s=shift.apply(s)
 s=townsign.apply(s,landing)
 s=cametag.apply(s)   # tag sign-ups with where the visitor came from (tools/cametag.py)
 s=blogrows.apply(s,cur,root)   # blog page rows, newest first (tools/blogrows.py)
+if landing: s=re.sub(r'<!--new-->.*?<!--/new-->',lambda m:more.new_strip(root),s,count=1,flags=re.S)   # 'Just added'
 blk=more.block(cur,root)   # the full story map lives on the Explore hub
 if landing: blk='<!--storymap--><div class="wrap narrow">'+blk.replace('<!--storymap-->','',1).replace('<!--/storymap-->','',1)+'</div><!--/storymap-->\n'
 if 'data-hub="1"' not in s and 'name="mm:ending" content="review"' not in s and 'name="mm:ending" content="reader"' not in s and 'name="mm:feed" content="none"' not in s:   # section pages (tools/sections.py) list everything already; review pages (tools/reviewend.py) skip the strip

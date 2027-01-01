@@ -63,7 +63,7 @@ SLIDES = {
     ],
     'monster': [
         ASK(M + 'reality-check.html', 'Two players float in pods outside the ship. America votes on…', ['Who to send home', 'Who to save'], 1, 'Who to save. The other one goes back to Earth.'),
-        ASK(M + 'novus.html', 'Lora’s eyes just turned pink on live TV. She’s feeling…', ['Fear', 'Attraction', 'Anger'], 1, 'Attraction. And everybody saw it.'),
+        ASK(M + 'novus.html', 'Lora has pills that hide her eyes. Where are they?', ['In her suitcase', 'Not on the ship'], 1, 'Not on the ship. She knows she packed them.'),
         BIG(M + 'characters.html', 'Meet Lora, Jonah and the rest of the ship.'),
         BIG(M + 'reality-check-game.html', 'Think you’d last? Play a season.'),
         BIG(M + 'index.html', 'She can’t hide a single thing she feels.'),
