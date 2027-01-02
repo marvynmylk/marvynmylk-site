@@ -1,0 +1,36 @@
+"""Builds lightup/data.js for Light Up Alabama: county shapes, neighbors, who stayed home in 2026, seats and tag numbers.
+Votes: data/alabama-voter-report-2026.csv. Shapes: articles/tally/alabama-map.js. Seats and tags: tools/countymap.py. Needs shapely."""
+import csv, json, os, re, math
+from shapely.geometry import Polygon
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+M = json.loads(open(R+'/articles/tally/alabama-map.js').read().split('window.ALMAP=')[1].rstrip().rstrip(';'))
+src = open(R+'/tools/countymap.py').read(); ns = {}
+exec(src[src.index('C = dict('):src.index('assert len(C) == 67')], {'os': os, 're': re, 'json': json, 'csv': csv, 'R': R, 'M': M, 'html': __import__('html')}, ns)
+C, TAG = ns['C'], ns.get('TAG')
+def rings(d):
+    out = []
+    for part in re.findall(r'M[^M]+', d):
+        n = [int(x) for x in re.findall(r'-?\d+', part.split('l')[0])]; x, y = n; p = [(x, y)]; r = [int(v) for v in re.findall(r'-?\d+', part.split('l', 1)[1])]
+        for i in range(0, len(r)-1, 2): x += r[i]; y += r[i+1]; p.append((x, y))
+        out.append(p)
+    return out
+SC = dict(rocket='Madison', furnace='Jefferson', beach='Baldwin Mobile', city='Montgomery Tuscaloosa Lee Shelby Russell',
+ bridge='Dallas Lauderdale Colbert Morgan Limestone Lawrence Wilcox Choctaw Clarke Elmore Autauga Marengo',
+ lake='Jackson Marshall DeKalb Cherokee Etowah Blount Cleburne Clay Calhoun Talladega St._Clair Randolph Coosa Tallapoosa Winston Cullman Chambers Walker',
+ farm='Houston Geneva Henry Dale Coffee Covington Barbour Pike Crenshaw Bullock Macon Lowndes Perry Hale Greene Sumter Chilton')
+scene = {c.replace('_', ' '): k for k, v in SC.items() for c in v.split()}
+rows = {r['county']: r for r in csv.DictReader(open(R+'/data/alabama-voter-report-2026.csv'))}
+pol = {c[0]: Polygon(max(rings(c[1]), key=len)).buffer(0) for c in M['counties']}
+assert set(pol) == set(rows) == set(C) and len(pol) == 67 and not set(scene)-set(pol), (set(pol) ^ set(rows), set(scene)-set(pol))
+out = {}
+for c in M['counties']:
+    n, r = c[0], rows[c[0]]; near = pol[n].buffer(14)
+    nb = [m for m in pol if m != n and near.intersection(pol[m]).length > 260]
+    q = pol[n].representative_point()
+    out[n] = dict(p=c[1], x=round(q.x), y=round(q.y), b=[round(v) for v in pol[n].bounds], reg=int(r['registered_2026']), home=int(r['registered_2026'])-int(r['ballots_2026']), seat=C[n].split('|')[0], tag=TAG[n], nb=nb, sc=scene.get(n, 'pines'))
+for n in out:
+    for m in out[n]['nb']:
+        if n not in out[m]['nb']: out[m]['nb'].append(n)
+assert sum(o['home'] for o in out.values()) == 2160270
+open(R+'/lightup/data.js', 'w').write('/* Built by tools/lightup.py. Don\'t hand-edit. */\nwindow.LU='+json.dumps(dict(box=M['box'], c=out), separators=(',', ':'))+';\n')
+print({n: out[n]['nb'] for n in ('Cullman', 'Madison', 'Baldwin')}, max(len(n) for n in out), os.path.getsize(R+'/lightup/data.js'))
