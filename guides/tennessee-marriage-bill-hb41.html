@@ -183,6 +183,8 @@ p{margin:0 0 16px}p:last-child{margin-bottom:0}
 .sitefoot .smap a:hover{color:#e8a3c3}
 @media (min-width:700px){.sitefoot .smap{grid-template-columns:repeat(4,1fr)}}
 /*/foot*/
+/*mmsig*/.mmsig{margin:26px 0 34px}div.mmsig.mmsig img{display:block;width:210px;max-width:64%;height:auto;border:0;border-radius:0;box-shadow:none;aspect-ratio:auto;object-fit:contain}
+.join .mmsig.joined{margin:12px 0 4px}.join .mmsig.joined img{width:190px;height:auto;border:0;border-radius:0;margin:0 auto}/*/mmsig*/
 </style>
 </head>
 <body>
@@ -257,6 +259,7 @@ p{margin:0 0 16px}p:last-child{margin-bottom:0}
 <p>Hi, I'm Marvyn. I grew up on a gravel road in small-town Tennessee, about 15 minutes from the Alabama line. I felt like I had to keep quiet about who I was.</p>
 <h3>Why I do this</h3><p>I've always been a writer. Then I watched my immigrant friends and my trans friends have their lives turned upside down, and I couldn't sit there with all that anger. So I started using my writing to speak up.</p>
 <h3>What I want</h3><p>I want that kid on the gravel road to look around and see who's on their side. And I want you to know you can be one of them.</p>
+<!--sig ink--><div class="mmsig"><img src="../images/signature.svg#ink" alt="Marvyn Mylk" width="1458" height="445"></div>
 <div class="go"><a class="btn" href="../about/">More about me</a></div></div></div></section>
 
 <!--storymap--><section class="mm-more" aria-labelledby="mm-h" data-cur="guides/tennessee-marriage-bill-hb41.html" data-book="0"><h2 id="mm-h">Keep going</h2><div class="mm-rings"></div><div class="mm-feed"><a class="mm-r" href="../articles/alabama-county-map.html"><img src="../images/t/share-alabama-county-map.webp" alt="" loading="lazy" width="720" height="378"><span><b>Alabama county map, free to print</b><small>Print it with names, cities, tag numbers, roads or blank.</small></span></a><a class="mm-r" href="../articles/alabama-polling-places-100-votes-or-fewer-2026.html"><img src="../images/t/share-100-votes.webp" alt="" loading="lazy" width="720" height="378"><span><b>501 Alabama polling places came down to 100 votes or fewer</b><small>About 1 in 4. Find yours on the list.</small></span></a><a class="mm-r" href="../articles/baldwin-county-closest-polling-places-2026.html"><img src="../images/t/share-closest-baldwin.webp" alt="" loading="lazy" width="720" height="378"><span><b>Fairhope First Baptist came down to 1 vote</b><small>985 to 984. See how close yours was.</small></span></a><a class="mm-r" href="../articles/mobile-county-closest-polling-places-2026.html"><img src="../images/t/share-closest-mobile.webp" alt="" loading="lazy" width="720" height="378"><span><b>Baker High School came down to 2 votes</b><small>3,068 people voted there. See how close yours was.</small></span></a><a class="mm-r" href="../articles/alabama-closest-polling-places-2026.html"><img src="../images/t/share-closest-alabama.webp" alt="" loading="lazy" width="720" height="378"><span><b>1 in 4 Alabama polling places came down to 100 votes or fewer</b><small>And see which ones tied. Find yours.</small></span></a><a class="mm-r" href="../articles/madison-county-closest-polling-places-2026.html"><img src="../images/t/share-closest-polls.webp" alt="" loading="lazy" width="720" height="378"><span><b>Four Madison County polling places came down to 18 votes or fewer</b><small>One was decided by 6 votes. Find yours.</small></span></a><a class="mm-r" href="../guides/want-early-voting-do-this.html"><img src="../images/t/share-do-this.webp" alt="" loading="lazy" width="720" height="378"><span><b>Want early voting? Do this.</b><small>An email, a call and a share. And proof it works.</small></span></a><a class="mm-r" href="../guides/early-voting-in-alabama.html"><img src="../images/t/share-early-voting.webp" alt="" loading="lazy" width="720" height="378"><span><b>How to get early voting in Alabama</b><small>Seven bills, no votes. Here’s how to change it.</small></span></a></div><a class="mm-btn" href="../articles/">See everything</a></section><!--/storymap-->
@@ -388,5 +391,6 @@ if(!AUTO||ls('mm_signed')||ls('mm_sheet')||seen.length<2)return;  // when on: on
 var done=false;function chk(){if(done)return;var y=window.scrollY+innerHeight,h=document.documentElement.scrollHeight;var j=document.getElementById('join');
 if(j&&j.getBoundingClientRect().top<innerHeight)return;if(y/h>.4){done=true;open('auto')}}
 addEventListener('scroll',chk,{passive:true});addEventListener('scroll',function(){var j=document.getElementById('join');if(j&&sh.classList.contains('up')&&j.getBoundingClientRect().top<innerHeight*.8)sh.classList.remove('up')},{passive:true});setTimeout(chk,12000)})();</script><!--/tsjs-->
+<script src="../assets/signature.js" defer></script>
 </body>
 </html>
