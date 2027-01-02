@@ -197,6 +197,8 @@ blockquote cite{display:block;margin-top:6px;font:700 13.5px Karla,sans-serif;fo
 .sitefoot .smap a:hover{color:#e8a3c3}
 @media (min-width:700px){.sitefoot .smap{grid-template-columns:repeat(4,1fr)}}
 /*/foot*/
+/*mmsig*/.mmsig{margin:26px 0 34px}div.mmsig.mmsig img{display:block;width:210px;max-width:64%;height:auto;border:0;border-radius:0;box-shadow:none;aspect-ratio:auto;object-fit:contain}
+.join .mmsig.joined{margin:12px 0 4px}.join .mmsig.joined img{width:190px;height:auto;border:0;border-radius:0;margin:0 auto}/*/mmsig*/
 </style>
 </head>
 <body>
@@ -304,5 +306,6 @@ if(!rm)setInterval(function(){if(!document.hidden&&free().length>1)spawn()},2300
 <script>/*pagesread*/(function(){try{var k='mm-trail',a=JSON.parse(localStorage.getItem(k)||'[]'),h=location.pathname.replace(/index\.html$/,'');if(a[a.length-1]!==h)a.push(h);a=a.slice(-12);localStorage.setItem(k,JSON.stringify(a));document.querySelectorAll('input[name="pages-read"]').forEach(function(i){i.value=a.join(' > ').slice(0,600)});}catch(e){}})();</script>
 <script>/*cametag*/(function(){try{var k='mm-from',v=sessionStorage.getItem(k);if(!v){var q=new URLSearchParams(location.search).get('from');if(q)v=q.slice(0,40);else if(document.referrer){var h=new URL(document.referrer).hostname.replace(/^www\./,'');if(h&&h!==location.hostname)v=h;}if(v)sessionStorage.setItem(k,v);}if(v)document.querySelectorAll('input[name="came-from"]').forEach(function(i){i.value=v});}catch(e){}})();</script>
 <script data-goatcounter="https://marvynmylk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assets/signature.js" defer></script>
 </body>
 </html>

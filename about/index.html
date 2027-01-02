@@ -458,6 +458,8 @@ th{position:sticky;top:0;background:var(--ink-2);color:var(--muted);font-size:13
 .sitefoot .smap a:hover{color:#e8a3c3}
 @media (min-width:700px){.sitefoot .smap{grid-template-columns:repeat(4,1fr)}}
 /*/foot*/
+/*mmsig*/.mmsig{margin:26px 0 34px}div.mmsig.mmsig img{display:block;width:210px;max-width:64%;height:auto;border:0;border-radius:0;box-shadow:none;aspect-ratio:auto;object-fit:contain}
+.join .mmsig.joined{margin:12px 0 4px}.join .mmsig.joined img{width:190px;height:auto;border:0;border-radius:0;margin:0 auto}/*/mmsig*/
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {"@type": "Person", "name": "Marvyn Mylk", "url": "https://marvynmylk.com/", "image": "https://marvynmylk.com/images/marvyn-mylk-headshot.jpg", "description": "Writer in North Alabama who tracks Southern elections, turnout and close races; author of The Purple South and The Monster on TV.", "homeLocation": {"@type": "Place", "name": "North Alabama"}, "knowsAbout": ["Southern politics", "Alabama elections", "Tennessee elections", "Voter turnout", "Election data", "Political communication"], "sameAs": ["https://www.tiktok.com/@betterargument", "https://www.instagram.com/authormarvynmylk", "https://www.threads.net/@marvynmylk", "https://www.youtube.com/@marvynmylk"]}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "The Purple South", "datePublished": "2027", "alternativeHeadline": "How to flip a state", "author": {"@type": "Person", "name": "Marvyn Mylk"}, "genre": "Political nonfiction", "image": "https://marvynmylk.com/images/purple-south-cover.jpg"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "The Monster on TV", "author": {"@type": "Person", "name": "Marvyn Mylk"}, "genre": "Science fiction thriller", "bookEdition": "Book one of the Monster series", "isPartOf": {"@type": "BookSeries", "name": "The Monster series"}, "position": 1, "image": "https://marvynmylk.com/images/the-monster-on-tv-cover.jpg"}</script>
 </head>
@@ -616,5 +618,6 @@ if(!AUTO||ls('mm_signed')||ls('mm_sheet')||seen.length<2)return;  // when on: on
 var done=false;function chk(){if(done)return;var y=window.scrollY+innerHeight,h=document.documentElement.scrollHeight;var j=document.getElementById('join');
 if(j&&j.getBoundingClientRect().top<innerHeight)return;if(y/h>.4){done=true;open('auto')}}
 addEventListener('scroll',chk,{passive:true});addEventListener('scroll',function(){var j=document.getElementById('join');if(j&&sh.classList.contains('up')&&j.getBoundingClientRect().top<innerHeight*.8)sh.classList.remove('up')},{passive:true});setTimeout(chk,12000)})();</script><!--/tsjs-->
+<script src="../assets/signature.js" defer></script>
 </body>
 </html>

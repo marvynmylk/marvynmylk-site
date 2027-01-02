@@ -510,6 +510,8 @@ th{position:sticky;top:0;background:var(--ink-2);color:var(--muted);font-size:13
 .sitefoot .smap a:hover{color:#e8a3c3}
 @media (min-width:700px){.sitefoot .smap{grid-template-columns:repeat(4,1fr)}}
 /*/foot*/
+/*mmsig*/.mmsig{margin:26px 0 34px}div.mmsig.mmsig img{display:block;width:210px;max-width:64%;height:auto;border:0;border-radius:0;box-shadow:none;aspect-ratio:auto;object-fit:contain}
+.join .mmsig.joined{margin:12px 0 4px}.join .mmsig.joined img{width:190px;height:auto;border:0;border-radius:0;margin:0 auto}/*/mmsig*/
 </style>
 </head>
 <body>
@@ -727,5 +729,6 @@ if(!AUTO||ls('mm_signed')||ls('mm_sheet')||seen.length<2)return;  // when on: on
 var done=false;function chk(){if(done)return;var y=window.scrollY+innerHeight,h=document.documentElement.scrollHeight;var j=document.getElementById('join');
 if(j&&j.getBoundingClientRect().top<innerHeight)return;if(y/h>.4){done=true;open('auto')}}
 addEventListener('scroll',chk,{passive:true});addEventListener('scroll',function(){var j=document.getElementById('join');if(j&&sh.classList.contains('up')&&j.getBoundingClientRect().top<innerHeight*.8)sh.classList.remove('up')},{passive:true});setTimeout(chk,12000)})();</script><!--/tsjs-->
+<script src="../assets/signature.js" defer></script>
 </body>
 </html>
