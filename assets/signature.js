@@ -2,7 +2,7 @@
    It writes itself once: at the end of a personal article when you reach it, and under the sign-up after someone joins. */
 (function(){
 var me=document.currentScript.src.replace(/assets\/signature\.js.*$/,'');
-function pic(tag){var i=new Image();i.alt='Marvyn Mylk';i.width=1458;i.height=445;i.src=me+'images/signature-write.svg?'+tag;return i}
+function pic(tag){var i=new Image();i.alt='Marvyn Mylk';i.width=1560;i.height=448;i.src=me+'images/signature-write.svg?'+tag;return i}
 var box=document.querySelector('.mmsig');
 if(box&&'IntersectionObserver' in window){
   var still=box.querySelector('img');still.style.visibility='hidden';

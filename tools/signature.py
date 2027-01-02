@@ -11,7 +11,7 @@ def apply(s, root):
     s = re.sub(r'/\*mmsig\*/.*?/\*/mmsig\*/\n?', '', s, flags=re.S)
     s = re.sub(r'<script src="[^"]*assets/signature\.js" defer></script>\n?', '', s)
     s = re.sub(r'<!--sig( ink)?-->(<div class="mmsig">.*?</div>)?',
-               lambda m: f'<!--sig{m[1] or ""}--><div class="mmsig"><img src="{root}images/signature.svg{"#ink" if m[1] else ""}" alt="Marvyn Mylk" width="1458" height="445"></div>', s, count=1, flags=re.S)
+               lambda m: f'<!--sig{m[1] or ""}--><div class="mmsig"><img src="{root}images/signature.svg{"#ink" if m[1] else ""}" alt="Marvyn Mylk" width="1560" height="448"></div>', s, count=1, flags=re.S)
     if 'class="mmsig"' not in s and '<form class="signup"' not in s: return s
     s = s.replace('</style>', CSS + '</style>', 1)
     return s.replace('</body>', f'<script src="{root}assets/signature.js" defer></script>\n</body>', 1)
