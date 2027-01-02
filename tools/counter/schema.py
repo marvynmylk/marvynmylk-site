@@ -1,4 +1,4 @@
-"""Writes tools/counter/schema.sql from lightup/data.js, so each county's goal matches the game (one player per 1,000 who stayed home)."""
+"""Writes tools/counter/schema.sql from lightup/data.js, so each county's goal matches the game (one player per 1,000 who stayed home, at least 25)."""
 import json, math, os
 H = os.path.dirname(os.path.abspath(__file__)); d = json.loads(open(H+'/../../lightup/data.js').read().split('window.LU=')[1].rstrip().rstrip(';'))['c']
 assert len(d) == 67
@@ -12,4 +12,4 @@ CREATE TABLE IF NOT EXISTS hits(day TEXT, who TEXT, n INTEGER NOT NULL, PRIMARY 
 CREATE TRIGGER IF NOT EXISTS joined AFTER INSERT ON players BEGIN """+UP.format(p='NEW.played', m='NEW.mailed')+""" END;
 CREATE TRIGGER IF NOT EXISTS did_more AFTER UPDATE ON players BEGIN """+UP.format(p='(NEW.played-OLD.played)', m='(NEW.mailed-OLD.mailed)')+""" END;
 INSERT OR IGNORE INTO counts(county,need) VALUES
-"""+',\n'.join(f"('{n}',{math.ceil(c['home']/1000)})" for n, c in d.items())+';\n')
+"""+',\n'.join(f"('{n}',{max(25, math.ceil(c['home']/1000))})" for n, c in d.items())+';\n')
