@@ -1,0 +1,58 @@
+@font-face{font-family:"EB Garamond";src:url(chapter1/eb-garamond-latin-wght-normal.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(chapter1/eb-garamond-latin-wght-italic.woff2) format("woff2");font-weight:400 800;font-style:italic;font-display:swap}
+@font-face{font-family:Grenze;src:url(chapter1/Grenze.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:dark;--ink:#fff1da;--muted:#c3b7c9;--red:#ff5c7f;--line:rgba(251,239,216,.14);--grad:linear-gradient(90deg,#c9a7e8,#e8a3c3 55%,#f3b37a)}
+*{box-sizing:border-box}html{background:#05060f;-webkit-text-size-adjust:100%}
+body{margin:0;background:#05060f;color:var(--ink);font:400 21px/1.42 "EB Garamond",Georgia,serif;-webkit-font-smoothing:antialiased}
+#shot{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;display:block;background:#05060f}
+#prog{position:fixed;z-index:6;left:0;right:0;top:0;height:3px;background:#ffcf70;transform:scaleX(0);transform-origin:0 50%}
+main{position:relative;z-index:1}
+#top{min-height:calc(100vh - 62px);min-height:calc(100svh - 62px);display:flex;align-items:flex-end;justify-content:center;text-align:center;padding:0 24px max(7svh,34px)}
+#top h1{margin:0;font:700 clamp(54px,16.5vw,104px)/.88 Grenze,Georgia,serif;color:var(--red);text-wrap:balance;text-shadow:0 4px 30px #05060f}
+#top .ch{margin:14px 0 20px;font-size:25px}
+.go,#plain{display:flex;align-items:center;justify-content:center;min-height:52px;margin:0 auto;padding:0 30px;border-radius:999px;font:700 18px Karla,sans-serif;cursor:pointer}
+.go{width:max-content;background:var(--ink);color:#17101c;text-decoration:none}
+#plain{margin-top:6px;border:0;background:none;color:var(--ink);font-size:16px;text-decoration:underline;text-decoration-color:rgba(255,241,218,.45);text-underline-offset:5px}
+/* one screen of the story. With the pictures on, the words hold still at the bottom while the shot moves */
+.b p{margin:0 0 .6em;text-wrap:pretty}.b p:last-child{margin:0}
+.shot:not(.plain) .b{height:92vh;height:92svh}
+.shot:not(.plain) .b>div{position:fixed;left:0;right:0;bottom:max(5.5svh,26px);margin:0 auto;padding:0 26px;max-width:600px;opacity:0;pointer-events:none;text-shadow:0 1px 12px #05060f;will-change:opacity,transform}
+.shot:not(.plain) .b>div.on{pointer-events:auto}
+.shot:not(.plain) .poem>div,.shot:not(.plain) .name>div{bottom:17svh;text-align:center;font-size:30px;line-height:1.3}
+.name p{font-size:30px}
+.vote>div{text-align:center}.shot:not(.plain) .vote{height:120svh}
+.vote h2,#gate h2,.fin h2,.chap{margin:0 0 16px;font:700 clamp(40px,11.4vw,60px)/.95 Grenze,Georgia,serif;text-wrap:balance}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pick button{min-height:62px;border:2px solid var(--ink);border-radius:16px;background:rgba(5,6,15,.55);color:var(--ink);font:700 19px Karla,sans-serif;cursor:pointer}
+.pick button[aria-pressed=true]{background:#ffcf70;border-color:#ffcf70;color:#17101c}
+#said,.out{text-wrap:balance}#said{margin:14px 0 0;min-height:2.9em;font-size:19px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffcf70;outline-offset:3px}
+#gate{min-height:100svh;display:flex;align-items:flex-end;justify-content:center;padding:0 18px max(5svh,24px)}
+.card{width:100%;max-width:480px;text-align:center}
+#gate h2{margin-bottom:10px}#gate p{margin:0 0 14px;text-wrap:balance}
+.vgate{display:grid;gap:10px}
+.vgate input[type=email]{width:100%;min-height:56px;padding:0 18px;border:2px solid rgba(255,241,218,.5);border-radius:16px;background:#0d0a16;color:var(--ink);font:500 18px Karla,sans-serif;text-align:center}
+.vgate button{min-height:58px;border:0;border-radius:16px;background:var(--ink);color:#17101c;font:700 18px Karla,sans-serif;cursor:pointer}.vgate button:disabled{opacity:.6}
+#gate #st{margin:12px 0 0;font-size:18px;color:#ffcf70}#st:empty{display:none}
+#gate .small{margin:12px auto 0;max-width:34ch;font:400 14.5px/1.45 Karla,sans-serif;color:var(--muted)}
+.chap{margin:0;height:92svh;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12svh}
+.fin{position:relative;padding:70px 24px 60px;text-align:center;background:linear-gradient(rgba(5,6,15,0),#05060f 90px)}
+.fin img{display:block;width:min(250px,60vw);height:auto;margin:0 auto 30px;border-radius:5px;box-shadow:0 24px 60px #000,0 0 90px -10px rgba(61,143,209,.5)}
+.out{margin:0 0 22px;font-size:23px;color:#ffcf70}
+.nx{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.nx a{display:flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;background:var(--ink);color:#17101c;font:700 17px Karla,sans-serif;text-decoration:none}.nx a+a{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px rgba(255,241,218,.5)}
+.fineprint{position:relative;background:#05060f;padding:20px 20px 1px;text-align:center}.fine{font:400 13px/1.5 Karla,sans-serif;color:var(--muted)}
+.sitefoot{position:relative;z-index:2;margin-top:0!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}[hidden]{display:none!important}
+/* just the words: a plain page to read */
+.plain #shot,.plain #prog{display:none}.plain .b{max-width:620px;margin:0 auto;padding:0 24px}.plain .b>div{opacity:1!important;transform:none!important}.plain .b p{margin:0 0 1em}.plain #top{min-height:0;padding-top:90px;padding-bottom:50px}.plain .vote{padding:30px 24px 40px}.plain #gate{min-height:0;padding-top:50px;padding-bottom:60px}.plain .chap{height:auto;padding:30px}
+html:not(.shot) .b{max-width:620px;margin:0 auto;padding:0 24px 1em}
+/* short phones, and letters set larger */
+@media(max-width:600px) and (max-height:700px){body{font-size:19px;line-height:1.36}.vote h2,#gate h2{font-size:38px}#top{padding-bottom:12px}#top h1{font-size:50px}#top .ch{margin:8px 0 12px;font-size:21px}#plain{margin-top:0;min-height:44px}}
+@media(min-width:640px) and (min-aspect-ratio:1/1){
+ body{font-size:25px}
+ #top{align-items:center;justify-content:flex-start;padding:0 6vw 0 62vw}
+ .shot:not(.plain) .b>div,.shot:not(.plain) .poem>div,.shot:not(.plain) .name>div{left:61vw;right:5vw;bottom:auto;top:50svh;translate:0 -50%;margin:0;padding:0;max-width:560px}
+ .chap{align-items:center;padding:0 5vw 0 61vw}
+ #gate{align-items:center;justify-content:flex-end;padding:0 5vw 0 61vw}.card{max-width:520px}
+}
+@media(min-width:640px) and (min-aspect-ratio:1/1) and (max-height:520px){body{font-size:17px;line-height:1.34}#top{padding-top:50px}#top h1{font-size:46px}#top .ch{margin:6px 0 8px;font-size:19px}.go{min-height:46px}#plain{min-height:44px;margin-top:0}.vote h2,#gate h2{font-size:34px;margin-bottom:8px}.pick button,.vgate input[type=email],.vgate button{min-height:48px}.vgate{gap:8px}#gate p{margin-bottom:8px}#gate .small{font-size:13px;margin-top:8px}.shot:not(.plain) .name>div,.shot:not(.plain) .poem>div{font-size:24px}}
