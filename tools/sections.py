@@ -20,7 +20,7 @@ SHELVES = {
     'reality': [
         ('Who gets to decide', [A+'closest-reality-tv-votes.html', A+'how-audience-voting-works-on-reality-tv.html', M+'reality-check.html']),
         ('Play along', [A+'reality-show-simulator.html', A+'big-brother-simulator.html', A+'survivor-simulator.html', A+'traitors-simulator.html', A+'which-reality-contestant-are-you.html', A+'reality-shows-you-have-watched.html', A+'reality-tv-bingo.html', A+'how-to-play-big-brother-at-home.html', A+'reality-game-planner.html']),
-        ('A reality show in orbit', [M+'index.html', M+'reality-check-game.html', M+'would-america-save-you.html', M+'characters.html', M+'novus.html']),
+        ('A reality show in orbit', [M+'index.html', 'books/the-monster-on-tv.html', M+'reality-check-game.html', M+'would-america-save-you.html', M+'characters.html', M+'novus.html']),
         ('Read it instead', [A+'books-for-reality-tv-fans.html', A+'book-club-books-for-reality-tv-fans.html']),
         ('More', None)],
     'books': [

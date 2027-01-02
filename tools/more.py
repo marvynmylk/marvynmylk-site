@@ -71,6 +71,7 @@ PICK = {
 # second row of tabs (subtabs), sit under the book on the Books page and get their own column in the site map.
 MONSTER = [
     ('the-monster-on-tv/index.html', 'The book'),
+    ('books/the-monster-on-tv.html', 'Read Chapter 1'),
     ('the-monster-on-tv/reality-check-game.html', 'Play a season'),
     ('the-monster-on-tv/reality-check.html', 'The show'),
     ('the-monster-on-tv/novus.html', 'Her eyes'),
@@ -154,12 +155,14 @@ BLURB = {   # one-liners for pages whose description runs long
     'the-monster-on-tv/pop.html': 'Every bubble has something inside.',
     'the-monster-on-tv/index.html': 'A reality show in orbit. America votes who stays.',
     'books/a-promised-land.html': 'My 5-star review.',
+    'books/the-monster-on-tv.html': 'Who would you save, Lora or Kelly?',
     'books/index.html': 'The Monster on TV and The Purple South.',
 }
 
 WORDS = {   # extra words the menu's search should find a page by, when its title and description don't say them
     'articles/who-represents-your-alabama-county.html': 'my lawmaker legislator state senator legislature who represents me county district map',
     'guides/tennessee-marriage-bill-hb41.html': 'gay lgbt lgbtq same-sex wedding bulso tennessee hb41 house bill 41',
+    'books/the-monster-on-tv.html': 'chapter one first chapter sample excerpt read free lora kelly',
     'the-monster-on-tv/novus.html': 'her eyes glowing eyes lora',
 }
 
