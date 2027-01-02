@@ -1,0 +1,11 @@
+// node tools/longway/bake.js [boards|pieces|cards] : draws the game's paper art into games/the-long-way-home/art/
+const {chromium}=require('playwright'),fs=require('fs'),out=__dirname+'/../../games/the-long-way-home/art/',only=process.argv[2];fs.mkdirSync(out+'s',{recursive:true});let kb=0;
+const put=(n,d)=>{const b=Buffer.from(d.split(',')[1],'base64');kb+=b.length/1024;fs.writeFileSync(out+n+'.webp',b)};
+(async()=>{const b=await chromium.launch();const open=async()=>{const p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.stack));await p.goto('file://'+__dirname+'/bake.html');await p.evaluate(()=>document.fonts.load('700 40px Fraunces','STOP?').then(()=>document.fonts.load("800 40px 'Barlow Condensed'",'ALABAMA $1M 0123456789%')));return p};
+const jobs=[];
+if(!only||only=='boards')jobs.push((async()=>{const p=await open();put('road',await p.evaluate(()=>{roadBoard();return cut(1080,1500,.84,0,0,1)}));put('pod',await p.evaluate(()=>{skyBoard();return cut(1080,1500,.84,0,0,1)}));
+ fs.writeFileSync(out+'../spaces.js','/* built by tools/longway/bake.js: where each space sits, in percent of the board */\nwindow.LWHspaces='+JSON.stringify(await p.evaluate(()=>({road:ROAD.at.map(a=>[+(a[0]/10.8).toFixed(2),+(a[1]/15).toFixed(2)]),pod:SKY.at.map(a=>[+(a[0]/10.8).toFixed(2),+(a[1]/15).toFixed(2)])})))+';\n')})());
+if(!only||only=='pieces')jobs.push((async()=>{const p=await open();for(let i=0;i<6;i++){put('truck'+i,await p.evaluate(i=>truck(PC[i]),i));put('pod'+i,await p.evaluate(i=>podP(PC[i]),i));put('die'+(i+1),await p.evaluate(i=>dieP(i+1),i))}put('sun',await p.evaluate(()=>sunP()));put('fiber',await p.evaluate(()=>fiber()));put('paper',await p.evaluate(()=>stock()));put('back',await p.evaluate(()=>backP()))})());
+if(!only||only=='cards')for(let w=0;w<4;w++)jobs.push((async()=>{const p=await open();for(let i=w;i<60;i+=4){const[id,a,s]=await p.evaluate(i=>{const c=LWH.cards[i];return[c.id,...cardArt(c)]},i);put(id,a);put('s/'+id,s)}})());
+if(!only||only=='scenes')jobs.push((async()=>{const p=await open();for(const k of['storm','field','moonshot','heads','tails'])put('g-'+k,await p.evaluate(k=>scene_(k),k))})());
+await Promise.all(jobs);console.log((kb|0)+' KB');await b.close()})();

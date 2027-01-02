@@ -25,6 +25,7 @@ LANDING = {'index.html', 'explore/index.html', 'about/index.html', 'articles/ind
 
 # Pages whose section can't be told from their folder. First one is the page's main section.
 PICK = {
+    'games/the-long-way-home.html': ['play'],
     'articles/madison-county-closest-polling-places-2026.html': ['elections', 'town'],
     'articles/alabama-polling-places-100-votes-or-fewer-2026.html': ['elections', 'town'],
     'articles/alabama-closest-polling-places-2026.html': ['elections', 'town'],
