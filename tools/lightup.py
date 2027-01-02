@@ -31,6 +31,18 @@ for c in M['counties']:
 for n in out:
     for m in out[n]['nb']:
         if n not in out[m]['nb']: out[m]['nb'].append(n)
+# pages on the site about each county, best one first: [path, title, line, picture]. Every other county falls back to FREE in light.js
+EXTRA = {'articles/auburn-voted-against-tuberville.html': 'Lee', 'articles/is-huntsville-turning-blue.html': 'Madison', 'districts/alabama-house-district-25.html': 'Madison', 'districts/alabama-senate-district-7.html': 'Madison', 'districts/alabama-house-district-10.html': 'Madison',
+ 'articles/mobile-county-closest-polling-places-2026.html': 'Mobile', 'articles/baldwin-county-closest-polling-places-2026.html': 'Baldwin'}
+pages = {n: [] for n in out}
+for p in json.load(open(R+'/tools/pages.json')):
+    d = p['path'].split('/')[0]; c = [d[:-7].replace('-', ' ').title()] if d.endswith('-county') else [EXTRA[p['path']]] if p['path'] in EXTRA else p.get('area') or p.get('counties') or []
+    img = p['img'].rsplit('.', 1)[0]+'.webp'
+    assert os.path.exists(R+'/'+p['path']) and os.path.exists(R+'/images/t/'+img), p['path']
+    for n in c:
+        if n in pages: pages[n].append([len(c) > 1, not d.endswith('-county'), p['path'], p['title'], p['blurb'], img])
+for n in pages: out[n]['pg'] = [x[2:] for x in sorted(pages[n], key=lambda x: x[:2])][:5]
+print('counties with their own page:', [n for n in pages if pages[n]])
 assert sum(o['home'] for o in out.values()) == 2160270
-open(R+'/lightup/data.js', 'w').write('/* Built by tools/lightup.py. Don\'t hand-edit. */\nwindow.LU='+json.dumps(dict(box=M['box'], c=out), separators=(',', ':'))+';\n')
+open(R+'/lightup/data.js', 'w').write('/* Built by tools/lightup.py. Don\'t hand-edit. */\nwindow.LU='+json.dumps(dict(box=M['box'], c=out), separators=(',', ':'), ensure_ascii=False)+';\n')
 print({n: out[n]['nb'] for n in ('Cullman', 'Madison', 'Baldwin')}, max(len(n) for n in out), os.path.getsize(R+'/lightup/data.js'))
