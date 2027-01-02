@@ -1,4 +1,4 @@
-"""Builds lightup/data.js for Light Up Alabama: county shapes, neighbors, who stayed home in 2026, seats and tag numbers.
+"""Builds lightup/data.js for Light Up Alabama: county shapes, neighbors, who stayed home in 2026, the vote, lawmakers, seats, tag numbers and the short stories.
 Votes: data/alabama-voter-report-2026.csv. Shapes: articles/tally/alabama-map.js. Seats and tags: tools/countymap.py. Needs shapely."""
 import csv, json, os, re, math
 from shapely.geometry import Polygon
@@ -27,7 +27,7 @@ for c in M['counties']:
     n, r = c[0], rows[c[0]]; near = pol[n].buffer(14)
     nb = [m for m in pol if m != n and near.intersection(pol[m]).length > 260]
     q = pol[n].representative_point()
-    out[n] = dict(p=c[1], x=round(q.x), y=round(q.y), b=[round(v) for v in pol[n].bounds], reg=int(r['registered_2026']), home=int(r['registered_2026'])-int(r['ballots_2026']), seat=C[n].split('|')[0], tag=TAG[n], nb=nb, sc=scene.get(n, 'pines'))
+    out[n] = dict(p=c[1], x=round(q.x), y=round(q.y), b=[round(v) for v in pol[n].bounds], reg=int(r['registered_2026']), home=int(r['registered_2026'])-int(r['ballots_2026']), seat=C[n].split('|')[0], tag=TAG[n], nb=nb, sc=scene.get(n, 'pines'), v=[int(r['gov_2026_tuberville_r']), int(r['gov_2026_jones_d'])])
 for n in out:
     for m in out[n]['nb']:
         if n not in out[m]['nb']: out[m]['nb'].append(n)
@@ -42,7 +42,24 @@ for p in json.load(open(R+'/tools/pages.json')):
     for n in c:
         if n in pages: pages[n].append([len(c) > 1, not d.endswith('-county'), p['path'], p['title'], p['blurb'], img])
 for n in pages: out[n]['pg'] = [x[2:] for x in sorted(pages[n], key=lambda x: x[:2])][:5]
+# the short version of each page, in the page's own words, so a story opens inside the game: first paragraph, then its first questions
+import html
+txt = lambda x: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', x))).strip()
+FREE = ['articles/alabama-voter-report-2026.html', 'articles/did-your-county-move-left-alabama-2026.html', 'articles/alabama-closest-polling-places-2026.html']
+ST = {}
+LEAD = {  # first lines that don't make sense without the picture above them
+ 'articles/alabama-closest-polling-places-2026.html': "501 of Alabama's 1,933 polling places came down to 100 votes or fewer in the governor's race. Three of them were dead ties.",
+ 'articles/baldwin-county-closest-polling-places-2026.html': "At Fairhope First Baptist, 985 people voted for Tommy Tuberville for governor and 984 voted for Doug Jones. If you live in Fairhope, you probably know somebody who could've changed that."}
+for q in sorted({x[0] for o in out.values() for x in o['pg']} | set(FREE)):
+    h = open(R+'/'+q).read(); b = re.sub(r'<(script|style|svg|nav)\b.*?</\1>', '', h, flags=re.S); b = b[b.index('<h1'):]
+    lead = next(t for t in map(txt, re.findall(r'<p\b[^>]*>(.*?)</p>', b, re.S)) if len(t) > 30)
+    qa = [(txt(x['name']), txt(x['acceptedAnswer']['text'])) for j in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S) for d in [json.loads(j)] for g in (d.get('@graph', [d]) if isinstance(d, dict) else d) if g.get('@type') == 'FAQPage' for x in g['mainEntity']]
+    ST[q] = [LEAD.get(q) or re.sub(r" Here's your precinct,.*$", '', lead), qa[1:4]]
+# every county's lawmakers, from the early voting page's letter writer: [Rep. or Sen., name, district]
+LAW = json.loads(re.search(r'var L=(\{.*?\]\]\})', open(R+'/guides/early-voting-in-alabama.html').read(), re.S)[1])
+assert set(LAW) == set(out)
+for n in out: out[n]['law'] = LAW[n]
 print('counties with their own page:', [n for n in pages if pages[n]])
 assert sum(o['home'] for o in out.values()) == 2160270
-open(R+'/lightup/data.js', 'w').write('/* Built by tools/lightup.py. Don\'t hand-edit. */\nwindow.LU='+json.dumps(dict(box=M['box'], c=out), separators=(',', ':'), ensure_ascii=False)+';\n')
+open(R+'/lightup/data.js', 'w').write('/* Built by tools/lightup.py. Don\'t hand-edit. */\nwindow.LU='+json.dumps(dict(box=M['box'], c=out, s=ST), separators=(',', ':'), ensure_ascii=False)+';\n')
 print({n: out[n]['nb'] for n in ('Cullman', 'Madison', 'Baldwin')}, max(len(n) for n in out), os.path.getsize(R+'/lightup/data.js'))
