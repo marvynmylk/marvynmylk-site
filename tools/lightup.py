@@ -59,6 +59,29 @@ for q in sorted({x[0] for o in out.values() for x in o['pg']} | set(FREE)):
 LAW = json.loads(re.search(r'var L=(\{.*?\]\]\})', open(R+'/guides/early-voting-in-alabama.html').read(), re.S)[1])
 assert set(LAW) == set(out)
 for n in out: out[n]['law'] = LAW[n]
+# one lawmaker to email in every county, a different one wherever there are enough. Addresses are only the ones two printed 2026 directories agree on
+# (Business Alabama and the Alabama League of Municipalities) for members still in office. Recheck when the 2027 directories come out.
+MEM = {(m['chamber'], m['district']): m for m in csv.DictReader(open(R+'/data/alabama-legislature-2027.csv'))}
+WHO = {}
+for e in csv.DictReader(open(R+'/tools/lawmaker-emails.csv')):
+    m = MEM[e['chamber'], e['district']]; last = lambda s: re.sub(r',? Jr\.$', '', s).split()[-1]
+    assert last(m['name']) == last(e['name']), (m['name'], e['name'])
+    for n in m['counties'].split('; '): WHO.setdefault(n, []).append((e['chamber'] == 'Senate', '@al' not in e['email'], len(m['counties'].split('; ')), e['name'], e['email']))
+took = {}
+def seat(n, seen):   # nobody twice if it can be helped
+    for w in sorted(WHO.get(n, [])):
+        if w[4] in seen: continue
+        seen.add(w[4])
+        if w[4] not in took or seat(took[w[4]][0], seen): took[w[4]] = (n, w); return True
+    return False
+left = [n for n in sorted(out, key=lambda n: len(WHO.get(n, []))) if not seat(n, set())]
+for n, w in took.values(): out[n]['who'] = ['Sen.' if w[0] else 'Rep.', w[3], w[4]]
+used = [o['who'][2] for o in out.values() if 'who' in o]
+for n in left:   # rural districts cover several counties, so some lawmakers stand for two or three
+    if n not in WHO: out[n]['who'] = ['Speaker', 'Nathaniel Ledbetter', 'nathaniel.ledbetter@alhouse.gov']; continue
+    w = min(WHO[n], key=lambda w: (used.count(w[4]), w)); used.append(w[4]); out[n]['who'] = ['Sen.' if w[0] else 'Rep.', w[3], w[4]]
+assert [n for n in out if n not in WHO] == ['Washington'] and out['DeKalb']['who'][1] != 'Nathaniel Ledbetter' and max(map(used.count, used)) < 4   # both of Washington's lawmakers are brand new, so that one goes to the Speaker, who runs the House
+assert all('who' in o for o in out.values())
 print('counties with their own page:', [n for n in pages if pages[n]])
 assert sum(o['home'] for o in out.values()) == 2160270
 open(R+'/lightup/data.js', 'w').write('/* Built by tools/lightup.py. Don\'t hand-edit. */\nwindow.LU='+json.dumps(dict(box=M['box'], c=out, s=ST), separators=(',', ':'), ensure_ascii=False)+';\n')
