@@ -42,7 +42,7 @@ canvas.pc{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 14px rg
 .acts .hd svg{flex:none;width:34px;height:34px}.acts .wait{opacity:.5}
 .ten{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
 .ten button{padding:0;border:0;background:none;min-height:56px}.ten svg{display:block;width:100%;height:auto}
-.note{margin-top:12px;padding:14px 16px;border-radius:4px 18px 18px 18px;background:#fff;border:2px solid var(--teal)}
+.note{color:var(--ink);margin-top:12px;padding:14px 16px;border-radius:4px 18px 18px 18px;background:#fff;border:2px solid var(--teal)}
 .list{margin-top:14px;padding:6px 16px 16px;background:#fff;box-shadow:0 5px 14px rgba(20,40,50,.18);transform:rotate(-.8deg)}
 .list input{border:0;border-bottom:2px solid #9cc6cf;border-radius:0;font:400 30px/1 Yellowtail,cursive;padding:0 4px;color:#24408e;min-height:52px;margin-top:4px}.list input::placeholder{color:#7a8a93;opacity:1}
 /* race */
