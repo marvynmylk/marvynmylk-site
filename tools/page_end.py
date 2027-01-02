@@ -72,4 +72,7 @@ s=open(p).read(); open(p,'w').write(reviewend.apply(bookend.apply(s,root,cur)))
 # 6. footer
 subprocess.run([sys.executable,T+'/footer.py',p,'#read-h' if landing else '../'],check=True)
 s=open(p).read(); open(p,'w').write(re.sub(r'\n{3,}','\n\n',bookend.footer(s)))   # each step leaves blank lines behind; don't let them pile up
+# 7. his signature, used lightly (tools/signature.py)
+import signature
+s=open(p).read(); open(p,'w').write(signature.apply(s,root))
 print('page end ok',p)
