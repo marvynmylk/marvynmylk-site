@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reality Check</title>
+<meta name="description" content="Eight players, one flying saucer, and you decide who stays. Look around the ship, play the challenges, flip through the channels and meet the cast of Reality Check.">
+<meta name="claude:search" content="The official-looking website of Reality Check, a made-up reality TV show set on a flying saucer. Visitors look through ship cameras, play arcade challenges, recut interviews in the Cutting Room, flip channels on a retro TV, take a team quiz and hunt for a hidden channel. Bold 1970s game show poster look.">
+<link rel="canonical" href="https://realitycheck.marvynmylk.com/">
+<meta name="theme-color" content="#0e2a4d">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Barlow+Condensed:wght@800&family=Shrikhand&display=swap">
+<link rel="stylesheet" href="../assets/eyes.css"><link rel="stylesheet" href="show.css">
+</head><body>
+<nav class="nav" aria-label="Main"><a class="lg" href="#home">Reality Check</a>
+<a href="#home"><svg viewBox="0 0 24 24"><path d="M2 13c4-3.600 16-3.600 20 0-4 4.500-16 4.500-20 0zM7 11c0-7 10-7 10 0"/></svg>Home</a>
+<a href="#ship"><svg viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 11l6-3v8l-6-3"/></svg>The ship</a>
+<a href="#play"><svg viewBox="0 0 24 24"><path d="M7 8h10a5 5 0 0 1 4 8c-1 1.500-3 1-4-1H7c-1 2-3 2.500-4 1a5 5 0 0 1 4-8zM8 10v4M6 12h4M16 12h.1"/></svg>Play</a>
+<a href="#tv"><svg viewBox="0 0 24 24"><path d="M3 8h18v12H3zM8 3l4 5 4-5"/></svg>TV</a>
+<a href="#cast"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-9 14-9 14 0M16 4.500a4 4 0 0 1 0 7M18 14c3 1 4 3.500 4 7"/></svg>Cast</a></nav>
+
+<main>
+<div class="view" id="v-home">
+ <header class="hero" id="hero"><div class="tx"><h1><span>Reality</span><span>Check</span></h1><p>Eight players. One flying saucer. You decide who stays.</p></div><div class="row"><a class="btn" href="#ship">Look around the ship</a><a class="btn b2" href="#play">Play the games</a></div></header>
+ <section class="band b-tom"><div class="in two"><div><h2>Kelly said something sweet. Ruin it.</h2><p class="lead">You’re the editor tonight. Tap words to cut them out, until Kelly says what the producer wants.</p></div><div id="cutHome"></div></div></section>
+ <section class="band b-but"><div class="in"><h2>Who’s on the ship</h2><p class="lead">They packed light. Tap somebody to see what they brought.</p><div class="crew" data-crew></div></div></section>
+ <section class="band b-teal"><div class="in"><h2>What’s on tonight</h2><p class="lead">Seven channels are in the guide. There’s one that isn’t.</p><div class="guide" data-guide></div></div></section>
+ <section class="band b-pink"><div class="in two"><div><h2>Get on the ship yourself</h2><p class="lead">Play a whole season. Win challenges, make deals, break them, and float in a pod while America votes on you.</p><div class="row"><a class="btn" href="https://marvynmylk.com/play" target="_blank" rel="noopener">Play a season</a><a class="btn b2" href="#cast" data-to="team">Find your team first</a></div></div><div id="podArt"></div></div></section>
+</div>
+
+<div class="view" id="v-ship" hidden><section class="band b-sky"><div class="in"><h2>The ship never turns the cameras off</h2><p class="lead">Tap a room to watch.</p><div class="shipg"><div id="map"></div><div class="cam" id="cam"></div></div><div class="row"><button class="btn" id="camNext" type="button">See something else</button><button class="btn b2" id="camGo" type="button"></button></div></div></section></div>
+
+<div class="view" id="v-play" hidden><section class="band b-sun"><div class="in"><h2>Play</h2><p class="lead">The same challenges the players do, with less screaming.</p><div class="games" id="games"></div></div></section></div>
+
+<div class="view" id="v-tv" hidden><section class="band b-teal"><div class="in"><h2>Flip the channel</h2><div class="set"><div class="scr" id="scr"></div><div class="ctl"><button class="knob" type="button" id="chD" aria-label="Previous channel">‹</button><div class="nm" id="chN" aria-live="polite"></div><button class="knob" type="button" id="chU" aria-label="Next channel">›</button></div></div>
+<div class="key" id="key"></div><div class="guide" data-guide></div><div class="row"><a class="btn b2" href="https://www.youtube.com/@marvynmylk" target="_blank" rel="noopener">More on YouTube</a></div></div></section></div>
+
+<div class="view" id="v-cast" hidden><section class="band b-but"><div class="in"><h2>Eight people who said yes to this</h2><div class="crew all" data-crew></div></div></section>
+<section class="band b-tom" id="team"><div class="in"><h2>Architect or Protector?</h2><p class="lead">Two teams of four. Five questions to find yours.</p><div class="qz" id="qz"></div></div></section></div>
+
+<div class="view" id="v-signal" hidden><div class="ey-room"><canvas aria-hidden="true"></canvas>
+<p class="ey-say">I can’t let them see the light from my pupils.</p><p class="ey-say">Don’t think about it. Don’t let your eyes glow.</p><p class="ey-say">That thought just made it worse.</p><p class="ey-say">They just got brighter and brighter.</p>
+<p class="ey-breath">In through your nose for four seconds.</p><p class="ey-breath">Out through your mouth for four seconds.</p><button type="button">Hold to help her breathe</button></div>
+<div class="in"><h2>This one isn’t part of the show</h2><p class="lead" style="margin-inline:auto">She has to go back out there in a minute. You could find out who she is first.</p><div class="row"><a class="btn" href="https://marvynmylk.com/the-monster-on-tv/novus.html" target="_blank" rel="noopener">Why do her eyes do that?</a><a class="btn b2" href="https://marvynmylk.com/the-monster-on-tv/" target="_blank" rel="noopener">Hear it from her</a></div></div></div>
+</main>
+
+<i class="strp" aria-hidden="true"></i>
+<footer><div class="in"><div class="lg">Reality Check</div><p>Reality Check is a made-up show. There’s no casting call and no prize money, and nobody’s really up there. Probably.</p><p>Somebody did dream it up, though. <a href="https://marvynmylk.com/the-monster-on-tv/" target="_blank" rel="noopener">It started with a girl named Lora.</a></p></div></footer>
+<div class="ov" id="ov" role="dialog" aria-modal="true" hidden></div>
+<script src="../the-monster-on-tv/game/art.js"></script><script src="../the-monster-on-tv/game/games.js"></script><script src="words.js"></script><script src="print.js"></script><script src="show.js"></script><script src="../assets/eyes.js"></script>
+</body></html>
